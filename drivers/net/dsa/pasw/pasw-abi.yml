@@ -2,6 +2,12 @@ attributes:
   design_name:
     type: "const char *"
 
+  # An attribute with a `default` takes the reset value of that
+  # register field. The core version is the one the specs describe.
+  core_version:
+    type: u32
+    default: ["Core Version", "version"]
+
   nr_of_l2_gids:
     src: ["defines", "c_GID"]
   nr_of_ports:

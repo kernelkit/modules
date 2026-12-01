@@ -447,7 +447,18 @@ u8 pasw_prio_from_queue(struct pasw *sw, u8 q)
 
 int pasw_init(struct pasw *sw)
 {
+	u32 version;
 	int err;
+
+	err = pasw_var_get(sw, &sw->abi->var.version, &version);
+	if (err)
+		return err;
+
+	if (version != sw->abi->attr.core_version) {
+		dev_err(sw->dev, "Core version %#010x is not supported, the driver is built for %#010x\n",
+			version, sw->abi->attr.core_version);
+		return -ENODEV;
+	}
 
 	sw->ds.priv = sw;
 	sw->ds.dev = sw->dev;
