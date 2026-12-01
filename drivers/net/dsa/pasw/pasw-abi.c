@@ -28,21 +28,22 @@
 
 #endif	/* field_get */
 
+#include <linux/bitmap.h>
 #include <linux/bug.h>
 #include <linux/regmap.h>
 
 #include "pasw.h"
 #include "pasw-abi.h"
 
-u64 pasw_hash(u64 key, u8 key_bits, u8 hash_bits)
+u32 pasw_hash(const unsigned long *key, unsigned int key_bits, u8 hash_bits)
 {
-	u64 hash = 0;
-	u8 i = 0;
+	unsigned int i;
+	u32 hash = 0;
 
 	for (i = 0; i < key_bits; i += hash_bits)
-		hash ^= field_get(GENMASK(i + hash_bits, i), key);
+		hash ^= bitmap_read(key, i, min_t(unsigned int, hash_bits, key_bits - i));
 
-	return hash & ((1 << hash_bits) - 1);
+	return hash;
 }
 
 static u64 pasw_field_get(const u32 *word, const struct pasw_field *f)
@@ -152,7 +153,7 @@ int pasw_var_mod(struct pasw *sw, const struct pasw_var *v, u32 clr, u32 set)
 	return 0;
 }
 
-u64 pasw_table_hash(const struct pasw_table *t, u64 key, u8 key_bits)
+u32 pasw_table_hash(const struct pasw_table *t, const unsigned long *key, unsigned int key_bits)
 {
 	u32 hash_bits;
 
