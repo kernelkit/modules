@@ -27,16 +27,20 @@ struct pasw_vlan_port {
 	struct pasw_vlan *vlan;
 };
 
+/* Each port uses at most one VLAN at a time, so the pool only holds
+ * one per port, taken from the top of the VID range.
+ */
 struct pasw_vlans {
 	struct pasw_vlan *vlan;
+	unsigned int nr;
 	struct pasw_vlan_port *port;
 };
 #define pasw_vlan_foreach(_sw, _vlan)					\
 	for ((_vlan) = (_sw)->vlans->vlan;				\
-	     (_vlan) < &(_sw)->vlans->vlan[pasw_table(_sw, vlan)->len];	\
+	     (_vlan) < &(_sw)->vlans->vlan[(_sw)->vlans->nr];		\
 	     (_vlan)++)
 #define pasw_vlan_foreach_reverse(_sw, _vlan)				\
-	for ((_vlan) = &(_sw)->vlans->vlan[pasw_table(_sw, vlan)->len - 1]; \
+	for ((_vlan) = &(_sw)->vlans->vlan[(_sw)->vlans->nr - 1];	\
 	     (_vlan) >= (_sw)->vlans->vlan;				\
 	     (_vlan)--)
 
@@ -164,32 +168,33 @@ err_put:
 
 int pasw_vlan_setup(struct pasw *sw)
 {
+	const struct pasw_table *t = pasw_table(sw, vlan);
 	struct pasw_vlan *vlan;
 	int err;
 	u16 i;
+
+	/* Every port is a member of every VLAN out of reset */
+	err = pasw_table_clear(sw, t);
+	if (err)
+		return err;
 
 	sw->vlans = devm_kzalloc(sw->dev, sizeof(*sw->vlans), GFP_KERNEL);
 	if (!sw->vlans)
 		return -ENOMEM;
 
-	sw->vlans->vlan = devm_kzalloc(sw->dev,
-				       pasw_table(sw, vlan)->len * sizeof(*sw->vlans->vlan),
+	sw->vlans->nr = min_t(unsigned int, t->len, sw->abi->attr.nr_of_ports);
+	sw->vlans->vlan = devm_kcalloc(sw->dev, sw->vlans->nr, sizeof(*sw->vlans->vlan),
 				       GFP_KERNEL);
 	if (!sw->vlans->vlan)
 		return -ENOMEM;
 
-	i = 0;
+	i = t->len - sw->vlans->nr;
 	pasw_vlan_foreach(sw, vlan) {
 		vlan->vid = i;
 		vlan->ve = (struct pasw_row) {
 			.idx = i,
-			.table = pasw_table(sw, vlan),
+			.table = t,
 		};
-
-		err = pasw_vlan_flush(sw, vlan);
-		if (err)
-			return err;
-
 		i++;
 	}
 
