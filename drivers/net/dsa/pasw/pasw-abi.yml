@@ -14,9 +14,6 @@ attributes:
     type: "enum pasw_tag_format"
 
   # Optional
-  nr_of_ptp_ticks:
-    mandatory: false
-    src: ["ptp_tick", "nr_of_ticks"]
 
 variables:
   l2_aging:
@@ -29,15 +26,8 @@ variables:
     src: ["Core Tick Configuration", "clkDivider"]
   tick_step:
     src: ["Core Tick Configuration", "stepDivider"]
-  ptp_tick_div:
-    src: ["PTP Tick Configuration", "clkDivider"]
-  ptp_tick_step:
-    src: ["PTP Tick Configuration", "stepDivider"]
   egress_gate_pending:
     src: ["Egress Transmission Gate Update Status", "pending"]
-    mandatory: false
-  ptp_tick_sel:
-    src: ["PTP Tick Select", "clkSelect"]
     mandatory: false
   shaper_capacity:
     src: ["Queue Shaper Bucket Capacity Configuration", "bucketCapacity"]

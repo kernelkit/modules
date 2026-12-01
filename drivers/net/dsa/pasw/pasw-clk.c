@@ -9,8 +9,6 @@
 #include "pasw-abi.h"
 #include "pasw-clk.h"
 
-#define PASW_PTP_TICK_SEL_CORE 1
-
 struct pasw_tick {
 	struct clk_hw clkhw;
 	struct pasw *sw;
@@ -23,7 +21,6 @@ struct pasw_clks {
 	struct clk *core;
 
 	struct pasw_tick *tick;
-	struct pasw_tick *ptp_tick;
 };
 
 /* The master tick's divider has divshift fractional bits. Since
@@ -89,20 +86,12 @@ struct clk_ops pasw_tick_ops = {
 	.set_rate = pasw_tick_set_rate,
 };
 
-struct pasw_tick *pasw_tick_get(struct pasw *sw, enum pasw_tick_type type, u8 idx)
+struct pasw_tick *pasw_tick_get(struct pasw *sw, u8 idx)
 {
-	switch (type) {
-	case PASW_TICK:
-		if (idx >= sw->abi->attr.nr_of_ticks)
-			return NULL;
-		return &sw->clks->tick[idx];
-	case PASW_PTP_TICK:
-		if (idx >= sw->abi->attr.nr_of_ptp_ticks)
-			return NULL;
-		return &sw->clks->ptp_tick[idx];
-	}
+	if (idx >= sw->abi->attr.nr_of_ticks)
+		return NULL;
 
-	return NULL;
+	return &sw->clks->tick[idx];
 }
 
 unsigned long pasw_tick_rate(struct pasw_tick *tick)
@@ -123,11 +112,9 @@ unsigned long pasw_tick_ticks(struct pasw_tick *tick, unsigned long ns)
 	return ns / mult;
 }
 
-static struct pasw_tick *pasw_clk_setup_tick(struct pasw *sw, const char *name,
-					     const struct pasw_var *div,
-					     const struct pasw_var *step,
-					     u8 nr_ticks)
+static struct pasw_tick *pasw_clk_setup_tick(struct pasw *sw)
 {
+	u8 nr_ticks = sw->abi->attr.nr_of_ticks;
 	struct pasw_tick *tick;
 	int err;
 	u8 i;
@@ -138,12 +125,12 @@ static struct pasw_tick *pasw_clk_setup_tick(struct pasw *sw, const char *name,
 
 	tick[0] = (struct pasw_tick) {
 		.clkhw =  {
-			.init = CLK_HW_INIT(devm_kasprintf(sw->dev, GFP_KERNEL, "%s-%s0",
-							      dev_name(sw->dev), name),
+			.init = CLK_HW_INIT(devm_kasprintf(sw->dev, GFP_KERNEL, "%s-tick0",
+							      dev_name(sw->dev)),
 					    __clk_get_name(sw->clks->core), &pasw_tick_ops, 0),
 		},
 		.sw = sw,
-		.div = div,
+		.div = &sw->abi->var.tick_div,
 		.divshift = 8,
 	};
 
@@ -157,12 +144,12 @@ static struct pasw_tick *pasw_clk_setup_tick(struct pasw *sw, const char *name,
 	for (i = 1; i < nr_ticks; i++) {
 		tick[i] = (struct pasw_tick) {
 			.clkhw =  {
-				.init = CLK_HW_INIT_HW(devm_kasprintf(sw->dev, GFP_KERNEL, "%s-%s%u",
-								      dev_name(sw->dev), name, i),
+				.init = CLK_HW_INIT_HW(devm_kasprintf(sw->dev, GFP_KERNEL, "%s-tick%u",
+								      dev_name(sw->dev), i),
 						       &tick[i - 1].clkhw, &pasw_tick_ops, 0),
 			},
 			.sw = sw,
-			.div = step,
+			.div = &sw->abi->var.tick_step,
 			.ro = i > 1,
 		};
 
@@ -189,25 +176,7 @@ int pasw_clk_setup(struct pasw *sw)
 		return PTR_ERR(sw->clks->core);
 	}
 
-	sw->clks->tick = pasw_clk_setup_tick(sw, "tick",
-					     &sw->abi->var.tick_div,
-					     &sw->abi->var.tick_step,
-					     sw->abi->attr.nr_of_ticks);
-	if (IS_ERR(sw->clks->tick))
-		return PTR_ERR(sw->clks->tick);
+	sw->clks->tick = pasw_clk_setup_tick(sw);
 
-	if (sw->abi->attr.nr_of_ptp_ticks) {
-		sw->clks->ptp_tick = pasw_clk_setup_tick(sw, "ptp-tick",
-							 &sw->abi->var.ptp_tick_div,
-							 &sw->abi->var.ptp_tick_step,
-							 sw->abi->attr.nr_of_ptp_ticks);
-		if (IS_ERR(sw->clks->ptp_tick))
-			return PTR_ERR(sw->clks->ptp_tick);
-
-		if (pasw_var_ok(&sw->abi->var.ptp_tick_sel))
-			return pasw_var_set(sw, &sw->abi->var.ptp_tick_sel,
-					    PASW_PTP_TICK_SEL_CORE);
-	}
-
-	return 0;
+	return PTR_ERR_OR_ZERO(sw->clks->tick);
 }

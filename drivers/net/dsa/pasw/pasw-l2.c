@@ -301,7 +301,7 @@ int pasw_l2_set_aging_time(struct pasw *sw, unsigned int msecs)
 {
 #define PASW_L2_AGE_CNT 20
 	struct pasw_row age_time = { .table = pasw_table(sw, l2_age_time) };
-	struct pasw_tick *tick = pasw_tick_get(sw, PASW_TICK, 0);
+	struct pasw_tick *tick = pasw_tick_get(sw, 0);
 	unsigned long ticks;
 	int err;
 
