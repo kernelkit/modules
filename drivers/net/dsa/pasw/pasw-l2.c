@@ -182,6 +182,14 @@ static int pasw_l2_flush_all(struct pasw *sw)
 	return pasw_l2_flush(sw, &match);
 }
 
+static u32 pasw_l2_hash(struct pasw *sw, u16 gid, u64 addr)
+{
+	DECLARE_BITMAP(key, 64);
+
+	bitmap_from_u64(key, addr | ((u64)gid << 48));
+	return pasw_table_hash(pasw_table(sw, l2_da_hash), key, 49);
+}
+
 static int __pasw_l2_fdb_del(struct pasw *sw, struct pasw_l2_match *match,
 			     u16 gid, u64 addr)
 {
@@ -190,8 +198,7 @@ static int __pasw_l2_fdb_del(struct pasw *sw, struct pasw_l2_match *match,
 	u64 caddr;
 
 	match->hash.match = true;
-	match->hash.val = pasw_table_hash(pasw_table(sw, l2_da_hash),
-					  addr | ((u64)gid << 48), 49),
+	match->hash.val = pasw_l2_hash(sw, gid, addr);
 
 	pasw_l2_iter_init(sw, &iter, match);
 	while ((err = pasw_l2_iter_next(sw, &iter)) == 1) {
@@ -231,8 +238,7 @@ int pasw_l2_fdb_add_static(struct pasw *sw, int port, u16 gid, const u8 *addr)
 		.status = PASW_L2_INVALID_BIT,
 		.hash = {
 			.match = true,
-			.val = pasw_table_hash(pasw_table(sw, l2_da_hash),
-					       addr64 | ((u64)gid << 48), 49),
+			.val = pasw_l2_hash(sw, gid, addr64),
 		},
 	};
 	struct pasw_l2_iter iter;

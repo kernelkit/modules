@@ -3,7 +3,7 @@
 #ifndef _PASW_ABI_H
 #define _PASW_ABI_H
 
-u64 pasw_hash(u64 key, u8 key_bits, u8 hash_bits);
+u32 pasw_hash(const unsigned long *key, unsigned int key_bits, u8 hash_bits);
 
 struct pasw;
 
@@ -57,7 +57,7 @@ static inline bool pasw_table_ok(const struct pasw_table *t)
 	return t && t->len;
 }
 
-u64 pasw_table_hash(const struct pasw_table *t, u64 key, u8 key_bits);
+u32 pasw_table_hash(const struct pasw_table *t, const unsigned long *key, unsigned int key_bits);
 void pasw_table_hashway(const struct pasw_table *t, u32 idx, u32 *hash, u32 *way);
 
 struct pasw_row {
