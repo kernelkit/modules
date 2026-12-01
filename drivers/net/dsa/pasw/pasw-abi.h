@@ -19,6 +19,17 @@ static inline bool pasw_field_ok(const struct pasw_field *f)
 
 bool pasw_field_fits(const struct pasw_field *f, u64 val);
 
+/* A field that may be wider than 64 bits, accessed as a bitmap */
+struct pasw_bits {
+	u16 start;
+	u16 width;
+};
+
+static inline bool pasw_bits_ok(const struct pasw_bits *b)
+{
+	return b && b->width;
+}
+
 struct pasw_var {
 	u32 reg;
 	struct pasw_field field;
@@ -64,7 +75,7 @@ struct pasw_row {
 	const struct pasw_table *table;
 	u32 idx;
 
-#define __PASW_ROW_WORDS 14
+#define __PASW_ROW_WORDS 17
 	u32 word[__PASW_ROW_WORDS];
 };
 
@@ -77,6 +88,8 @@ int pasw_row_get(const struct pasw_row *row, const struct pasw_field *f, u64 *va
 int pasw_row_geti(const struct pasw_row *row, const struct pasw_field *field);
 int pasw_row_set(struct pasw_row *row, const struct pasw_field *f, u64 val);
 int pasw_row_mod(struct pasw_row *row, const struct pasw_field *f, u64 clr, u64 set);
+
+int pasw_row_set_bits(struct pasw_row *row, const struct pasw_bits *b, const unsigned long *val);
 
 struct pasw_stat_field {
 	struct pasw_field field;
