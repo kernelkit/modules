@@ -63,12 +63,12 @@ static void pasw_tag_pq_rcv_tstamp(struct sk_buff *skb, u8 *tag)
 	 * the port. But at the moment (for saline) we only support L2
 	 * PTP anyways.
 	 */
-	if ((tag[4] & 0x3) != 0x3)
+	if ((tag[PASW_TAG_PQ_TO_CPU_FLAGS] & 0x3) != 0x3)
 		return;
 
-	sec = (u64)get_unaligned_le32(tag + 9) |
-		((u64)get_unaligned_le16(tag + 13) << 32);
-	ns = get_unaligned_le32(tag + 5);
+	sec = (u64)get_unaligned_le32(tag + PASW_TAG_PQ_TO_CPU_TS_SEC) |
+		((u64)get_unaligned_le16(tag + PASW_TAG_PQ_TO_CPU_TS_SEC + 4) << 32);
+	ns = get_unaligned_le32(tag + PASW_TAG_PQ_TO_CPU_TS_NS);
 
 	shhwtstamps = skb_hwtstamps(skb);
 	memset(shhwtstamps, 0, sizeof(struct skb_shared_hwtstamps));
@@ -84,7 +84,7 @@ static struct sk_buff *pasw_tag_pq_rcv(struct sk_buff *skb, struct net_device *d
 	    tag[1] != (ETH_P_PASW_PQ_TO_CPU & 0xff))
 		return NULL;
 
-	user = dsa_conduit_find_user(dev, 0, tag[2]);
+	user = dsa_conduit_find_user(dev, 0, tag[PASW_TAG_PQ_TO_CPU_PORT]);
 	if (!user)
 		return NULL;
 

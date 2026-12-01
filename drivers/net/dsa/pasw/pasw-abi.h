@@ -64,7 +64,7 @@ struct pasw_row {
 	const struct pasw_table *table;
 	u32 idx;
 
-#define __PASW_ROW_WORDS 8
+#define __PASW_ROW_WORDS 14
 	u32 word[__PASW_ROW_WORDS];
 };
 

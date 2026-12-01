@@ -14,6 +14,13 @@
 #define ETH_P_PASW_PQ_TO_CPU   0x9999
 
 #define PASW_TAG_PQ_FROM_CPU_LEN  5
-#define PASW_TAG_PQ_TO_CPU_LEN   15
+#define PASW_TAG_PQ_TO_CPU_LEN   16
+
+/* Byte offsets in the To CPU tag */
+#define PASW_TAG_PQ_TO_CPU_PORT    2
+#define PASW_TAG_PQ_TO_CPU_REASON  3	/* 16 bits */
+#define PASW_TAG_PQ_TO_CPU_FLAGS   5	/* BIT(0): PTP, BIT(1): valid timestamp */
+#define PASW_TAG_PQ_TO_CPU_TS_NS   6	/* 32 bits, LE */
+#define PASW_TAG_PQ_TO_CPU_TS_SEC 10	/* 48 bits, LE */
 
 #endif	/* __TAG_PASW_H */
