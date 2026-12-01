@@ -270,3 +270,23 @@ int pasw_row_mod(struct pasw_row *row, const struct pasw_field *field, u64 clr, 
 	return 0;
 }
 
+#define PASW_ROW_BITS (__PASW_ROW_WORDS * 32)
+
+int pasw_row_set_bits(struct pasw_row *row, const struct pasw_bits *b, const unsigned long *val)
+{
+	DECLARE_BITMAP(word, PASW_ROW_BITS);
+	unsigned int i, n;
+
+	if (!pasw_table_ok(row->table) || !pasw_bits_ok(b))
+		return -EOPNOTSUPP;
+
+	bitmap_from_arr32(word, row->word, PASW_ROW_BITS);
+	for (i = 0; i < b->width; i += BITS_PER_LONG) {
+		n = min_t(unsigned int, BITS_PER_LONG, b->width - i);
+		bitmap_write(word, bitmap_read(val, i, n), b->start + i, n);
+	}
+	bitmap_to_arr32(row->word, word, PASW_ROW_BITS);
+
+	return 0;
+}
+
