@@ -11,6 +11,10 @@ class ABI:
             yield { "name": n } | (spec if spec else {})
 
 
+def words(cfg):
+    return (cfg["Width"] + 31) // 32
+
+
 class Design:
     class Field:
         def __init__(self, reg, cfg):
@@ -71,6 +75,7 @@ class Design:
             out += f".reg = {self.cfg['Start address']}, "
             out += f".len = {self.cfg['Number of entries']}, "
             out += f".stride = {self.cfg['Address step']}, "
+            out += f".words = {words(self.cfg)}, "
             out += "},\n"
             out += f"\t\t.name = \"{self.short}\",\n"
             out += f"\t\t.nr_fields = {self.nr_fields},\n"
@@ -155,6 +160,7 @@ class Design:
     def __init__(self, name, abi, regs, conf):
         self.name, self.abi, self.regs, self.conf = name, abi, Design.Regs(regs), Design.Conf(conf)
         self.tables = []
+        self.max_words = 0
 
     def available(self, abi, reg=None, field=None, table=None):
         if reg or field:
@@ -177,6 +183,8 @@ class Design:
     def emit(self, pr):
         nr_stats = self.emit_stats(pr)
         self.emit_tables(pr)
+
+        pr.writeln(f"static_assert({self.max_words} <= __PASW_ROW_WORDS);\n")
 
         pr.writeln(f"static const struct pasw_abi {self.name}_pasw_abi = {{")
         pr.writeln("\t.attr = {")
@@ -212,6 +220,7 @@ class Design:
         tables = ""
         nr_stats = 0
         for stat in self.regs.each_stat():
+            self.max_words = max(self.max_words, words(stat.cfg))
             pr.writeln(stat.fields(self.name))
             if tables:
                 tables += "\n"
@@ -237,11 +246,13 @@ class Design:
         replica = self.regs.reg_by_name(tabi["replica"]) if "replica" in tabi else None
 
         self.tables.append(name)
+        self.max_words = max(self.max_words, words(reg.cfg))
 
         pr.writeln(f"static const struct pasw_t_{name} {self.name}_pasw_t_{name} = {{")
         pr.writeln("\t.table = {")
         pr.writeln(f"\t\t.reg    = {reg.cfg['Start address']:>5},")
         pr.writeln(f"\t\t.stride = {reg.cfg['Address step']:>5},")
+        pr.writeln(f"\t\t.words  = {words(reg.cfg):>5},")
         pr.writeln(f"\t\t.len    = {reg.cfg['Number of entries']:>5},")
         if ways := reg.cfg.get("Number of tables"):
             pr.writeln(f"\t\t.ways   = {ways:>5},")

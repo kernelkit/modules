@@ -183,7 +183,7 @@ int pasw_row_load(struct pasw_row *row, struct pasw *sw)
 		return -EOPNOTSUPP;
 
 	return regmap_bulk_read(sw->regs, t->reg + row->idx * t->stride,
-				row->word, t->stride);
+				row->word, t->words);
 }
 
 int pasw_row_store(const struct pasw_row *row, struct pasw *sw)
@@ -195,14 +195,35 @@ int pasw_row_store(const struct pasw_row *row, struct pasw *sw)
 		return -EOPNOTSUPP;
 
 	err = regmap_bulk_write(sw->regs, t->reg + row->idx * t->stride,
-				row->word, t->stride);
+				row->word, t->words);
 	if (err)
 		return err;
 
 	if (t->replica_reg)
 		err = regmap_bulk_write(sw->regs, t->replica_reg + row->idx * t->stride,
-					row->word, t->stride);
+					row->word, t->words);
 
+	return err;
+}
+
+int pasw_table_clear(struct pasw *sw, const struct pasw_table *t)
+{
+	size_t n = t->len * t->stride;
+	u32 *zero;
+	int err;
+
+	if (!pasw_table_ok(t))
+		return -EOPNOTSUPP;
+
+	zero = kcalloc(n, sizeof(*zero), GFP_KERNEL);
+	if (!zero)
+		return -ENOMEM;
+
+	err = regmap_bulk_write(sw->regs, t->reg, zero, n);
+	if (!err && t->replica_reg)
+		err = regmap_bulk_write(sw->regs, t->replica_reg, zero, n);
+
+	kfree(zero);
 	return err;
 }
 
