@@ -128,6 +128,7 @@ tables:
     fields:
       mac_addr:
       gid:
+    replica: "L2 SA Hash Lookup Table"
   l2_coll_aging:
     src: "L2 Aging Collision Table"
     fields:
