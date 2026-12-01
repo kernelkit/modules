@@ -28,21 +28,22 @@
 
 #endif	/* field_get */
 
+#include <linux/bitmap.h>
 #include <linux/bug.h>
 #include <linux/regmap.h>
 
 #include "pasw.h"
 #include "pasw-abi.h"
 
-u64 pasw_hash(u64 key, u8 key_bits, u8 hash_bits)
+u32 pasw_hash(const unsigned long *key, unsigned int key_bits, u8 hash_bits)
 {
-	u64 hash = 0;
-	u8 i = 0;
+	unsigned int i;
+	u32 hash = 0;
 
 	for (i = 0; i < key_bits; i += hash_bits)
-		hash ^= field_get(GENMASK(i + hash_bits, i), key);
+		hash ^= bitmap_read(key, i, min_t(unsigned int, hash_bits, key_bits - i));
 
-	return hash & ((1 << hash_bits) - 1);
+	return hash;
 }
 
 static u64 pasw_field_get(const u32 *word, const struct pasw_field *f)
@@ -152,7 +153,7 @@ int pasw_var_mod(struct pasw *sw, const struct pasw_var *v, u32 clr, u32 set)
 	return 0;
 }
 
-u64 pasw_table_hash(const struct pasw_table *t, u64 key, u8 key_bits)
+u32 pasw_table_hash(const struct pasw_table *t, const unsigned long *key, unsigned int key_bits)
 {
 	u32 hash_bits;
 
@@ -175,6 +176,11 @@ void pasw_table_hashway(const struct pasw_table *t, u32 idx, u32 *hash, u32 *way
 	*way = field_get(way_mask, idx);
 }
 
+static u32 pasw_row_reg(const struct pasw_row *row, u32 base)
+{
+	return base + row->idx * row->table->stride;
+}
+
 int pasw_row_load(struct pasw_row *row, struct pasw *sw)
 {
 	const struct pasw_table *t = row->table;
@@ -182,8 +188,29 @@ int pasw_row_load(struct pasw_row *row, struct pasw *sw)
 	if (!pasw_table_ok(t))
 		return -EOPNOTSUPP;
 
-	return regmap_bulk_read(sw->regs, t->reg + row->idx * t->stride,
-				row->word, t->stride);
+	return regmap_bulk_read(sw->regs, pasw_row_reg(row, t->reg), row->word, t->words);
+}
+
+/* Returns 1 if the row's replica differs from it, 0 if it matches or
+ * the table has no replica.
+ */
+int pasw_row_cmp_replica(const struct pasw_row *row, struct pasw *sw)
+{
+	const struct pasw_table *t = row->table;
+	u32 word[__PASW_ROW_WORDS];
+	int err;
+
+	if (!pasw_table_ok(t))
+		return -EOPNOTSUPP;
+
+	if (!t->replica_reg)
+		return 0;
+
+	err = regmap_bulk_read(sw->regs, pasw_row_reg(row, t->replica_reg), word, t->words);
+	if (err)
+		return err;
+
+	return !!memcmp(word, row->word, t->words * sizeof(*word));
 }
 
 int pasw_row_store(const struct pasw_row *row, struct pasw *sw)
@@ -194,15 +221,35 @@ int pasw_row_store(const struct pasw_row *row, struct pasw *sw)
 	if (!pasw_table_ok(t))
 		return -EOPNOTSUPP;
 
-	err = regmap_bulk_write(sw->regs, t->reg + row->idx * t->stride,
-				row->word, t->stride);
+	err = regmap_bulk_write(sw->regs, pasw_row_reg(row, t->reg), row->word, t->words);
 	if (err)
 		return err;
 
 	if (t->replica_reg)
-		err = regmap_bulk_write(sw->regs, t->replica_reg + row->idx * t->stride,
-					row->word, t->stride);
+		err = regmap_bulk_write(sw->regs, pasw_row_reg(row, t->replica_reg),
+					row->word, t->words);
 
+	return err;
+}
+
+int pasw_table_clear(struct pasw *sw, const struct pasw_table *t)
+{
+	size_t n = t->len * t->stride;
+	u32 *zero;
+	int err;
+
+	if (!pasw_table_ok(t))
+		return -EOPNOTSUPP;
+
+	zero = kcalloc(n, sizeof(*zero), GFP_KERNEL);
+	if (!zero)
+		return -ENOMEM;
+
+	err = regmap_bulk_write(sw->regs, t->reg, zero, n);
+	if (!err && t->replica_reg)
+		err = regmap_bulk_write(sw->regs, t->replica_reg, zero, n);
+
+	kfree(zero);
 	return err;
 }
 
@@ -245,6 +292,26 @@ int pasw_row_mod(struct pasw_row *row, const struct pasw_field *field, u64 clr, 
 		return -EOPNOTSUPP;
 
 	pasw_field_mod(row->word, field, clr, set);
+	return 0;
+}
+
+#define PASW_ROW_BITS (__PASW_ROW_WORDS * 32)
+
+int pasw_row_set_bits(struct pasw_row *row, const struct pasw_bits *b, const unsigned long *val)
+{
+	DECLARE_BITMAP(word, PASW_ROW_BITS);
+	unsigned int i, n;
+
+	if (!pasw_table_ok(row->table) || !pasw_bits_ok(b))
+		return -EOPNOTSUPP;
+
+	bitmap_from_arr32(word, row->word, PASW_ROW_BITS);
+	for (i = 0; i < b->width; i += BITS_PER_LONG) {
+		n = min_t(unsigned int, BITS_PER_LONG, b->width - i);
+		bitmap_write(word, bitmap_read(val, i, n), b->start + i, n);
+	}
+	bitmap_to_arr32(row->word, word, PASW_ROW_BITS);
+
 	return 0;
 }
 

@@ -5,6 +5,7 @@ ccflags-y := -I$(src)/include
 CFLAGS_tag_pasw.o += -I$(srctree)/net/dsa
 
 pasw-objs += pasw-abi.o
+pasw-objs += pasw-acl.o
 pasw-objs += pasw-clk.o
 pasw-objs += pasw-core.o
 pasw-objs += pasw-dcb.o

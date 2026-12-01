@@ -7,6 +7,7 @@
 
 #include "pasw.h"
 #include "pasw-abi.h"
+#include "pasw-acl.h"
 #include "pasw-clk.h"
 #include "pasw-l2.h"
 #include "pasw-vlan.h"
@@ -338,6 +339,7 @@ static int pasw_dso_setup(struct dsa_switch *ds)
 	err = err ? : pasw_tc_setup(sw);
 	err = err ? : pasw_vlan_setup(sw);
 	err = err ? : pasw_l2_setup(sw);
+	err = err ? : pasw_acl_setup(sw);
 	return err;
 }
 
@@ -411,9 +413,9 @@ static const struct dsa_switch_ops pasw_dsos = {
 	.port_txtstamp       = pasw_dso_port_txtstamp,
 	/* TC */
 	.port_setup_tc       = pasw_dso_port_setup_tc,
-/* 	.cls_flower_add      = pasw_dso_cls_flower_add, */
-/* 	.cls_flower_del      = pasw_dso_cls_flower_del, */
-/* 	.cls_flower_stats    = pasw_dso_cls_flower_stats, */
+	.cls_flower_add      = pasw_dso_cls_flower_add,
+	.cls_flower_del      = pasw_dso_cls_flower_del,
+	.cls_flower_stats    = pasw_dso_cls_flower_stats,
 	/* DCB */
 	.port_get_default_prio = pasw_dso_port_get_default_prio,
 	.port_set_default_prio = pasw_dso_port_set_default_prio,
@@ -445,7 +447,18 @@ u8 pasw_prio_from_queue(struct pasw *sw, u8 q)
 
 int pasw_init(struct pasw *sw)
 {
+	u32 version;
 	int err;
+
+	err = pasw_var_get(sw, &sw->abi->var.version, &version);
+	if (err)
+		return err;
+
+	if (version != sw->abi->attr.core_version) {
+		dev_err(sw->dev, "Core version %#010x is not supported, the driver is built for %#010x\n",
+			version, sw->abi->attr.core_version);
+		return -ENODEV;
+	}
 
 	sw->ds.priv = sw;
 	sw->ds.dev = sw->dev;

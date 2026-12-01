@@ -2,6 +2,8 @@
 
 #include <linux/etherdevice.h>
 #include <linux/if_bridge.h>
+#include <linux/seq_file.h>
+#include <linux/dsa/tag_pasw.h>
 
 #include "pasw.h"
 #include "pasw-abi.h"
@@ -182,6 +184,14 @@ static int pasw_l2_flush_all(struct pasw *sw)
 	return pasw_l2_flush(sw, &match);
 }
 
+static u32 pasw_l2_hash(struct pasw *sw, u16 gid, u64 addr)
+{
+	DECLARE_BITMAP(key, 64);
+
+	bitmap_from_u64(key, addr | ((u64)gid << 48));
+	return pasw_table_hash(pasw_table(sw, l2_da_hash), key, 49);
+}
+
 static int __pasw_l2_fdb_del(struct pasw *sw, struct pasw_l2_match *match,
 			     u16 gid, u64 addr)
 {
@@ -190,8 +200,7 @@ static int __pasw_l2_fdb_del(struct pasw *sw, struct pasw_l2_match *match,
 	u64 caddr;
 
 	match->hash.match = true;
-	match->hash.val = pasw_table_hash(pasw_table(sw, l2_da_hash),
-					  addr | ((u64)gid << 48), 49),
+	match->hash.val = pasw_l2_hash(sw, gid, addr);
 
 	pasw_l2_iter_init(sw, &iter, match);
 	while ((err = pasw_l2_iter_next(sw, &iter)) == 1) {
@@ -224,15 +233,14 @@ static int __pasw_l2_fdb_del_learned(struct pasw *sw, u16 gid, u64 addr)
 	return err;
 }
 
-int pasw_l2_fdb_add_static(struct pasw *sw, int port, u16 gid, const u8 *addr)
+static int __pasw_l2_fdb_add_static(struct pasw *sw, int port, u16 gid, const u8 *addr)
 {
 	u64 addr64 = ether_addr_to_u64(addr);
 	struct pasw_l2_match match = {
 		.status = PASW_L2_INVALID_BIT,
 		.hash = {
 			.match = true,
-			.val = pasw_table_hash(pasw_table(sw, l2_da_hash),
-					       addr64 | ((u64)gid << 48), 49),
+			.val = pasw_l2_hash(sw, gid, addr64),
 		},
 	};
 	struct pasw_l2_iter iter;
@@ -273,6 +281,17 @@ out_enable:
 	return err;
 }
 
+/* The reserved groups always go to the CPU only, see
+ * pasw_l2_trap_reserved_mc().
+ */
+int pasw_l2_fdb_add_static(struct pasw *sw, int port, u16 gid, const u8 *addr)
+{
+	if (pasw_is_reserved_mc(addr))
+		return port == sw->abi->attr.cpu_port ? 0 : -EBUSY;
+
+	return __pasw_l2_fdb_add_static(sw, port, gid, addr);
+}
+
 int pasw_l2_fdb_del_static(struct pasw *sw, int port, u16 gid, const u8 *addr)
 {
 	struct pasw_l2_match match = {
@@ -283,6 +302,9 @@ int pasw_l2_fdb_del_static(struct pasw *sw, int port, u16 gid, const u8 *addr)
 		},
 	};
 	int err;
+
+	if (pasw_is_reserved_mc(addr))
+		return 0;
 
 	err = pasw_l2_set_hw_learn_age(sw, false);
 	if (err)
@@ -301,7 +323,7 @@ int pasw_l2_set_aging_time(struct pasw *sw, unsigned int msecs)
 {
 #define PASW_L2_AGE_CNT 20
 	struct pasw_row age_time = { .table = pasw_table(sw, l2_age_time) };
-	struct pasw_tick *tick = pasw_tick_get(sw, PASW_TICK, 0);
+	struct pasw_tick *tick = pasw_tick_get(sw, 0);
 	unsigned long ticks;
 	int err;
 
@@ -322,6 +344,95 @@ int pasw_l2_set_aging_time(struct pasw *sw, unsigned int msecs)
 	return err ? :pasw_row_store(&age_time, sw);
 }
 
+static void pasw_l2_show_replica(struct seq_file *s, struct pasw *sw,
+				 const struct pasw_row *row, const char *name)
+{
+	int diff = pasw_row_cmp_replica(row, sw);
+
+	if (diff)
+		seq_printf(s, " %s%s", diff < 0 ? "?" : "!", name);
+}
+
+/* Lists every entry in use. Learned entries show their age status.
+ * Replicas that differ from their primary are marked with a "!", ones
+ * that could not be read with a "?".
+ */
+int pasw_l2_show(struct seq_file *s, struct pasw *sw)
+{
+	struct pasw_l2_match match = {
+		.status = PASW_L2_VALID_BITS | PASW_L2_RESERVED_BIT | PASW_L2_STATIC_BIT,
+	};
+	const struct pasw_t_l2_da_hash *ta = pasw_t(sw, l2_da_hash);
+	const struct pasw_t_l2_dst *td = pasw_t(sw, l2_dst);
+	int err, status, gid;
+	struct pasw_l2_iter iter;
+	u32 hash, way, dst;
+	char loc[16], st[8];
+	u8 addr[ETH_ALEN];
+	u64 addr64;
+
+	seq_puts(s, "IDX    LOCATION  STATUS  GID  ADDRESS            DESTINATION  REPLICAS\n");
+
+	pasw_l2_iter_init(sw, &iter, &match);
+	while ((err = pasw_l2_iter_next(sw, &iter)) == 1) {
+		status = pasw_row_geti(&iter.entry->aging, &pasw_t(sw, l2_aging)->status);
+		gid = pasw_row_geti(&iter.entry->addr, &ta->gid);
+		pasw_row_get(&iter.entry->addr, &ta->mac_addr, &addr64);
+		u64_to_ether_addr(addr64, addr);
+
+		if (iter.entry == &iter.hash) {
+			pasw_table_hashway(pasw_table(sw, l2_da_hash), iter.dst.idx, &hash, &way);
+			snprintf(loc, sizeof(loc), "%02x:%u", hash, way);
+		} else {
+			snprintf(loc, sizeof(loc), "coll %u", iter.entry->addr.idx);
+		}
+
+		if (status == PASW_L2_STATIC)
+			strscpy(st, "static");
+		else if (status == PASW_L2_RESERVED)
+			strscpy(st, "rsvd");
+		else
+			snprintf(st, sizeof(st), "%d", status);
+
+		seq_printf(s, "0x%03x  %-8s  %-6s  %3d  %pM  ", iter.dst.idx, loc, st, gid, addr);
+
+		dst = pasw_row_geti(&iter.dst, &td->dst);
+		if (pasw_row_geti(&iter.dst, &td->pkt_drop))
+			seq_printf(s, "%-11s", "drop");
+		else if (pasw_row_geti(&iter.dst, &td->uc))
+			seq_printf(s, "port%-7u", dst);
+		else
+			seq_printf(s, "mc%-9u", dst);
+
+		/* Only the tables of the hash entries have replicas */
+		pasw_l2_show_replica(s, sw, &iter.entry->addr, "sa");
+		pasw_l2_show_replica(s, sw, &iter.entry->aging_stat, "aging-stat");
+		pasw_l2_show_replica(s, sw, &iter.dst, "dst");
+
+		seq_putc(s, '\n');
+	}
+
+	return err;
+}
+
+/* Bridges decide which of the IEEE reserved groups to forward. On
+ * standalone ports, every frame goes to the CPU anyway.
+ */
+static int pasw_l2_trap_reserved_mc(struct pasw *sw)
+{
+	u8 addr[ETH_ALEN];
+	int err, i;
+
+	ether_addr_copy(addr, eth_reserved_addr_base);
+	for (i = 0; i < PASW_NR_RESERVED_MC; i++, addr[5]++) {
+		err = __pasw_l2_fdb_add_static(sw, sw->abi->attr.cpu_port, 0, addr);
+		if (err)
+			return err;
+	}
+
+	return 0;
+}
+
 int pasw_l2_setup(struct pasw *sw)
 {
 	unsigned int aging_time = jiffies_to_msecs(BR_DEFAULT_AGEING_TIME);
@@ -329,5 +440,6 @@ int pasw_l2_setup(struct pasw *sw)
 
 	err = pasw_l2_flush_all(sw);
 	err = err ? : pasw_l2_set_aging_time(sw, aging_time);
+	err = err ? : pasw_l2_trap_reserved_mc(sw);
 	return err;
 }

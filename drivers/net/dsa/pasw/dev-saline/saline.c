@@ -154,7 +154,7 @@ struct saline_hw_bar0 {
 		u8 regs[SZ_64K];
 	} ptp_tx_ts;
 	struct {
-		u8 regs[SZ_64K];
+		u8 regs[SZ_256K];
 	} pasw;
 } __packed;
 
@@ -714,7 +714,7 @@ static int saline_probe_sw(struct saline *ssw)
 		.reg_bits = 32,
 		.val_bits = 32,
 		.reg_shift  = -2,
-		.max_register = SZ_16K - 1,
+		.max_register = sizeof_field(struct saline_hw_bar0, pasw) / 4 - 1,
 	};
 
 	struct dsa_chip_data *chip;

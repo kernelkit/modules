@@ -11,6 +11,14 @@ class ABI:
             yield { "name": n } | (spec if spec else {})
 
 
+def enum_prefix(name):
+    return f"PASW_{name.upper()}"
+
+
+def words(cfg):
+    return (cfg["Width"] + 31) // 32
+
+
 class Design:
     class Field:
         def __init__(self, reg, cfg):
@@ -50,6 +58,10 @@ class Design:
 
             return out
 
+        def bits(self):
+            start, end = self.cfg["Start bit"], self.cfg["End bit"]
+            return f"{{ .start = {start}, .width = {end - start + 1} }}"
+
     class Stat:
         def __init__(self, long, cfg):
             self.long, self.cfg = long, cfg
@@ -71,6 +83,7 @@ class Design:
             out += f".reg = {self.cfg['Start address']}, "
             out += f".len = {self.cfg['Number of entries']}, "
             out += f".stride = {self.cfg['Address step']}, "
+            out += f".words = {words(self.cfg)}, "
             out += "},\n"
             out += f"\t\t.name = \"{self.short}\",\n"
             out += f"\t\t.nr_fields = {self.nr_fields},\n"
@@ -131,6 +144,26 @@ class Design:
                 return "PASW_TAG_2B_PORT_QUEUE"
             return "PASW_TAG_UNSUPPORTED"
 
+        @staticmethod
+        def _list_attr(abi, attr):
+            prefix = enum_prefix(abi["name"])
+            ids = { match: id for id, match in abi["entries"].items() }
+
+            out = []
+            for entry in attr:
+                if id := ids.get(entry.get(abi["match"])):
+                    members = ", ".join(f".{m} = {entry[k]}" for m, k in abi["members"].items())
+                    out.append(f"[{prefix}_{id.upper()}] = {{ {members} }}")
+
+            return "{ " + ", ".join(out) + " }" if out else None
+
+        @staticmethod
+        def _lookup(spec, key):
+            try:
+                return spec[key]
+            except (KeyError, IndexError, TypeError):
+                return {}
+
         def attr_by_abi(self, abi):
             if abi["name"] in self._computed_attrs:
                 return self._computed_attrs[abi["name"]](abi)
@@ -142,9 +175,12 @@ class Design:
                 case list():
                     path = src
 
-            attr = reduce(lambda spec, key: spec.get(key, {}), path, self.spec["hwconf"])
+            attr = reduce(Design.Conf._lookup, path, self.spec["hwconf"])
             if not attr:
                 return None
+
+            if "entries" in abi:
+                return self._list_attr(abi, attr)
 
             if abi.get("type") == "const char *":
                 return "\"" + attr + "\""
@@ -155,6 +191,7 @@ class Design:
     def __init__(self, name, abi, regs, conf):
         self.name, self.abi, self.regs, self.conf = name, abi, Design.Regs(regs), Design.Conf(conf)
         self.tables = []
+        self.max_words = 0
 
     def available(self, abi, reg=None, field=None, table=None):
         if reg or field:
@@ -177,6 +214,8 @@ class Design:
     def emit(self, pr):
         nr_stats = self.emit_stats(pr)
         self.emit_tables(pr)
+
+        pr.writeln(f"static_assert({self.max_words} <= __PASW_ROW_WORDS);\n")
 
         pr.writeln(f"static const struct pasw_abi {self.name}_pasw_abi = {{")
         pr.writeln("\t.attr = {")
@@ -212,6 +251,7 @@ class Design:
         tables = ""
         nr_stats = 0
         for stat in self.regs.each_stat():
+            self.max_words = max(self.max_words, words(stat.cfg))
             pr.writeln(stat.fields(self.name))
             if tables:
                 tables += "\n"
@@ -237,11 +277,13 @@ class Design:
         replica = self.regs.reg_by_name(tabi["replica"]) if "replica" in tabi else None
 
         self.tables.append(name)
+        self.max_words = max(self.max_words, words(reg.cfg))
 
-        pr.writeln(f"static const struct pasw_t_{name} {self.name}_pasw_t_{name} = {{")
+        pr.writeln(f"static const struct pasw_t_{tabi.get('like', name)} {self.name}_pasw_t_{name} = {{")
         pr.writeln("\t.table = {")
         pr.writeln(f"\t\t.reg    = {reg.cfg['Start address']:>5},")
         pr.writeln(f"\t\t.stride = {reg.cfg['Address step']:>5},")
+        pr.writeln(f"\t\t.words  = {words(reg.cfg):>5},")
         pr.writeln(f"\t\t.len    = {reg.cfg['Number of entries']:>5},")
         if ways := reg.cfg.get("Number of tables"):
             pr.writeln(f"\t\t.ways   = {ways:>5},")
@@ -257,7 +299,8 @@ class Design:
                 continue
 
             rf = rf.sliced(fabi)
-            pr.writeln(f"\t.{f:<{align}} = {rf.initializer(False)},")
+            init = rf.bits() if fabi.get("wide") else rf.initializer(False)
+            pr.writeln(f"\t.{f:<{align}} = {init},")
 
         pr.writeln("};\n")
 
@@ -266,8 +309,15 @@ class Design:
         for aabi in self.abi.each("attributes"):
             self.emit_attr(pr, aabi, align)
 
+    def attr_default(self, aabi):
+        f = self.regs.field(*aabi["default"])
+        return f"0x{f.cfg['Default value']:x}" if f else None
+
     def emit_attr(self, pr, aabi, align):
-        a = self.conf.attr_by_abi(aabi)
+        if "default" in aabi:
+            a = self.attr_default(aabi)
+        else:
+            a = self.conf.attr_by_abi(aabi)
         if a == None:
             if aabi.get("mandatory", True):
                 raise ValueError(f"Design \"{self.name}\" does not define mandatory attribute \"{aabi['name']}\"")
@@ -335,9 +385,24 @@ def header_emit(pr, abi):
     pr.writeln("#endif\n")
 
     for tabi in abi.each("tables"):
+        if "like" in tabi:
+            continue
+
         with StructPrinter(pr, f"pasw_t_{tabi['name']}") as ts:
             ts.emit("struct pasw_table", "table")
-            [ ts.emit("struct pasw_field", f) for f in sorted(tabi["fields"]) ]
+            for f, fabi in sorted(tabi["fields"].items()):
+                wide = fabi and fabi.get("wide")
+                ts.emit("struct pasw_bits" if wide else "struct pasw_field", f)
+
+    for aabi in abi.each("attributes"):
+        if "entries" not in aabi:
+            continue
+
+        with EnumPrinter(pr, f"pasw_{aabi['name']}", prefix=enum_prefix(aabi["name"])) as e:
+            [ e.emit(id) for id in aabi["entries"] ]
+
+        with StructPrinter(pr, f"pasw_attr_{aabi['name']}") as ts:
+            [ ts.emit("u8", m) for m in aabi["members"] ]
 
     with StructPrinter(pr, "pasw_abi") as a:
         with StructPrinter(a, "", member="attr") as attrs:
@@ -348,7 +413,11 @@ def header_emit(pr, abi):
                     # it in the ABI
                     continue
 
-                attrs.emit(aabi.get("type", "u8"), aabi["name"])
+                if "entries" in aabi:
+                    attrs.emit(f"struct pasw_attr_{aabi['name']}", aabi["name"],
+                               f"[__MAX_{enum_prefix(aabi['name'])}]")
+                else:
+                    attrs.emit(aabi.get("type", "u8"), aabi["name"])
 
         with StructPrinter(a, "", member="var") as vars:
             for vabi in abi.each("variables"):
@@ -356,7 +425,7 @@ def header_emit(pr, abi):
 
         with StructPrinter(a, "", member="table") as tables:
             for tabi in abi.each("tables"):
-                tables.emit(f"const struct pasw_t_{tabi['name']} *", tabi["name"])
+                tables.emit(f"const struct pasw_t_{tabi.get('like', tabi['name'])} *", tabi["name"])
 
         with StructPrinter(a, "", member="stats") as stats:
             stats.emit("size_t", "nr_stats")
