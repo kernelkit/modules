@@ -9,7 +9,7 @@
 #include "pasw-abi.h"
 #include "pasw-clk.h"
 
-/* The shapers' tick rates are derived from PTP tick 0, which is set
+/* The shapers' tick rates are derived from core tick 0, which is set
  * up to run at 1 MHz. Each subsequent tick is 10x slower.
  */
 #define PASW_TC_SHAPER_TICK_HZ	   (1 * HZ_PER_MHZ)
@@ -201,13 +201,13 @@ static int pasw_tc_shaper_tick(struct pasw *sw, enum pasw_tc_shaper_type type,
 			       u64 rate, u32 burst, u8 *tick, u32 *tokens)
 {
 	const struct pasw_field *tokf = &pasw_t(sw, shaper_rate)->tokens;
-	int i, n = sw->abi->attr.nr_of_ptp_ticks, sel = -1;
+	int i, n = sw->abi->attr.nr_of_ticks, sel = -1;
 	bool cbs = type == PASW_TC_SHAPER_CBS;
 	unsigned long tick_rate;
 	u64 tok;
 
 	for (i = cbs ? 0 : n - 1; i >= 0 && i < n; i += cbs ? 1 : -1) {
-		tick_rate = pasw_tick_rate(pasw_tick_get(sw, PASW_PTP_TICK, i));
+		tick_rate = pasw_tick_rate(pasw_tick_get(sw, i));
 		if (!tick_rate)
 			continue;
 
@@ -702,7 +702,7 @@ int pasw_dso_port_setup_tc(struct dsa_switch *ds, int port,
 
 static int pasw_tc_setup_shapers(struct pasw *sw)
 {
-	struct pasw_tick *tick = pasw_tick_get(sw, PASW_PTP_TICK, 0);
+	struct pasw_tick *tick = pasw_tick_get(sw, 0);
 	struct pasw_row en = { .table = pasw_table(sw, shaper_en) };
 	int err;
 
