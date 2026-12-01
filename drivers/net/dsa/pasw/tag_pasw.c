@@ -91,9 +91,11 @@ static struct sk_buff *pasw_tag_pq_rcv(struct sk_buff *skb, struct net_device *d
 	skb->dev = user;
 
 	/* Reason 0: the switch forwarded the frame to the CPU along
-	 * with any other ports. Anything else is a trap.
+	 * with any other ports. Anything else is a trap, as are the
+	 * reserved groups, which only go to the CPU.
 	 */
-	if (!get_unaligned_be16(tag + PASW_TAG_PQ_TO_CPU_REASON))
+	if (!get_unaligned_be16(tag + PASW_TAG_PQ_TO_CPU_REASON) &&
+	    !pasw_is_reserved_mc(eth_hdr(skb)->h_dest))
 		dsa_default_offload_fwd_mark(skb);
 
 	pasw_tag_pq_rcv_tstamp(skb, tag);
