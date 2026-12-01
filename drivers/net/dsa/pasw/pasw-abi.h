@@ -39,6 +39,7 @@ struct pasw_table {
 	u32 len:20;
 	u32 stride:6;
 	u32 ways:4;
+	u8 words;	/* holding data, out of stride */
 
 	/* Some tables are replicated to allow for parallel
 	 * lookups. For such tables, this holds the base
@@ -66,6 +67,8 @@ struct pasw_row {
 #define __PASW_ROW_WORDS 8
 	u32 word[__PASW_ROW_WORDS];
 };
+
+int pasw_table_clear(struct pasw *sw, const struct pasw_table *t);
 
 int pasw_row_load(struct pasw_row *row, struct pasw *sw);
 int pasw_row_store(const struct pasw_row *row, struct pasw *sw);
