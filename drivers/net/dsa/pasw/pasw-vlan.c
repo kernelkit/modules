@@ -46,12 +46,14 @@ static int pasw_vlan_flush(struct pasw *sw, struct pasw_vlan *vlan)
 	return pasw_row_store(&vlan->ve, sw);
 }
 
-static int pasw_vlan_put(struct pasw *sw, struct pasw_vlan *vlan)
+static int pasw_vlan_put(struct pasw *sw, struct pasw_vlan *vlan, int port)
 {
 	int err;
 
-	if (--vlan->refcnt)
-		return 0;
+	if (--vlan->refcnt) {
+		err = pasw_row_mod(&vlan->ve, &pasw_t(sw, vlan)->port_mask, BIT(port), 0);
+		return err ? : pasw_row_store(&vlan->ve, sw);
+	}
 
 	err = pasw_vlan_flush(sw, vlan);
 	if (err)
@@ -103,9 +105,11 @@ int pasw_vlan_port_set_bridged(struct pasw *sw, int port, unsigned brnum, u16 *p
 	int err;
 
 	if (vp->vlan) {
-		err = pasw_vlan_put(sw, vp->vlan);
+		err = pasw_vlan_put(sw, vp->vlan, port);
 		if (err)
 			return err;
+
+		vp->vlan = NULL;
 	}
 
 	vlan = pasw_vlan_get(sw, &brnum);
@@ -121,7 +125,7 @@ int pasw_vlan_port_set_bridged(struct pasw *sw, int port, unsigned brnum, u16 *p
 	*pvid = vlan->vid;
 	return 0;
 err_put:
-	pasw_vlan_put(sw, vlan);
+	pasw_vlan_put(sw, vlan, port);
 	return err;
 }
 
@@ -132,9 +136,11 @@ int pasw_vlan_port_set_standalone(struct pasw *sw, int port, u16 *pvid)
 	int err;
 
 	if (vp->vlan) {
-		err = pasw_vlan_put(sw, vp->vlan);
+		err = pasw_vlan_put(sw, vp->vlan, port);
 		if (err)
 			return err;
+
+		vp->vlan = NULL;
 	}
 
 	vlan = pasw_vlan_get(sw, NULL);
@@ -152,7 +158,7 @@ int pasw_vlan_port_set_standalone(struct pasw *sw, int port, u16 *pvid)
 	*pvid = vlan->vid;
 	return 0;
 err_put:
-	pasw_vlan_put(sw, vlan);
+	pasw_vlan_put(sw, vlan, port);
 	return err;
 }
 
