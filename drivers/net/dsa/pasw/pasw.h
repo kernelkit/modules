@@ -13,6 +13,7 @@ struct phylink_mac_ops;
 struct regmap;
 
 struct pasw_abi;
+struct pasw_acls;
 struct pasw_clks;
 struct pasw_tc;
 struct pasw_vlans;
@@ -46,6 +47,7 @@ struct pasw {
 	struct dsa_switch ds;
 	struct dentry *debugfs;
 
+	struct pasw_acls *acls;
 	struct pasw_vlans *vlans;
 	struct pasw_clks *clks;
 	struct pasw_tc *tc;
