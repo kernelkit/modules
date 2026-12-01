@@ -309,8 +309,15 @@ class Design:
         for aabi in self.abi.each("attributes"):
             self.emit_attr(pr, aabi, align)
 
+    def attr_default(self, aabi):
+        f = self.regs.field(*aabi["default"])
+        return f"0x{f.cfg['Default value']:x}" if f else None
+
     def emit_attr(self, pr, aabi, align):
-        a = self.conf.attr_by_abi(aabi)
+        if "default" in aabi:
+            a = self.attr_default(aabi)
+        else:
+            a = self.conf.attr_by_abi(aabi)
         if a == None:
             if aabi.get("mandatory", True):
                 raise ValueError(f"Design \"{self.name}\" does not define mandatory attribute \"{aabi['name']}\"")
