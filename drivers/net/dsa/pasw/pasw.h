@@ -75,6 +75,12 @@ int pasw_dso_port_get_apptrust(struct dsa_switch *ds, int port, u8 *sel, int *ns
 int pasw_tc_setup(struct pasw *sw);
 int pasw_dso_port_setup_tc(struct dsa_switch *ds, int port,
 			   enum tc_setup_type type, void *type_data);
+int pasw_dso_cls_flower_add(struct dsa_switch *ds, int port,
+			    struct flow_cls_offload *cls, bool ingress);
+int pasw_dso_cls_flower_del(struct dsa_switch *ds, int port,
+			    struct flow_cls_offload *cls, bool ingress);
+int pasw_dso_cls_flower_stats(struct dsa_switch *ds, int port,
+			      struct flow_cls_offload *cls, bool ingress);
 
 /* pasw-debugfs.c */
 #ifdef CONFIG_DEBUG_FS
