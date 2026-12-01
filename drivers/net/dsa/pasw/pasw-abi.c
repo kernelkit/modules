@@ -176,6 +176,11 @@ void pasw_table_hashway(const struct pasw_table *t, u32 idx, u32 *hash, u32 *way
 	*way = field_get(way_mask, idx);
 }
 
+static u32 pasw_row_reg(const struct pasw_row *row, u32 base)
+{
+	return base + row->idx * row->table->stride;
+}
+
 int pasw_row_load(struct pasw_row *row, struct pasw *sw)
 {
 	const struct pasw_table *t = row->table;
@@ -183,8 +188,29 @@ int pasw_row_load(struct pasw_row *row, struct pasw *sw)
 	if (!pasw_table_ok(t))
 		return -EOPNOTSUPP;
 
-	return regmap_bulk_read(sw->regs, t->reg + row->idx * t->stride,
-				row->word, t->words);
+	return regmap_bulk_read(sw->regs, pasw_row_reg(row, t->reg), row->word, t->words);
+}
+
+/* Returns 1 if the row's replica differs from it, 0 if it matches or
+ * the table has no replica.
+ */
+int pasw_row_cmp_replica(const struct pasw_row *row, struct pasw *sw)
+{
+	const struct pasw_table *t = row->table;
+	u32 word[__PASW_ROW_WORDS];
+	int err;
+
+	if (!pasw_table_ok(t))
+		return -EOPNOTSUPP;
+
+	if (!t->replica_reg)
+		return 0;
+
+	err = regmap_bulk_read(sw->regs, pasw_row_reg(row, t->replica_reg), word, t->words);
+	if (err)
+		return err;
+
+	return !!memcmp(word, row->word, t->words * sizeof(*word));
 }
 
 int pasw_row_store(const struct pasw_row *row, struct pasw *sw)
@@ -195,13 +221,12 @@ int pasw_row_store(const struct pasw_row *row, struct pasw *sw)
 	if (!pasw_table_ok(t))
 		return -EOPNOTSUPP;
 
-	err = regmap_bulk_write(sw->regs, t->reg + row->idx * t->stride,
-				row->word, t->words);
+	err = regmap_bulk_write(sw->regs, pasw_row_reg(row, t->reg), row->word, t->words);
 	if (err)
 		return err;
 
 	if (t->replica_reg)
-		err = regmap_bulk_write(sw->regs, t->replica_reg + row->idx * t->stride,
+		err = regmap_bulk_write(sw->regs, pasw_row_reg(row, t->replica_reg),
 					row->word, t->words);
 
 	return err;
