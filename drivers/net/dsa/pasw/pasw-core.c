@@ -413,9 +413,9 @@ static const struct dsa_switch_ops pasw_dsos = {
 	.port_txtstamp       = pasw_dso_port_txtstamp,
 	/* TC */
 	.port_setup_tc       = pasw_dso_port_setup_tc,
-/* 	.cls_flower_add      = pasw_dso_cls_flower_add, */
-/* 	.cls_flower_del      = pasw_dso_cls_flower_del, */
-/* 	.cls_flower_stats    = pasw_dso_cls_flower_stats, */
+	.cls_flower_add      = pasw_dso_cls_flower_add,
+	.cls_flower_del      = pasw_dso_cls_flower_del,
+	.cls_flower_stats    = pasw_dso_cls_flower_stats,
 	/* DCB */
 	.port_get_default_prio = pasw_dso_port_get_default_prio,
 	.port_set_default_prio = pasw_dso_port_set_default_prio,

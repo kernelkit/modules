@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+#include <linux/etherdevice.h>
 #include <linux/math64.h>
 #include <linux/units.h>
 #include <net/pkt_cls.h>
@@ -7,6 +8,7 @@
 
 #include "pasw.h"
 #include "pasw-abi.h"
+#include "pasw-acl.h"
 #include "pasw-clk.h"
 
 /* The shapers' tick rates are derived from core tick 0, which is set
@@ -674,6 +676,149 @@ static int pasw_tc_query_caps(struct pasw *sw, struct tc_query_caps_base *base)
 		return -EOPNOTSUPP;
 
 	caps->validate_queue_counts = true;
+	return 0;
+}
+
+static int pasw_tc_flower_match(struct flow_rule *rule, struct pasw_acl_rule *r,
+				struct netlink_ext_ack *extack)
+{
+	struct flow_dissector *d = rule->match.dissector;
+
+	if (d->used_keys & ~(BIT_ULL(FLOW_DISSECTOR_KEY_CONTROL) |
+			     BIT_ULL(FLOW_DISSECTOR_KEY_BASIC) |
+			     BIT_ULL(FLOW_DISSECTOR_KEY_ETH_ADDRS) |
+			     BIT_ULL(FLOW_DISSECTOR_KEY_VLAN))) {
+		NL_SET_ERR_MSG_MOD(extack, "Only MAC addresses, VLAN and EtherType can be matched");
+		return -EOPNOTSUPP;
+	}
+
+	if (flow_rule_match_has_control_flags(rule, extack))
+		return -EOPNOTSUPP;
+
+	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_BASIC)) {
+		struct flow_match_basic m;
+
+		flow_rule_match_basic(rule, &m);
+		if (m.mask->ip_proto) {
+			NL_SET_ERR_MSG_MOD(extack, "Matching on the IP protocol is not supported");
+			return -EOPNOTSUPP;
+		}
+
+		r->val[PASW_ACL_FIELDS_ETYPE] = ntohs(m.key->n_proto);
+		r->mask[PASW_ACL_FIELDS_ETYPE] = ntohs(m.mask->n_proto);
+	}
+
+	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_ETH_ADDRS)) {
+		struct flow_match_eth_addrs m;
+
+		flow_rule_match_eth_addrs(rule, &m);
+		r->val[PASW_ACL_FIELDS_DA] = ether_addr_to_u64(m.key->dst);
+		r->mask[PASW_ACL_FIELDS_DA] = ether_addr_to_u64(m.mask->dst);
+		r->val[PASW_ACL_FIELDS_SA] = ether_addr_to_u64(m.key->src);
+		r->mask[PASW_ACL_FIELDS_SA] = ether_addr_to_u64(m.mask->src);
+	}
+
+	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_VLAN)) {
+		struct flow_match_vlan m;
+
+		flow_rule_match_vlan(rule, &m);
+
+		/* The switch can not tell C-tags from S-tags. Matching on
+		 * the VID or PCP already requires a tag.
+		 */
+		if (!m.mask->vlan_id && !m.mask->vlan_priority) {
+			r->val[PASW_ACL_FIELDS_HAS_VLAN] = !!m.mask->vlan_tpid;
+			r->mask[PASW_ACL_FIELDS_HAS_VLAN] = !!m.mask->vlan_tpid;
+		}
+
+		r->val[PASW_ACL_FIELDS_VID] = m.key->vlan_id;
+		r->mask[PASW_ACL_FIELDS_VID] = m.mask->vlan_id;
+		r->val[PASW_ACL_FIELDS_PCP] = m.key->vlan_priority;
+		r->mask[PASW_ACL_FIELDS_PCP] = m.mask->vlan_priority;
+	}
+
+	return 0;
+}
+
+static int pasw_tc_flower_action(struct pasw *sw, struct flow_rule *rule,
+				 struct pasw_acl_rule *r, struct netlink_ext_ack *extack)
+{
+	const struct flow_action_entry *act;
+	struct dsa_port *dp;
+	int i;
+
+	flow_action_for_each(i, act, &rule->action) {
+		switch (act->id) {
+		case FLOW_ACTION_DROP:
+			r->act.drop = true;
+			break;
+		case FLOW_ACTION_TRAP:
+			r->act.cpu = true;
+			break;
+		case FLOW_ACTION_REDIRECT:
+			dp = dsa_port_from_netdev(act->dev);
+			if (IS_ERR(dp) || dp->ds != &sw->ds) {
+				NL_SET_ERR_MSG_MOD(extack, "Can only redirect to a port on the same switch");
+				return -EOPNOTSUPP;
+			}
+
+			r->act.redirect = true;
+			r->act.port = dp->index;
+			break;
+		case FLOW_ACTION_PRIORITY:
+			if (act->priority >= sw->abi->attr.nr_of_queues) {
+				NL_SET_ERR_MSG_FMT_MOD(extack, "Priority must be below %u",
+						       sw->abi->attr.nr_of_queues);
+				return -EOPNOTSUPP;
+			}
+
+			r->act.force_queue = true;
+			r->act.queue = pasw_queue_from_prio(sw, act->priority);
+			break;
+		default:
+			NL_SET_ERR_MSG_MOD(extack, "Only drop, trap, redirect and skbedit priority are supported");
+			return -EOPNOTSUPP;
+		}
+	}
+
+	return 0;
+}
+
+int pasw_dso_cls_flower_add(struct dsa_switch *ds, int port,
+			    struct flow_cls_offload *cls, bool ingress)
+{
+	struct flow_rule *rule = flow_cls_offload_flow_rule(cls);
+	struct netlink_ext_ack *extack = cls->common.extack;
+	struct pasw *sw = ds->priv;
+	struct pasw_acl_rule r = {
+		.owner = PASW_ACL_TC,
+		.cookie = cls->cookie,
+		.prio = cls->common.prio,
+		.port = port,
+	};
+	int err;
+
+	if (!ingress) {
+		NL_SET_ERR_MSG_MOD(extack, "Only ingress filters can be offloaded");
+		return -EOPNOTSUPP;
+	}
+
+	err = pasw_tc_flower_match(rule, &r, extack);
+	err = err ? : pasw_tc_flower_action(sw, rule, &r, extack);
+	return err ? : pasw_acl_add(sw, &r, extack);
+}
+
+int pasw_dso_cls_flower_del(struct dsa_switch *ds, int port,
+			    struct flow_cls_offload *cls, bool ingress)
+{
+	pasw_acl_del(ds->priv, PASW_ACL_TC, cls->cookie, port);
+	return 0;
+}
+
+/* The ACL engine has four shared match counters, not one per rule */
+int pasw_dso_cls_flower_stats(struct dsa_switch *ds, int port,
+			      struct flow_cls_offload *cls, bool ingress)
+{
 	return 0;
 }
 
