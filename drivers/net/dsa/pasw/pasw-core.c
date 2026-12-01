@@ -7,6 +7,7 @@
 
 #include "pasw.h"
 #include "pasw-abi.h"
+#include "pasw-acl.h"
 #include "pasw-clk.h"
 #include "pasw-l2.h"
 #include "pasw-vlan.h"
@@ -338,6 +339,7 @@ static int pasw_dso_setup(struct dsa_switch *ds)
 	err = err ? : pasw_tc_setup(sw);
 	err = err ? : pasw_vlan_setup(sw);
 	err = err ? : pasw_l2_setup(sw);
+	err = err ? : pasw_acl_setup(sw);
 	return err;
 }
 

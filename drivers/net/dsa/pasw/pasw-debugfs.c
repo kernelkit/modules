@@ -4,6 +4,7 @@
 
 #include "pasw.h"
 #include "pasw-abi.h"
+#include "pasw-acl.h"
 
 static struct dentry *pasw_debugfsdir;
 
@@ -72,9 +73,17 @@ static int pasw_debugfs_stats_show(struct seq_file *s, void *offset)
 
 DEFINE_SHOW_ATTRIBUTE(pasw_debugfs_stats);
 
+static int pasw_debugfs_acl_show(struct seq_file *s, void *offset)
+{
+	return pasw_acl_show(s, s->private);
+}
+
+DEFINE_SHOW_ATTRIBUTE(pasw_debugfs_acl);
+
 int pasw_debugfs_setup(struct pasw *sw)
 {
 	sw->debugfs = debugfs_create_dir(dev_name(sw->dev), pasw_debugfsdir);
+	debugfs_create_file("acl", 0444, sw->debugfs, sw, &pasw_debugfs_acl_fops);
 	debugfs_create_file("stats", 0444, sw->debugfs, sw, &pasw_debugfs_stats_fops);
 	return 0;
 }
