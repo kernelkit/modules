@@ -5,6 +5,7 @@
 #include "pasw.h"
 #include "pasw-abi.h"
 #include "pasw-acl.h"
+#include "pasw-l2.h"
 
 static struct dentry *pasw_debugfsdir;
 
@@ -80,10 +81,35 @@ static int pasw_debugfs_acl_show(struct seq_file *s, void *offset)
 
 DEFINE_SHOW_ATTRIBUTE(pasw_debugfs_acl);
 
+static int pasw_debugfs_fdb_show(struct seq_file *s, void *offset)
+{
+	return pasw_l2_show(s, s->private);
+}
+
+/* Size the buffer for a full table up front, as seq_file would
+ * otherwise walk the table again each time it grows the buffer.
+ */
+static int pasw_debugfs_fdb_open(struct inode *inode, struct file *file)
+{
+	struct pasw *sw = inode->i_private;
+	size_t lines = 1 + pasw_table(sw, l2_da_hash)->len + pasw_table(sw, l2_coll)->len;
+
+	return single_open_size(file, pasw_debugfs_fdb_show, sw, lines * 96);
+}
+
+static const struct file_operations pasw_debugfs_fdb_fops = {
+	.owner   = THIS_MODULE,
+	.open    = pasw_debugfs_fdb_open,
+	.read    = seq_read,
+	.llseek  = seq_lseek,
+	.release = single_release,
+};
+
 int pasw_debugfs_setup(struct pasw *sw)
 {
 	sw->debugfs = debugfs_create_dir(dev_name(sw->dev), pasw_debugfsdir);
 	debugfs_create_file("acl", 0444, sw->debugfs, sw, &pasw_debugfs_acl_fops);
+	debugfs_create_file("fdb", 0444, sw->debugfs, sw, &pasw_debugfs_fdb_fops);
 	debugfs_create_file("stats", 0444, sw->debugfs, sw, &pasw_debugfs_stats_fops);
 	return 0;
 }

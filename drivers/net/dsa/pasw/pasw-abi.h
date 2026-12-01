@@ -83,6 +83,7 @@ int pasw_table_clear(struct pasw *sw, const struct pasw_table *t);
 
 int pasw_row_load(struct pasw_row *row, struct pasw *sw);
 int pasw_row_store(const struct pasw_row *row, struct pasw *sw);
+int pasw_row_cmp_replica(const struct pasw_row *row, struct pasw *sw);
 
 int pasw_row_get(const struct pasw_row *row, const struct pasw_field *f, u64 *val);
 int pasw_row_geti(const struct pasw_row *row, const struct pasw_field *field);
