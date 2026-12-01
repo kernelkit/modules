@@ -89,7 +89,12 @@ static struct sk_buff *pasw_tag_pq_rcv(struct sk_buff *skb, struct net_device *d
 		return NULL;
 
 	skb->dev = user;
-	dsa_default_offload_fwd_mark(skb);
+
+	/* Reason 0: the switch forwarded the frame to the CPU along
+	 * with any other ports. Anything else is a trap.
+	 */
+	if (!get_unaligned_be16(tag + PASW_TAG_PQ_TO_CPU_REASON))
+		dsa_default_offload_fwd_mark(skb);
 
 	pasw_tag_pq_rcv_tstamp(skb, tag);
 
