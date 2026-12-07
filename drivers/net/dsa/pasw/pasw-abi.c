@@ -88,10 +88,9 @@ static void pasw_field_mod(u32 *word, const struct pasw_field *f, u64 clr, u64 s
 
 bool pasw_field_fits(const struct pasw_field *f, u64 val)
 {
-	u32 word[2] = { 0, 0 };
+	BUG_ON(!pasw_field_ok(f));
 
-	pasw_field_set(word, f, val);
-	return pasw_field_get(word, f) == val;
+	return fls64(val) <= hweight32(f->mask) + hweight32(f->mask_hi);
 }
 
 int pasw_var_get(struct pasw *sw, const struct pasw_var *v, u32 *val)
