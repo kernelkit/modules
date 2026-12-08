@@ -3,7 +3,7 @@
 #ifndef _PASW_ABI_H
 #define _PASW_ABI_H
 
-u64 pasw_hash(u64 key, u8 key_bits, u8 hash_bits);
+u32 pasw_hash(const unsigned long *key, unsigned int key_bits, u8 hash_bits);
 
 struct pasw;
 
@@ -18,6 +18,17 @@ static inline bool pasw_field_ok(const struct pasw_field *f)
 }
 
 bool pasw_field_fits(const struct pasw_field *f, u64 val);
+
+/* A field that may be wider than 64 bits, accessed as a bitmap */
+struct pasw_bits {
+	u16 start;
+	u16 width;
+};
+
+static inline bool pasw_bits_ok(const struct pasw_bits *b)
+{
+	return b && b->width;
+}
 
 struct pasw_var {
 	u32 reg;
@@ -39,6 +50,7 @@ struct pasw_table {
 	u32 len:20;
 	u32 stride:6;
 	u32 ways:4;
+	u8 words;	/* holding data, out of stride */
 
 	/* Some tables are replicated to allow for parallel
 	 * lookups. For such tables, this holds the base
@@ -56,24 +68,29 @@ static inline bool pasw_table_ok(const struct pasw_table *t)
 	return t && t->len;
 }
 
-u64 pasw_table_hash(const struct pasw_table *t, u64 key, u8 key_bits);
+u32 pasw_table_hash(const struct pasw_table *t, const unsigned long *key, unsigned int key_bits);
 void pasw_table_hashway(const struct pasw_table *t, u32 idx, u32 *hash, u32 *way);
 
 struct pasw_row {
 	const struct pasw_table *table;
 	u32 idx;
 
-#define __PASW_ROW_WORDS 8
+#define __PASW_ROW_WORDS 17
 	u32 word[__PASW_ROW_WORDS];
 };
 
+int pasw_table_clear(struct pasw *sw, const struct pasw_table *t);
+
 int pasw_row_load(struct pasw_row *row, struct pasw *sw);
 int pasw_row_store(const struct pasw_row *row, struct pasw *sw);
+int pasw_row_cmp_replica(const struct pasw_row *row, struct pasw *sw);
 
 int pasw_row_get(const struct pasw_row *row, const struct pasw_field *f, u64 *val);
 int pasw_row_geti(const struct pasw_row *row, const struct pasw_field *field);
 int pasw_row_set(struct pasw_row *row, const struct pasw_field *f, u64 val);
 int pasw_row_mod(struct pasw_row *row, const struct pasw_field *f, u64 clr, u64 set);
+
+int pasw_row_set_bits(struct pasw_row *row, const struct pasw_bits *b, const unsigned long *val);
 
 struct pasw_stat_field {
 	struct pasw_field field;

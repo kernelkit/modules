@@ -32,14 +32,5 @@ its Tx and Rx clocks are connected and run at the same rate.  Ports
 with asymmetric clocks are skipped with a warning.  The driver fails
 to probe if no port is usable.
 
-
-In-Kernel API
--------------
-
-`pg210_ptp_gettime()` lets other drivers read the timer without
-going through `/dev/ptpN`.  `pasw-saline` uses it for scheduled
-traffic and resolves it with `symbol_get()`, so `pg210-ptp` is not a
-hard dependency.
-
 [ptp]:   https://docs.kernel.org/driver-api/ptp.html
 [pg210]: https://docs.amd.com/r/en-US/pg210-25g-ethernet

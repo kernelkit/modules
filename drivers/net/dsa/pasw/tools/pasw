@@ -10,7 +10,7 @@ from functools import reduce
 class Mem32:
     WORD_SHIFT = 2
 
-    def Open(mempath: str, offs:int=0, size:int=(64 << 10)):
+    def Open(mempath: str, offs:int=0, size:int=(256 << 10)):
         mf = open(mempath, "r+b")
         mem = mmap.mmap(mf.fileno(), length=size, offset=offs)
         return Mem32(mem)

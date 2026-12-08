@@ -11,20 +11,42 @@ defines:
   _BPDU: 1
   _COLORING: 1
   _COLORING_W: 1
+  _CONF_ACL_PRE_LOOKUP_SPORT: 1
+  _CONF_ACL_PRE_LOOKUP_SPORT_W: 1
   _CONF_INGRESS_ACL: 1
   _CONF_INGRESS_ACL_ACTION_DROP: 1
   _CONF_INGRESS_ACL_ACTION_DROP_W: 1
+  _CONF_INGRESS_ACL_ACTION_FORCE_COLOR: 1
+  _CONF_INGRESS_ACL_ACTION_FORCE_COLOR_W: 1
+  _CONF_INGRESS_ACL_ACTION_FORCE_MMP: 1
+  _CONF_INGRESS_ACL_ACTION_FORCE_MMP_W: 1
   _CONF_INGRESS_ACL_ACTION_FORCE_QUEUE: 1
   _CONF_INGRESS_ACL_ACTION_FORCE_QUEUE_W: 1
+  _CONF_INGRESS_ACL_ACTION_SEND2CPU: 1
+  _CONF_INGRESS_ACL_ACTION_SEND2CPU_W: 1
+  _CONF_INGRESS_ACL_ACTION_SEND2PORT: 1
+  _CONF_INGRESS_ACL_ACTION_SEND2PORT_W: 1
   _CONF_INGRESS_ACL_ACTION_STREAM_ID: 1
   _CONF_INGRESS_ACL_ACTION_STREAM_ID_W: 1
+  _CONF_INGRESS_ACL_ACTION_UPDATE_STAT_CNT: 1
+  _CONF_INGRESS_ACL_ACTION_UPDATE_STAT_CNT_W: 1
+  _CONF_INGRESS_ACL_PRE_LOOKUP_L2:
+  - 1
+  _CONF_INGRESS_ACL_PRE_LOOKUP_L3:
+  - 1
+  _CONF_INGRESS_ACL_PRE_LOOKUP_L4:
+  - 1
+  _CONF_INGRESS_ACL_PRE_LOOKUP_SPORT:
+  - 1
+  _CONF_INGRESS_ACL_PRE_LOOKUP_VLAN:
+  - 1
   _CONF_INGRESS_ACL_W: 1
   _DECODE_AVTP: 1
   _DECODE_AVTP_W: 1
+  _DEFAULT_PORT_ACL_ACTION: 1
+  _DEFAULT_PORT_ACL_ACTION_W: 1
   _DERIVED_EOP_FILTER: 1
   _DERIVED_EOP_FILTER_W: 1
-  _DERIVED_IGNORE_IP_CHECKSUM: 1
-  _DERIVED_IGNORE_IP_CHECKSUM_W: 1
   _DERIVED_IINFO: 1
   _DERIVED_IINFO_W: 1
   _DERIVED_INGRESS_PORT_MIB: 1
@@ -37,10 +59,16 @@ defines:
   _DERIVED_L2_TABLE_W: 1
   _DERIVED_LEARNING: 1
   _DERIVED_LEARNING_W: 1
-  _DERIVED_MC_HANDLING: 1
-  _DERIVED_MC_HANDLING_W: 1
+  _DERIVED_OINFO: 1
+  _DERIVED_OINFO_W: 1
+  _DERIVED_PTP_2_STEP: 1
+  _DERIVED_PTP_2_STEP_W: 1
+  _DERIVED_PTP_IF: 1
+  _DERIVED_PTP_IF_W: 1
   _DERIVED_SA_LOOKUP: 1
   _DERIVED_SA_LOOKUP_W: 1
+  _DERIVED_STATISTICS_ACL: 1
+  _DERIVED_STATISTICS_ACL_W: 1
   _DERIVED_TOS_TO_QUEUE: 1
   _DERIVED_TOS_TO_QUEUE_W: 1
   _DERIVED_UPDATE_IP: 1
@@ -61,6 +89,8 @@ defines:
   _FRER_W: 1
   _FROM_CPU_TAG: 1
   _FROM_CPU_TAG_W: 1
+  _HAS_MEM_TABLE: 1
+  _HAS_MEM_TABLE_W: 1
   _HAS_SPECIAL_DECODE: 1
   _HAS_SPECIAL_DECODE_W: 1
   _HW_CONF_APB: 1
@@ -73,14 +103,14 @@ defines:
   _HW_MBF_W: 1
   _HW_PKT_LENGTH: 1
   _HW_PKT_LENGTH_W: 1
+  _HW_RX_PTP_IF: 1
+  _HW_RX_PTP_IF_W: 1
   _HW_SOURCE_MBSC: 1
   _HW_SOURCE_MBSC_W: 1
   _IGNORE_CELL_SIZE_CHECK: 1
   _IGNORE_CELL_SIZE_CHECK_W: 1
   _INGRESS_ADMISSION_CONTROL: 1
   _INGRESS_ADMISSION_CONTROL_W: 1
-  _INGRESS_RATE_CONTROL: 1
-  _INGRESS_RATE_CONTROL_W: 1
   _L2EGRESSVLAN: 1
   _L2EGRESSVLAN_W: 1
   _L2INGRESSVLAN: 1
@@ -89,24 +119,33 @@ defines:
   _L2__W: 1
   _L3_: 1
   _L3__W: 1
+  _L4_: 1
+  _L4__W: 1
   _LEARNING_SA_LOOKUP: 1
   _LEARNING_SA_LOOKUP_W: 1
   _LEGACY_INTERFACES: 0
   _LEGACY_INTERFACES_W: 0
+  _MEM_TABLE_NAME: doc/memory_function.csv
   _PORT_BASED_LEARNING: 1
   _PORT_BASED_LEARNING_W: 1
   _PSFP: 1
   _PSFP_W: 1
+  _PTP: 1
+  _PTP_W: 1
   _SLICES_IDENTICAL: 1
   _SLICES_IDENTICAL_W: 1
   _SLICE_MMP: true
   _SLICE_MMP_W: 1
   _SPANNING_TREE: 1
   _SPANNING_TREE_W: 1
+  _STATISTICS_ACL: 1
+  _STATISTICS_ACL_W: 1
   _STATISTICS_FWD: 1
   _STATISTICS_FWD_W: 1
   _STATISTICS_SA_CHANGE: 1
   _STATISTICS_SA_CHANGE_W: 1
+  _STATISTICS_SMON: 1
+  _STATISTICS_SMON_W: 1
   _SVLAN_IGNORE: 1
   _SVLAN_IGNORE_W: 1
   _TO_CPU_TAG: 1
@@ -134,6 +173,66 @@ defines:
   c_AH802_SERVICE_TAG_ID: 0xe788
   c_AH_PROTO: 0x33
   c_ARP_ID: 0x806
+  c_B3_A0_LIMIT: 0x15d
+  c_B3_A0_LIMIT_W: 9
+  c_B3_A0_STYLE: 2
+  c_B3_A0_STYLE_W: 1
+  c_B3_A0_WIDTH: 9
+  c_B3_A0_WIDTH_W: 4
+  c_B3_A1_LIMIT: 0x29
+  c_B3_A1_LIMIT_W: 6
+  c_B3_A1_STYLE: 1
+  c_B3_A1_STYLE_W: 1
+  c_B3_A1_WIDTH: 6
+  c_B3_A1_WIDTH_W: 3
+  c_B3_A2_LIMIT: 0xa6
+  c_B3_A2_LIMIT_W: 8
+  c_B3_A2_STYLE: 1
+  c_B3_A2_STYLE_W: 1
+  c_B3_A2_WIDTH: 8
+  c_B3_A2_WIDTH_W: 3
+  c_B3_A3_LIMIT: 0xae
+  c_B3_A3_LIMIT_W: 8
+  c_B3_A3_STYLE: 0
+  c_B3_A3_STYLE_W: 0
+  c_B3_A3_WIDTH: 8
+  c_B3_A3_WIDTH_W: 3
+  c_B3_A4_LIMIT: 0x2be
+  c_B3_A4_LIMIT_W: 10
+  c_B3_A4_STYLE: 0
+  c_B3_A4_STYLE_W: 0
+  c_B3_A4_WIDTH: 10
+  c_B3_A4_WIDTH_W: 4
+  c_B3_B0_LIMIT: 0x27
+  c_B3_B0_LIMIT_W: 6
+  c_B3_B0_STYLE: 0
+  c_B3_B0_STYLE_W: 0
+  c_B3_B0_WIDTH: 6
+  c_B3_B0_WIDTH_W: 3
+  c_B3_B1_LIMIT: 0x287
+  c_B3_B1_LIMIT_W: 10
+  c_B3_B1_STYLE: 1
+  c_B3_B1_STYLE_W: 1
+  c_B3_B1_WIDTH: 10
+  c_B3_B1_WIDTH_W: 4
+  c_B3_B2_LIMIT: 0x51
+  c_B3_B2_LIMIT_W: 7
+  c_B3_B2_STYLE: 2
+  c_B3_B2_STYLE_W: 1
+  c_B3_B2_WIDTH: 7
+  c_B3_B2_WIDTH_W: 3
+  c_B3_B3_LIMIT: 0x149
+  c_B3_B3_LIMIT_W: 9
+  c_B3_B3_STYLE: 0
+  c_B3_B3_STYLE_W: 0
+  c_B3_B3_WIDTH: 9
+  c_B3_B3_WIDTH_W: 4
+  c_B3_B4_LIMIT: 0x189
+  c_B3_B4_LIMIT_W: 9
+  c_B3_B4_STYLE: 2
+  c_B3_B4_STYLE_W: 1
+  c_B3_B4_WIDTH: 9
+  c_B3_B4_WIDTH_W: 4
   c_BGP_PORT: 0xb3
   c_BOOTP_UDP_PORT1: 0x43
   c_BOOTP_UDP_PORT2: 0x44
@@ -144,15 +243,16 @@ defines:
   c_BUCKET_W: 2
   c_CAPWAP_UDP_DP1: 0x147e
   c_CAPWAP_UDP_DP2: 0x147f
-  c_CARRY_PULL: 13
-  c_CARRY_PULL_W: 4
-  c_CARRY_WIDTH: 0x10
-  c_CARRY_WIDTH_W: 4
+  c_CARRY_PULL: 0x14
+  c_CARRY_PULL_W: 5
+  c_CARRY_WIDTH: 0x1b
+  c_CARRY_WIDTH_W: 5
   c_CFM_ID: 0x289
   c_COLOR: 3
-  c_CONF_ACL_LARGE_REASON_CODE: 14
-  c_CONF_ACL_SMALL_REASON_CODE: 6
-  c_CONF_ACL_TCAM_REASON_CODE: 4
+  c_CONF_ACL_LARGE_REASON_CODE: 0x2d
+  c_CONF_ACL_PORT_REASON_CODE: 4
+  c_CONF_ACL_SMALL_REASON_CODE: 13
+  c_CONF_ACL_TCAM_REASON_CODE: 9
   c_CONF_ADDR_WIDTH: 0x10
   c_CONF_ADDR_WIDTH_W: 4
   c_CONF_DATA_WIDTH: 0x20
@@ -160,22 +260,24 @@ defines:
   c_CONF_INGRESS_ACL_DROPID: 0x24
   c_CONF_INGRESS_ACL_MULTI_NR_OF_TABLES: 0
   c_CONF_INGRESS_ACL_MULTI_NR_OF_TABLES_W: 0
-  c_CONF_INGRESS_ACL_RULES_W: 1
-  c_CONF_INGRESS_ACL_SEARCH_SIZE: 0x40
-  c_CONF_INGRESS_ACL_SEARCH_SIZE_W: 6
-  c_CONF_INGRESS_ACL_TOTAL_ENTRIES: 0x4a
-  c_CONF_INGRESS_ACL_TOTAL_ENTRIES_W: 7
+  c_CONF_INGRESS_ACL_RULES_W: 4
+  c_CONF_INGRESS_ACL_SEARCH_SIZE: 0x100
+  c_CONF_INGRESS_ACL_SEARCH_SIZE_W: 8
+  c_CONF_INGRESS_ACL_STAT_CNT: 4
+  c_CONF_INGRESS_ACL_STAT_CNT_W: 2
+  c_CONF_INGRESS_ACL_TOTAL_ENTRIES: 0x124
+  c_CONF_INGRESS_ACL_TOTAL_ENTRIES_W: 9
   c_CPU_PHYPORT: 4
   c_CPU_PHYPORT_W: 2
   c_CPU_PORT: 4
   c_CPU_PORT_W: 2
-  c_CPU_REASON_BYTES: 1
-  c_CPU_REASON_RANGE: 4
-  c_CPU_REASON_RANGE_W: 2
-  c_CPU_TAG_BITS: 0x10
-  c_CPU_TAG_BITS_W: 4
-  c_CPU_TAG_BYTES: 2
-  c_CPU_TAG_BYTES_W: 1
+  c_CPU_REASON_BYTES: 2
+  c_CPU_REASON_RANGE: 0x10
+  c_CPU_REASON_RANGE_W: 4
+  c_CPU_TAG_BITS: 0x68
+  c_CPU_TAG_BITS_W: 7
+  c_CPU_TAG_BYTES: 13
+  c_CPU_TAG_BYTES_W: 4
   c_CPU_TAG_QUEUE_BYTE: 1
   c_CPU_TAG_QUEUE_BYTE_W: 1
   c_CUSTOMER_VLAN_ID: 0x81
@@ -198,12 +300,24 @@ defines:
   c_EGRESS_VLAN_TRANSLATION_PAR_TABLES_W: 1
   c_EGRESS_VLAN_TRANSLATION_SMALL_TABLE: 0x10
   c_EGRESS_VLAN_TRANSLATION_SMALL_TABLE_W: 4
-  c_EGRESS_VLAN_TRANSLATION_TCAM_ENTRIES: 3
+  c_EGRESS_VLAN_TRANSLATION_TCAM_ENTRIES: 4
   c_EGRESS_VLAN_TRANSLATION_TCAM_ENTRIES_W: 2
   c_EGR_PORT_DISABLED: 0x7e
   c_EIGRP_PROTO: 0x58
   c_EMPTY_DEST_DROPID: 0x7f
   c_ESP_PROTO: 0x32
+  c_EVAL_INIT_PORT_0: 0
+  c_EVAL_INIT_PORT_0_W: 0
+  c_EVAL_SAMPLE_DIV: 1
+  c_EVAL_SAMPLE_DIV_INIT: 0
+  c_EVAL_SAMPLE_DIV_INIT_W: 0
+  c_EVAL_SAMPLE_DIV_W: 1
+  c_EVAL_SAMPLE_DIV_WIDTH: 3
+  c_EVAL_SAMPLE_DIV_WIDTH_W: 2
+  c_EVAL_SAMPLE_PORTS: 1
+  c_EVAL_SAMPLE_PORTS_W: 1
+  c_EVAL_SAMPLE_PORT_0: 4
+  c_EVAL_SAMPLE_PORT_0_W: 2
   c_FCOE_ID: 0x689
   c_FOLD_CNT: 9
   c_FOLD_CNT_W: 4
@@ -212,6 +326,12 @@ defines:
   c_FRER_MAX_HISTORY_LENGTH: 4
   c_FRER_MAX_HISTORY_LENGTH_W: 3
   c_FROM_CPU_ID: 0x9899
+  c_FROM_CPU_TIMESTAMP_CMD_BYTE: 2
+  c_FROM_CPU_TIMESTAMP_CMD_BYTE_W: 1
+  c_FROM_CPU_TIMESTAMP_END: 12
+  c_FROM_CPU_TIMESTAMP_END_W: 4
+  c_FROM_CPU_TIMESTAMP_START: 3
+  c_FROM_CPU_TIMESTAMP_START_W: 2
   c_FROM_NORMAL_PKT_PROC: 0
   c_FULL_PORT: 5
   c_FULL_PORT_W: 3
@@ -229,6 +349,14 @@ defines:
   c_HASHKEY_W: 6
   c_HIT_INDEX_W: 8
   c_HOPOPT_PROTO: 0
+  c_I2E_PORT_AUX: 5
+  c_I2E_PORT_AUX_W: 3
+  c_I2E_SRCPORT: 6
+  c_I2E_SRCPORT_W: 3
+  c_I2E_VLAN_AUX: 3
+  c_I2E_VLAN_AUX_W: 2
+  c_I2E_VLAN_COUNT: 3
+  c_I2E_VLAN_COUNT_W: 2
   c_ICMP_PROTO: 1
   c_IEEE_1588_DA_MAC1: 0x11b19000000
   c_IEEE_1588_DA_MAC2: 0x180c200000e
@@ -248,10 +376,9 @@ defines:
   c_INGRESS_GATE_LIST_DEPTH: 0x10
   c_INGRESS_GATE_LIST_DEPTH_W: 4
   c_INGRESS_MBSC_DROPID: 3
-  c_INGRESS_MMP_DEPTH: 4
-  c_INGRESS_MMP_DEPTH_W: 2
+  c_INGRESS_MMP_DEPTH: 8
+  c_INGRESS_MMP_DEPTH_W: 3
   c_INGRESS_PORT_RATE_LIMITER_DROPID: 2
-  c_INGRESS_RATE_CONTROL_DROPID: 5
   c_IPV4_ID: 8
   c_IPV4_L3MC_ADDR_ID_24: 0x5e0001
   c_IPV6_ID: 0xdd86
@@ -272,8 +399,8 @@ defines:
   c_ISIS_ID: 0x7088
   c_KEY_SIZE: 0x31
   c_KEY_SIZE_W: 6
-  c_L2MCADDR: 8
-  c_L2MCADDR_W: 3
+  c_L2MCADDR: 0x20
+  c_L2MCADDR_W: 5
   c_L2TABLE_BUCKETS: 4
   c_L2TABLE_BUCKETS_W: 2
   c_L2TABLE_HASHKEY: 0x100
@@ -319,27 +446,30 @@ defines:
   c_MPLS_UC_ID: 0x4788
   c_MULTICAST_BIT: 0x28
   c_NON_VLAN_MEMBER_DROPID: 10
-  c_NR_OF_CPU_REASONS: 0x4e
-  c_NR_OF_CPU_REASONS_BITS: 7
-  c_NR_OF_CPU_REASONS_W: 8
+  c_NR_OF_CPU_REASONS: 0x12d
+  c_NR_OF_CPU_REASONS_BITS: 9
+  c_NR_OF_CPU_REASONS_W: 0x10
   c_NR_OF_CUSTOM_HEADERS_SUPPORTED: 2
   c_NR_OF_CUSTOM_HEADERS_SUPPORTED_W: 1
   c_NR_OF_INTERNAL_PORTS: 0
   c_NR_OF_INTERNAL_PORTS_W: 0
   c_NR_OF_MPLS: 4
   c_NR_OF_MPLS_W: 3
+  c_NR_OF_SMON_SET: 1
+  c_NR_OF_SMON_SET_W: 1
   c_NR_OF_TOTAL_CONF_ACL: 1
   c_NR_OF_TOTAL_CONF_ACL_W: 1
   c_NR_OF_TOTAL_TAGS_SUPPORTED_W: 1
   c_NR_OF_TOTAL_VOP: 3
   c_NR_OF_TOTAL_VOP_W: 2
-  c_OBS_LEVEL: 1
+  c_OBS_LEVEL: 0
   c_OSPF_PROTO: 0x59
   c_PHYPORT: 5
   c_PHYPORT_W: 3
   c_PKT_LENGTH_W: 14
   c_PORT_ACL_ACTION: 0
   c_PORT_ACL_ACTION_W: 0
+  c_PORT_DEFAULT_ACL_DROPID: 0x3d
   c_PPPOED_ID: 0x6388
   c_PPPOE_ID: 0x6488
   c_PPPOE_IPV4_ID: 0x2100
@@ -349,8 +479,8 @@ defines:
   c_PRIO: 8
   c_PRIO_W: 3
   c_PTP_ID: 0xf788
-  c_PortAndQueue_DEPTH: 0x20
-  c_PortAndQueue_DEPTH_W: 5
+  c_PortAndQueue_DEPTH: 0x40
+  c_PortAndQueue_DEPTH_W: 6
   c_QUEUES: 8
   c_QUEUES_W: 3
   c_RARP_ID: 0x8035
@@ -369,15 +499,18 @@ defines:
   c_SLICE_MMP: 1
   c_SLICE_MMP_W: 1
   c_SLICE_W: 1
+  c_SMON_MAP_ENTRIES: 0x5000
   c_SNAP_802_1_KEY: 0xf8000003aaaa
   c_SNAP_LLC_KEY: 0x3aaaa
   c_SPANNING_TREE_BLOCKING_DROPID: 9
   c_SPANNING_TREE_LEARNING_DROPID: 8
   c_SPANNING_TREE_LISTEN_DROPID: 7
   c_SRCPORT: 5
+  c_SRCPORT_PRE_LOOKUP_BITS: 2
+  c_SRCPORT_PRE_LOOKUP_BITS_W: 1
   c_SRCPORT_W: 3
-  c_STREAM_FILTER_ENTRIES: 8
-  c_STREAM_FILTER_ENTRIES_W: 3
+  c_STREAM_FILTER_ENTRIES: 0x10
+  c_STREAM_FILTER_ENTRIES_W: 4
   c_STREAM_HANDLE: 0x20
   c_STREAM_HANDLE_W: 5
   c_TAG_PM_BITS: 8
@@ -386,17 +519,19 @@ defines:
   c_TAG_PM_BYTES_W: 1
   c_TCP_LARGER_THAN_1024_PACKETTYPE_ID: 2
   c_TCP_PROTO: 6
+  c_TIMESTAMP_SIZE: 10
+  c_TIMESTAMP_SIZE_W: 4
   c_TOP_MMP: 0
   c_TOP_MMP_W: 0
   c_TOTAL_NEW_VLAN_BITS: 0x60
   c_TOTAL_NEW_VLAN_BITS_W: 7
   c_TO_CPU_ID: 0x9999
-  c_TO_CPU_TAG_BYTES: 6
+  c_TO_CPU_TAG_BYTES: 0x10
   c_TRILL_ID: 0xf322
   c_UDP_LARGER_THAN_1024_PACKETTYPE_ID: 1
   c_UDP_PROTO: 0x11
   c_UNIQUE_CPU_MAC: 3
-  c_UNIT_WIDTH: 0x1e
+  c_UNIT_WIDTH: 0x17
   c_UNIT_WIDTH_W: 5
   c_UNKNOWN_EGRESS_DROPID: 2
   c_UNKNOWN_INGRESS_DROPID: 0
@@ -405,14 +540,16 @@ defines:
   c_VLANS_EGRESS_W: 3
   c_VLANS_INGRESS: 2
   c_VLANS_INGRESS_W: 2
-  c_VLAN_SUPPORTED: 0x20
-  c_VLAN_SUPPORTED_MINUS_ONE: 0x1f
-  c_VLAN_SUPPORTED_MINUS_ONE_W: 5
-  c_VLAN_SUPPORTED_W: 6
-  c_cellBits: 0x200
-  c_cellBits_W: 9
-  c_cellBytes: 0x40
-  c_cellBytes_W: 6
+  c_VLAN_SUPPORTED: 0x1000
+  c_VLAN_SUPPORTED_MINUS_ONE: 0xfff
+  c_VLAN_SUPPORTED_MINUS_ONE_W: 12
+  c_VLAN_SUPPORTED_W: 13
+  c_WRED_DEPTH: 1
+  c_WRED_DEPTH_W: 1
+  c_cellBits: 0x400
+  c_cellBits_W: 10
+  c_cellBytes: 0x80
+  c_cellBytes_W: 7
   c_default_PACKETTYPE_ID: 0x3f
   c_dropRef_Size: 0x20
   c_dropRef_Size_W: 5
@@ -426,68 +563,123 @@ defines:
   c_iHeader_VLAN_W: 5
   c_iHeader_vType: 4
   c_iHeader_vType_W: 2
-  c_use_mux_512: 1
-  c_use_mux_512_W: 1
+  c_use_mux_1024: 1
+  c_use_mux_1024_W: 1
   conf_CONF_INGRESS_Acl_actions:
     0:
+    - _ACL_ACTION_SEND2CPU
     - _ACL_ACTION_DROP
+    - _ACL_ACTION_SEND2PORT
     - _ACL_ACTION_STREAM_ID
+    - _ACL_ACTION_UPDATE_STAT_CNT
+    - _ACL_ACTION_FORCE_COLOR
+    - _ACL_ACTION_FORCE_MMP
     - _ACL_ACTION_FORCE_QUEUE
   conf_CONF_INGRESS_Acl_fields:
     0:
-    - id: 2
+    - id: 15
       name: Source Port
       size: 3
-    - id: 1
+    - id: 14
+      name: Ethernet Type
+      size: 0x10
+    - id: 13
+      name: L4 Protocol
+      size: 8
+    - id: 12
+      name: L4 Destination Port
+      size: 0x10
+    - id: 11
+      name: L4 Source Port
+      size: 0x10
+    - id: 10
+      name: TOS
+      size: 8
+    - id: 9
+      name: IPv6 DA
+      size: 0x80
+    - id: 8
+      name: IPv6 SA
+      size: 0x80
+    - id: 7
+      name: IPv4 DA
+      size: 0x20
+    - id: 6
+      name: IPv4 SA
+      size: 0x20
+    - id: 5
+      name: Outer PCP
+      size: 3
+    - id: 4
+      name: Has VLANs
+      size: 1
+    - id: 3
       name: Outer VID
       size: 12
-    - id: 0
+    - id: 2
+      name: MAC SA
+      size: 0x30
+    - id: 1
       name: MAC DA
       size: 0x30
+    - id: 0
+      name: Rule Pointer
+      size: 4
   conf_CONF_INGRESS_Acl_sizes:
     0:
+    - 4
     - 0x30
     - 12
+    - 1
     - 3
+    - 0x20
+    - 0x80
+    - 8
+    - 0x10
   conf_CONF_INGRESS_large_table:
     0:
-    - 0x40
+    - 0x100
   conf_CONF_INGRESS_nr_fields:
     0:
-    - 3
+    - 0x10
   conf_CONF_INGRESS_par_buckets:
     0:
     - 2
   conf_CONF_INGRESS_pre_lookup:
     0:
-    - 0
+    - 1
   conf_CONF_INGRESS_pre_lookup_fields:
-    0: []
+    0:
+    - SPORT
+    - VLAN
+    - L2
+    - L3
+    - L4
   conf_CONF_INGRESS_rules:
     0:
-    - 2
+    - 10
   conf_CONF_INGRESS_rules_per_entry:
     0:
-    - 3
+    - 10
   conf_CONF_INGRESS_search_bits:
     0:
-    - 0x40
+    - 0x100
   conf_CONF_INGRESS_small_table:
     0:
-    - 8
+    - 0x20
   conf_CONF_INGRESS_tcam_entries:
     0:
-    - 2
+    - 4
   debug_level: 1
   debug_level_W: 1
-  debug_read_comb: true
-  debug_read_comb_W: 1
-  debug_read_depth_w: 9
-  debug_read_depth_w_W: 4
+  debug_read_comb: false
+  debug_read_comb_W: 0
+  debug_read_depth_w: 8
+  debug_read_depth_w_W: 3
   debug_read_width: 0x20
   debug_read_width_W: 5
   ppp_latencies:
-    eopFilter: 5
+    eopFilter: 6
   ram_to_reg:
   - r_l2McTable
   - r_prio2Queue
@@ -518,17 +710,19 @@ hwconf:
   _erm_config:
     accumulated: false
     guarantees: true
-    margin: 0x69
-    max_threshold_bytes: 0x1a04
+    margin: 0x37
+    max_cells: true
+    max_threshold_bytes: 0x1b04
     mode:
     - eql
     per_queue_counter: true
     port_limit: true
-    port_set: 0x14
-    xon_cells: 0x25a
+    port_set: 0
+    qguarantee_cells: 0x18
+    xon_cells: 0x42c
   _mesh_cells_required: null
   _mesh_max_pkt: 0x641
-  _pb_depth: 0x400
+  _pb_depth: 0x800
   _throw_fifo_depth: default
   aclPrefixList:
   - _CONF_INGRESS
@@ -543,21 +737,23 @@ hwconf:
   - 3
   - 4
   all_ports_same_queues: true
-  allow_2c_flopmem: false
+  allow_2c_flopmem: true
   apb_timeout_width: 11
   assert_override: []
   assert_reset_flops: 0
+  async_clocks: true
   axis_mode:
   - true
   barrel_mux_depth: 2
-  barrel_mux_width: 0x80
+  barrel_mux_width: 0x100
   barrel_post_flops: 0
   barrel_pre_flops: 0
   base_dir: ../..
-  base_tick_cnt_w: 0x3b
+  base_tick_cnt_w: 0x50
   block_ccheck_flops: 0
   block_conf_flops: 0
   block_debug_flops: 0
+  block_debug_read_flops: 0
   block_input_flops: 0
   block_output_flops: 0
   bm_cell_multiplier: 1
@@ -596,37 +792,38 @@ hwconf:
   - 8
   buffer_matrix_config:
   - almost_full_margin: 5
-    bank_depth: 0x200
+    bank_depth: 0x400
     nr_of_banks: 2
   bufferloop_ports: []
+  calc_pkt_length: true
   cam_model: default
   cell_mode:
   - false
   cell_rate_mhz:
-  - 122.02380952380952
-  - 122.02380952380952
-  - 122.02380952380952
-  - 122.02380952380952
-  - 122.02380952380952
-  cell_size: 0x200
+  - 17.857142857142858
+  - 17.857142857142858
+  - 17.857142857142858
+  - 17.857142857142858
+  - 1.7857142857142858
+  cell_size: 0x400
   cells_per_core_cycle:
-  - 0.9761904761904762
-  - 0.9761904761904762
-  - 0.9761904761904762
-  - 0.9761904761904762
-  - 0.9761904761904762
+  - 0.5857142857142857
+  - 0.5857142857142857
+  - 0.5857142857142857
+  - 0.5857142857142857
+  - 0.5857142857142857
   cells_per_minpkt:
-  - 2
-  - 2
-  - 2
-  - 2
-  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   cells_per_qos_max_pkt:
-  - 0x1a
-  - 0x1a
-  - 0x1a
-  - 0x1a
-  - 0x1a
+  - 13
+  - 13
+  - 13
+  - 13
+  - 13
   check_alignment: false
   chunk_group_schedule:
   - - 0
@@ -684,76 +881,196 @@ hwconf:
   combined_yml: config.yml
   confAclActions:
     _CONF_INGRESS:
-    - - _ACL_ACTION_DROP
+    - - _ACL_ACTION_SEND2CPU
+      - _ACL_ACTION_DROP
+      - _ACL_ACTION_SEND2PORT
       - _ACL_ACTION_STREAM_ID
+      - _ACL_ACTION_UPDATE_STAT_CNT
+      - _ACL_ACTION_FORCE_COLOR
+      - _ACL_ACTION_FORCE_MMP
       - _ACL_ACTION_FORCE_QUEUE
   confAclEngines:
     _CONF_INGRESS: 1
   confAclFieldSizes:
     _CONF_INGRESS:
       0:
+      - 4
       - 0x30
       - 12
+      - 1
       - 3
+      - 0x20
+      - 0x80
+      - 8
+      - 0x10
   confAclFieldTypes:
     _CONF_INGRESS:
-    - - MAC DA
+    - - Rule Pointer
+      - MAC DA
+      - MAC SA
       - Outer VID
+      - Has VLANs
+      - Outer PCP
+      - IPv4 SA
+      - IPv4 DA
+      - IPv6 SA
+      - IPv6 DA
+      - TOS
+      - L4 Source Port
+      - L4 Destination Port
+      - L4 Protocol
+      - Ethernet Type
       - Source Port
   confAclFields:
     _CONF_INGRESS:
-    - - const_name: DA_MAC
-        descr: The packets destination MAC address.
+    - - const_name: RULE
+        descr: The rule pointer (index in the \confAclRegister{Rules Setup}).
         id: 0
+        name: Rule Pointer
+        prefix: _CONF_INGRESS
+        size: 4
+        valid: Always valid
+      - const_name: DA_MAC
+        descr: The packets destination MAC address.
+        id: 1
         name: MAC DA
+        prefix: _CONF_INGRESS
+        size: 0x30
+        valid: Always valid
+      - const_name: SA_MAC
+        descr: The packet's source MAC address
+        id: 2
+        name: MAC SA
         prefix: _CONF_INGRESS
         size: 0x30
         valid: Always valid
       - const_name: OUTER_VID
         descr: The packets outermost VLAN Identifier (VID)
-        id: 1
+        id: 3
         name: Outer VID
         prefix: _CONF_INGRESS
         size: 12
         valid: When packet has a VLAN.
+      - const_name: HAS_VLANS
+        descr: Does the packet have any VLAN tags \tabTwo{No VLAN in packet}{One or more VLANs in packet}.
+        id: 4
+        name: Has VLANs
+        prefix: _CONF_INGRESS
+        size: 1
+        valid: Always valid
+      - const_name: OUTER_PCP
+        descr: The packets outermost VLAN PCP field.
+        id: 5
+        name: Outer PCP
+        prefix: _CONF_INGRESS
+        size: 3
+        valid: When packet has a VLAN.
+      - const_name: IPv4_SA
+        descr: IPv4 Source Address.
+        id: 6
+        name: IPv4 SA
+        prefix: _CONF_INGRESS
+        size: 0x20
+        valid: When L2 frame holds a IPv4 packet.
+      - const_name: IPv4_DA
+        descr: IPv4 Destination Address.
+        id: 7
+        name: IPv4 DA
+        prefix: _CONF_INGRESS
+        size: 0x20
+        valid: When L2 frame holds a IPv4 packet.
+      - const_name: IPv6_SA
+        descr: IPv6 Source Address.
+        id: 8
+        name: IPv6 SA
+        prefix: _CONF_INGRESS
+        size: 0x80
+        valid: When L2 frame holds a IPv6 packet.
+      - const_name: IPv6_DA
+        descr: IPv6 Destination Address.
+        id: 9
+        name: IPv6 DA
+        prefix: _CONF_INGRESS
+        size: 0x80
+        valid: When L2 frame holds a IPv6 packet.
+      - const_name: TOS
+        descr: IPv4 Type-Of-Service (TOS) or IPv6 Traffic Class byte.
+        id: 10
+        name: TOS
+        prefix: _CONF_INGRESS
+        size: 8
+        valid: When packet is an IPv4 or IPv6
+      - const_name: L4_SP
+        descr: L4 TCP or UDP packets source port.
+        id: 11
+        name: L4 Source Port
+        prefix: _CONF_INGRESS
+        size: 0x10
+        valid: When packet is an IPv4 or IPv6 and UDP or TCP L4 protocol is present
+      - const_name: L4_DP
+        descr: L4 TCP or UDP packets destination port.
+        id: 12
+        name: L4 Destination Port
+        prefix: _CONF_INGRESS
+        size: 0x10
+        valid: When packet is an IPv4 or IPv6 and UDP or TCP L4 protocol is present
+      - const_name: L3_PROTO
+        descr: IPv4, IPv6 L4 protocol type byte.
+        id: 13
+        name: L4 Protocol
+        prefix: _CONF_INGRESS
+        size: 8
+        valid: When packet is an IPv4 or IPv6
+      - const_name: ETH_TYPE
+        descr: The packet's Ethernet Type after VLANs.
+        id: 14
+        name: Ethernet Type
+        prefix: _CONF_INGRESS
+        size: 0x10
+        valid: Always valid
       - const_name: SOURCE_PORT
         descr: The source port of the packet.
-        id: 2
+        id: 15
         name: Source Port
         prefix: _CONF_INGRESS
         size: 3
         valid: Always valid
   confAclLargeTable:
     _CONF_INGRESS:
-    - 0x40
+    - 0x100
   confAclMaxBits: 0
   confAclNrFields:
     _CONF_INGRESS:
-    - 3
+    - 0x10
   confAclParTables:
     _CONF_INGRESS:
     - 2
   confAclPreLookup:
     _CONF_INGRESS:
-    - 0
+    - 1
   confAclPreLookupFields:
     _CONF_INGRESS:
-      0: []
+      0:
+      - SPORT
+      - VLAN
+      - L2
+      - L3
+      - L4
   confAclRules:
     _CONF_INGRESS:
-    - 2
+    - 10
   confAclRulesPerEntry:
     _CONF_INGRESS:
-    - 3
+    - 10
   confAclSearchSize:
     _CONF_INGRESS:
-    - 0x40
+    - 0x100
   confAclSmallTable:
     _CONF_INGRESS:
-    - 8
+    - 0x20
   confAclTcamEntries:
     _CONF_INGRESS:
-    - 2
+    - 4
   conf_addr_width: 0x10
   conf_bus_collector_output_flops:
   - - pa.top.switch.ipp\d+.ippp.ippp.collector
@@ -773,11 +1090,11 @@ hwconf:
   core_tick_debug_pin: 0
   cpu_cmd_fields: []
   cpu_port: 4
-  create_memory_function_table: null
+  create_memory_function_table: doc/memory_function.csv
   credit_interface: false
   crypto_config: null
   crypto_packet_limit: 0x641
-  customer_name: JLSemi
+  customer_name: Sailfish
   cut_through: false
   datapath_fragments: 1
   datapath_type_db:
@@ -787,6 +1104,9 @@ hwconf:
     bool:
       name: bool
       width: 1
+    byte:
+      name: byte
+      width: 8
     e_vType:
       enum:
         cVlan: 0
@@ -804,9 +1124,142 @@ hwconf:
         swap: 1
       name: e_vlanSingleOp
       width: 3
+    short:
+      name: short
+      width: 0x10
+    t_acl_counter:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid
+        width: 1
+      - doc: null
+        hi: 7
+        lo: 1
+        name: data
+        structure:
+          members:
+          - doc: null
+            hi: 3
+            lo: 0
+            name: pkt_if
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: pktId
+                structure:
+                  members:
+                  - doc: null
+                    hi: 2
+                    lo: 0
+                    name: fullPort
+                    width: 3
+                  name: t_pktId
+                  width: 3
+                width: 3
+              - doc: null
+                hi: 3
+                lo: 3
+                name: update
+                width: 1
+              name: t_pktInfo
+              width: 4
+            width: 4
+          - doc: null
+            hi: 6
+            lo: 4
+            name: index
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: updateCounter0
+                width: 1
+              - doc: null
+                hi: 2
+                lo: 1
+                name: counter0
+                width: 2
+              name: t_confIngressAclStat
+              width: 3
+            width: 3
+          name: t_acl_counter_data
+          width: 7
+        width: 7
+      name: t_acl_counter
+      width: 8
+    t_acl_counter_data:
+      members:
+      - doc: null
+        hi: 3
+        lo: 0
+        name: pkt_if
+        structure:
+          members:
+          - doc: null
+            hi: 2
+            lo: 0
+            name: pktId
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: fullPort
+                width: 3
+              name: t_pktId
+              width: 3
+            width: 3
+          - doc: null
+            hi: 3
+            lo: 3
+            name: update
+            width: 1
+          name: t_pktInfo
+          width: 4
+        width: 4
+      - doc: null
+        hi: 6
+        lo: 4
+        name: index
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: updateCounter0
+            width: 1
+          - doc: null
+            hi: 2
+            lo: 1
+            name: counter0
+            width: 2
+          name: t_confIngressAclStat
+          width: 3
+        width: 3
+      name: t_acl_counter_data
+      width: 7
     t_color:
       name: t_color
       width: 2
+    t_confIngressAclStat:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: updateCounter0
+        width: 1
+      - doc: null
+        hi: 2
+        lo: 1
+        name: counter0
+        width: 2
+      name: t_confIngressAclStat
+      width: 3
     t_datapath:
       members:
       - doc: null
@@ -815,63 +1268,249 @@ hwconf:
         name: dummy
         width: 1
       - doc: null
-        hi: 2
+        hi: 0x58
         lo: 1
         name: ipp_out_if
         structure:
           members:
           - doc: null
-            hi: 1
+            hi: 0x50
             lo: 0
+            name: eopTs
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: valid_ts
+                width: 1
+              - doc: null
+                hi: 0x50
+                lo: 1
+                name: ts
+                width: 0x50
+              name: t_eopTs
+              width: 0x51
+            width: 0x51
+          - doc: null
+            hi: 0x52
+            lo: 0x51
             name: color
             width: 2
+          - doc: null
+            hi: 0x57
+            lo: 0x53
+            name: eop_drop_mask
+            width: 5
           name: t_ipp_out_if
-          width: 2
-        width: 2
+          width: 0x58
+        width: 0x58
       - doc: null
-        hi: 4
-        lo: 3
+        hi: 0xab
+        lo: 0x59
         name: erm_out_if
         structure:
           members:
           - doc: null
-            hi: 1
+            hi: 0x50
             lo: 0
+            name: eopTs
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: valid_ts
+                width: 1
+              - doc: null
+                hi: 0x50
+                lo: 1
+                name: ts
+                width: 0x50
+              name: t_eopTs
+              width: 0x51
+            width: 0x51
+          - doc: null
+            hi: 0x52
+            lo: 0x51
             name: color
             width: 2
           name: t_erm_out_if
-          width: 2
-        width: 2
+          width: 0x53
+        width: 0x53
       - doc: null
-        hi: 0x14
-        lo: 5
+        hi: 0x10c
+        lo: 0xac
         name: pb_out_if
         structure:
           members:
           - doc: null
-            hi: 1
+            hi: 0x52
             lo: 0
             name: trans
             structure:
               members:
               - doc: null
-                hi: 1
+                hi: 0x50
                 lo: 0
+                name: eopTs
+                structure:
+                  members:
+                  - doc: null
+                    hi: 0
+                    lo: 0
+                    name: valid_ts
+                    width: 1
+                  - doc: null
+                    hi: 0x50
+                    lo: 1
+                    name: ts
+                    width: 0x50
+                  name: t_eopTs
+                  width: 0x51
+                width: 0x51
+              - doc: null
+                hi: 0x52
+                lo: 0x51
                 name: color
                 width: 2
               name: t_erm_out_if
-              width: 2
-            width: 2
+              width: 0x53
+            width: 0x53
           - doc: null
-            hi: 15
-            lo: 2
+            hi: 0x60
+            lo: 0x53
             name: pktLen
             width: 14
           name: t_pb_out_if
-          width: 0x10
-        width: 0x10
+          width: 0x61
+        width: 0x61
+      - doc: null
+        hi: 0x10d
+        lo: 0x10d
+        name: epp_out_if
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: ptp_to_mac
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: ptp_ctrl
+                structure:
+                  members:
+                  - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+                    hi: 0
+                    lo: 0
+                    name: upd_ts
+                    width: 1
+                  name: t_ptp_ctrl
+                  width: 1
+                width: 1
+              name: t_ptp_to_mac
+              width: 1
+            width: 1
+          name: t_epp_out_if
+          width: 1
+        width: 1
+      - doc: null
+        hi: 0x135
+        lo: 0x10e
+        name: from_cpu_tag
+        structure:
+          members:
+          - doc: Ethernet Type of the From CPU tag.
+            hi: 15
+            lo: 0
+            name: ethType
+            width: 0x10
+          - doc: Destination port mask. Each set bit selects one destination port.
+            hi: 0x17
+            lo: 0x10
+            name: dstPortmask
+            width: 8
+          - doc: Destination queue for the packet.
+            hi: 0x1a
+            lo: 0x18
+            name: queue
+            width: 3
+          - doc: Reserved. Set to zero.
+            hi: 0x1f
+            lo: 0x1b
+            name: pad_queue
+            width: 5
+          - doc: PTP transmit control.
+            hi: 0x20
+            lo: 0x20
+            name: ptp_ctrl
+            structure:
+              members:
+              - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+                hi: 0
+                lo: 0
+                name: upd_ts
+                width: 1
+              name: t_ptp_ctrl
+              width: 1
+            width: 1
+          - doc: Reserved. Set to zero.
+            hi: 0x27
+            lo: 0x21
+            name: pad_ctrl
+            width: 7
+          name: t_fromCpuTag
+          width: 0x28
+        width: 0x28
+      - doc: null
+        hi: 0x1b5
+        lo: 0x136
+        name: to_cpu_tag
+        structure:
+          members:
+          - doc: Ethernet Type of the To CPU tag.
+            hi: 15
+            lo: 0
+            name: type
+            width: 0x10
+          - doc: Source port number.
+            hi: 0x17
+            lo: 0x10
+            name: srcPort
+            width: 8
+          - doc: Reason code indicating why the packet was sent to the CPU. See table \ref{tab:toCpuReasonTable}.
+            hi: 0x27
+            lo: 0x18
+            name: reason
+            width: 0x10
+          - doc: If set, the packet is a PTP packet.
+            hi: 0x28
+            lo: 0x28
+            name: ptp
+            width: 1
+          - doc: If set, the timestamp field is valid.
+            hi: 0x29
+            lo: 0x29
+            name: validTs
+            width: 1
+          - doc: Reserved. Set to zero.
+            hi: 0x2f
+            lo: 0x2a
+            name: rsv
+            width: 6
+          - doc: Timestamp associated with the packet. The lowest numbered byte contains the most significant byte of the timestamp value.
+            hi: 0x7f
+            lo: 0x30
+            name: timestamp
+            width: 0x50
+          name: t_toCpuTag
+          width: 0x80
+        width: 0x80
       name: t_datapath
-      width: 0x15
+      width: 0x1b6
     t_dei:
       name: t_dei
       width: 1
@@ -982,6 +1621,20 @@ hwconf:
         width: 1
       name: t_emptyBlock
       width: 1
+    t_eopTs:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid_ts
+        width: 1
+      - doc: null
+        hi: 0x50
+        lo: 1
+        name: ts
+        width: 0x50
+      name: t_eopTs
+      width: 0x51
     t_eop_ptr:
       members:
       - doc: null
@@ -990,13 +1643,13 @@ hwconf:
         name: ingressValid
         width: 1
       - doc: null
-        hi: 2
+        hi: 3
         lo: 1
         name: ingressPtr
-        width: 2
+        width: 3
       - doc: null
-        hi: 0x21
-        lo: 3
+        hi: 0x22
+        lo: 4
         name: frer
         structure:
           members:
@@ -1039,16 +1692,62 @@ hwconf:
           width: 0x1f
         width: 0x1f
       name: t_eop_ptr
-      width: 0x22
+      width: 0x23
+    t_epp_out_if:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: ptp_to_mac
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: ptp_ctrl
+            structure:
+              members:
+              - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+                hi: 0
+                lo: 0
+                name: upd_ts
+                width: 1
+              name: t_ptp_ctrl
+              width: 1
+            width: 1
+          name: t_ptp_to_mac
+          width: 1
+        width: 1
+      name: t_epp_out_if
+      width: 1
     t_erm_out_if:
       members:
       - doc: null
-        hi: 1
+        hi: 0x50
         lo: 0
+        name: eopTs
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: valid_ts
+            width: 1
+          - doc: null
+            hi: 0x50
+            lo: 1
+            name: ts
+            width: 0x50
+          name: t_eopTs
+          width: 0x51
+        width: 0x51
+      - doc: null
+        hi: 0x52
+        lo: 0x51
         name: color
         width: 2
       name: t_erm_out_if
-      width: 2
+      width: 0x53
     t_frer_ptr:
       members:
       - doc: null
@@ -1088,6 +1787,49 @@ hwconf:
         width: 3
       name: t_frer_ptr
       width: 0x1f
+    t_fromCpuTag:
+      members:
+      - doc: Ethernet Type of the From CPU tag.
+        hi: 15
+        lo: 0
+        name: ethType
+        width: 0x10
+      - doc: Destination port mask. Each set bit selects one destination port.
+        hi: 0x17
+        lo: 0x10
+        name: dstPortmask
+        width: 8
+      - doc: Destination queue for the packet.
+        hi: 0x1a
+        lo: 0x18
+        name: queue
+        width: 3
+      - doc: Reserved. Set to zero.
+        hi: 0x1f
+        lo: 0x1b
+        name: pad_queue
+        width: 5
+      - doc: PTP transmit control.
+        hi: 0x20
+        lo: 0x20
+        name: ptp_ctrl
+        structure:
+          members:
+          - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+            hi: 0
+            lo: 0
+            name: upd_ts
+            width: 1
+          name: t_ptp_ctrl
+          width: 1
+        width: 1
+      - doc: Reserved. Set to zero.
+        hi: 0x27
+        lo: 0x21
+        name: pad_ctrl
+        width: 7
+      name: t_fromCpuTag
+      width: 0x28
     t_full_port:
       name: t_full_port
       width: 3
@@ -1097,7 +1839,7 @@ hwconf:
     t_i2eHeader:
       members:
       - doc: null
-        hi: 0x5f
+        hi: 0x63
         lo: 0
         name: l2Hdr
         structure:
@@ -1278,30 +2020,41 @@ hwconf:
               width: 0x15
             width: 0x15
           - doc: null
-            hi: 0x5b
+            hi: 0x5d
             lo: 0x55
             name: toCpuReason
-            width: 7
+            width: 9
           - doc: null
-            hi: 0x5c
-            lo: 0x5c
-            name: delFromCpuTag
-            width: 1
-          - doc: null
-            hi: 0x5d
-            lo: 0x5d
-            name: mmpValid
+            hi: 0x5e
+            lo: 0x5e
+            name: isPTP
             width: 1
           - doc: null
             hi: 0x5f
-            lo: 0x5e
+            lo: 0x5f
+            name: delFromCpuTag
+            width: 1
+          - doc: null
+            hi: 0x60
+            lo: 0x60
+            name: mmpValid
+            width: 1
+          - doc: null
+            hi: 0x63
+            lo: 0x61
             name: mmpPtr
-            width: 2
+            width: 3
           name: t_iHeaderL2
-          width: 0x60
-        width: 0x60
+          width: 0x64
+        width: 0x64
       name: t_i2eHeader
-      width: 0x60
+      width: 0x64
+    t_i2eNrOfVlans:
+      name: t_i2eNrOfVlans
+      width: 2
+    t_i2ePort:
+      name: t_i2ePort
+      width: 3
     t_iHeaderL2:
       members:
       - doc: null
@@ -1480,82 +2233,32 @@ hwconf:
           width: 0x15
         width: 0x15
       - doc: null
-        hi: 0x5b
+        hi: 0x5d
         lo: 0x55
         name: toCpuReason
-        width: 7
+        width: 9
       - doc: null
-        hi: 0x5c
-        lo: 0x5c
-        name: delFromCpuTag
-        width: 1
-      - doc: null
-        hi: 0x5d
-        lo: 0x5d
-        name: mmpValid
+        hi: 0x5e
+        lo: 0x5e
+        name: isPTP
         width: 1
       - doc: null
         hi: 0x5f
-        lo: 0x5e
-        name: mmpPtr
-        width: 2
-      name: t_iHeaderL2
-      width: 0x60
-    t_iRateCtrlAns:
-      members:
-      - doc: null
-        hi: 0x13
-        lo: 0
-        name: data
-        width: 0x14
-      name: t_iRateCtrlAns
-      width: 0x14
-    t_iRateCtrlMask:
-      name: t_iRateCtrlMask
-      width: 0x14
-    t_iRateCtrlReq:
-      members:
-      - doc: null
-        hi: 0
-        lo: 0
-        name: valid
+        lo: 0x5f
+        name: delFromCpuTag
         width: 1
       - doc: null
-        hi: 14
-        lo: 1
-        name: data
-        structure:
-          members:
-          - doc: null
-            hi: 0
-            lo: 0
-            name: isHeader
-            width: 1
-          - doc: null
-            hi: 1
-            lo: 1
-            name: enable
-            width: 1
-          - doc: null
-            hi: 8
-            lo: 2
-            name: srcBytes
-            width: 7
-          - doc: null
-            hi: 11
-            lo: 9
-            name: srcSlicePort
-            width: 3
-          - doc: null
-            hi: 13
-            lo: 12
-            name: srcQueue
-            width: 2
-          name: t_toIrcInfo
-          width: 14
-        width: 14
-      name: t_iRateCtrlReq
-      width: 15
+        hi: 0x60
+        lo: 0x60
+        name: mmpValid
+        width: 1
+      - doc: null
+        hi: 0x63
+        lo: 0x61
+        name: mmpPtr
+        width: 3
+      name: t_iHeaderL2
+      width: 0x64
     t_igrPortMib:
       members:
       - doc: null
@@ -1684,12 +2387,36 @@ hwconf:
     t_ipp_out_if:
       members:
       - doc: null
-        hi: 1
+        hi: 0x50
         lo: 0
+        name: eopTs
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: valid_ts
+            width: 1
+          - doc: null
+            hi: 0x50
+            lo: 1
+            name: ts
+            width: 0x50
+          name: t_eopTs
+          width: 0x51
+        width: 0x51
+      - doc: null
+        hi: 0x52
+        lo: 0x51
         name: color
         width: 2
+      - doc: null
+        hi: 0x57
+        lo: 0x53
+        name: eop_drop_mask
+        width: 5
       name: t_ipp_out_if
-      width: 2
+      width: 0x58
     t_irl_status:
       members:
       - doc: null
@@ -1755,27 +2482,27 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 12
+        hi: 13
         lo: 6
         name: valid_bytes
-        width: 7
-      - doc: null
-        hi: 13
-        lo: 13
-        name: is_bc
-        width: 1
+        width: 8
       - doc: null
         hi: 14
         lo: 14
-        name: is_mc
+        name: is_bc
         width: 1
       - doc: null
         hi: 15
         lo: 15
+        name: is_mc
+        width: 1
+      - doc: null
+        hi: 0x10
+        lo: 0x10
         name: is_uc_fd
         width: 1
       name: t_irl_update
-      width: 0x10
+      width: 0x11
     t_learn:
       members:
       - doc: null
@@ -2042,7 +2769,7 @@ hwconf:
         name: isConnected
         width: 1
       - doc: null
-        hi: 0x14
+        hi: 0x15
         lo: 1
         name: data
         structure:
@@ -2053,45 +2780,45 @@ hwconf:
             name: portMask
             width: 5
           - doc: null
-            hi: 11
+            hi: 12
             lo: 5
             name: srcBytes
-            width: 7
+            width: 8
           - doc: null
-            hi: 14
-            lo: 12
+            hi: 15
+            lo: 13
             name: srcPort
             width: 3
           - doc: null
-            hi: 15
-            lo: 15
-            name: isFloodingMc
-            width: 1
-          - doc: null
             hi: 0x10
             lo: 0x10
-            name: isFloodingUc
+            name: isFloodingMc
             width: 1
           - doc: null
             hi: 0x11
             lo: 0x11
-            name: isL2Multicast
+            name: isFloodingUc
             width: 1
           - doc: null
             hi: 0x12
             lo: 0x12
-            name: isL2Broadcast
+            name: isL2Multicast
             width: 1
           - doc: null
             hi: 0x13
             lo: 0x13
+            name: isL2Broadcast
+            width: 1
+          - doc: null
+            hi: 0x14
+            lo: 0x14
             name: isHeader
             width: 1
           name: t_toMbscInfo
-          width: 0x14
-        width: 0x14
+          width: 0x15
+        width: 0x15
       name: t_mbscToken
-      width: 0x15
+      width: 0x16
     t_mmp:
       members:
       - doc: null
@@ -2100,7 +2827,7 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 0x65
+        hi: 0x78
         lo: 1
         name: data
         structure:
@@ -2130,23 +2857,23 @@ hwconf:
             name: isTail
             width: 1
           - doc: null
-            hi: 11
+            hi: 12
             lo: 5
             name: srcBytes
-            width: 7
+            width: 8
           - doc: null
-            hi: 0x10
-            lo: 12
+            hi: 0x11
+            lo: 13
             name: dropMask
             width: 5
           - doc: null
-            hi: 0x12
-            lo: 0x11
+            hi: 0x13
+            lo: 0x12
             name: color
             width: 2
           - doc: null
-            hi: 0x34
-            lo: 0x13
+            hi: 0x36
+            lo: 0x14
             name: eopPtr
             structure:
               members:
@@ -2156,13 +2883,13 @@ hwconf:
                 name: ingressValid
                 width: 1
               - doc: null
-                hi: 2
+                hi: 3
                 lo: 1
                 name: ingressPtr
-                width: 2
+                width: 3
               - doc: null
-                hi: 0x21
-                lo: 3
+                hi: 0x22
+                lo: 4
                 name: frer
                 structure:
                   members:
@@ -2205,11 +2932,11 @@ hwconf:
                   width: 0x1f
                 width: 0x1f
               name: t_eop_ptr
-              width: 0x22
-            width: 0x22
+              width: 0x23
+            width: 0x23
           - doc: null
-            hi: 0x64
-            lo: 0x35
+            hi: 0x77
+            lo: 0x37
             name: psfpInfo
             structure:
               members:
@@ -2219,64 +2946,90 @@ hwconf:
                 name: psfpEn
                 width: 1
               - doc: null
-                hi: 3
+                hi: 4
                 lo: 1
                 name: filterId
-                width: 3
-              - doc: null
-                hi: 7
-                lo: 4
-                name: gateId
                 width: 4
               - doc: null
                 hi: 8
-                lo: 8
+                lo: 5
+                name: gateId
+                width: 4
+              - doc: null
+                hi: 9
+                lo: 9
                 name: gateClosed
                 width: 1
               - doc: null
-                hi: 15
-                lo: 9
-                name: l2Bytes
-                width: 7
+                hi: 0x11
+                lo: 10
+                name: msduHeaderBytes
+                width: 8
               - doc: null
-                hi: 0x2f
-                lo: 0x10
+                hi: 0x31
+                lo: 0x12
                 name: maxMSDU
                 width: 0x20
+              - doc: null
+                hi: 0x3f
+                lo: 0x32
+                name: maxSDU
+                width: 14
+              - doc: null
+                hi: 0x40
+                lo: 0x40
+                name: blockingEn
+                width: 1
               name: t_psfp_info
-              width: 0x30
-            width: 0x30
+              width: 0x41
+            width: 0x41
           name: t_to_eop_filter
-          width: 0x65
-        width: 0x65
+          width: 0x78
+        width: 0x78
       name: t_mmp
-      width: 0x66
-    t_nrOfIngressVlans:
-      name: t_nrOfIngressVlans
-      width: 2
+      width: 0x79
     t_pb_out_if:
       members:
       - doc: null
-        hi: 1
+        hi: 0x52
         lo: 0
         name: trans
         structure:
           members:
           - doc: null
-            hi: 1
+            hi: 0x50
             lo: 0
+            name: eopTs
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: valid_ts
+                width: 1
+              - doc: null
+                hi: 0x50
+                lo: 1
+                name: ts
+                width: 0x50
+              name: t_eopTs
+              width: 0x51
+            width: 0x51
+          - doc: null
+            hi: 0x52
+            lo: 0x51
             name: color
             width: 2
           name: t_erm_out_if
-          width: 2
-        width: 2
+          width: 0x53
+        width: 0x53
       - doc: null
-        hi: 15
-        lo: 2
+        hi: 0x60
+        lo: 0x53
         name: pktLen
         width: 14
       name: t_pb_out_if
-      width: 0x10
+      width: 0x61
     t_pcp:
       name: t_pcp
       width: 3
@@ -2312,6 +3065,9 @@ hwconf:
         width: 1
       name: t_pktInfo
       width: 4
+    t_pktSize:
+      name: t_pktSize
+      width: 14
     t_port:
       name: t_port
       width: 3
@@ -2323,73 +3079,241 @@ hwconf:
         name: psfpEn
         width: 1
       - doc: null
-        hi: 3
+        hi: 4
         lo: 1
         name: filterId
-        width: 3
-      - doc: null
-        hi: 7
-        lo: 4
-        name: gateId
         width: 4
       - doc: null
         hi: 8
-        lo: 8
+        lo: 5
+        name: gateId
+        width: 4
+      - doc: null
+        hi: 9
+        lo: 9
         name: gateClosed
         width: 1
       - doc: null
-        hi: 15
-        lo: 9
-        name: l2Bytes
-        width: 7
+        hi: 0x11
+        lo: 10
+        name: msduHeaderBytes
+        width: 8
       - doc: null
-        hi: 0x2f
-        lo: 0x10
+        hi: 0x31
+        lo: 0x12
         name: maxMSDU
         width: 0x20
+      - doc: null
+        hi: 0x3f
+        lo: 0x32
+        name: maxSDU
+        width: 14
+      - doc: null
+        hi: 0x40
+        lo: 0x40
+        name: blockingEn
+        width: 1
       name: t_psfp_info
-      width: 0x30
-    t_queue:
-      name: t_queue
-      width: 2
-    t_slicePort:
-      name: t_slicePort
-      width: 3
-    t_srcSize:
-      name: t_srcSize
-      width: 7
-    t_toCpuReason:
-      name: t_toCpuReason
-      width: 7
-    t_toIrcInfo:
+      width: 0x41
+    t_ptp_ctrl:
+      members:
+      - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+        hi: 0
+        lo: 0
+        name: upd_ts
+        width: 1
+      name: t_ptp_ctrl
+      width: 1
+    t_ptp_to_mac:
       members:
       - doc: null
         hi: 0
         lo: 0
-        name: isHeader
+        name: ptp_ctrl
+        structure:
+          members:
+          - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+            hi: 0
+            lo: 0
+            name: upd_ts
+            width: 1
+          name: t_ptp_ctrl
+          width: 1
+        width: 1
+      name: t_ptp_to_mac
+      width: 1
+    t_queue:
+      name: t_queue
+      width: 3
+    t_smon:
+      members:
+      - doc: null
+        hi: 3
+        lo: 0
+        name: pktInfo
+        structure:
+          members:
+          - doc: null
+            hi: 2
+            lo: 0
+            name: pktId
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: fullPort
+                width: 3
+              name: t_pktId
+              width: 3
+            width: 3
+          - doc: null
+            hi: 3
+            lo: 3
+            name: update
+            width: 1
+          name: t_pktInfo
+          width: 4
+        width: 4
+      - doc: null
+        hi: 4
+        lo: 4
+        name: hit
         width: 1
       - doc: null
-        hi: 1
-        lo: 1
-        name: enable
+        hi: 5
+        lo: 5
+        name: setNr
         width: 1
       - doc: null
         hi: 8
-        lo: 2
-        name: srcBytes
-        width: 7
-      - doc: null
-        hi: 11
-        lo: 9
-        name: srcSlicePort
+        lo: 6
+        name: pcp
         width: 3
       - doc: null
-        hi: 13
-        lo: 12
-        name: srcQueue
-        width: 2
-      name: t_toIrcInfo
-      width: 14
+        hi: 0x10
+        lo: 9
+        name: srcBytes
+        width: 8
+      name: t_smon
+      width: 0x11
+    t_smonStatistics:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid
+        width: 1
+      - doc: null
+        hi: 0x11
+        lo: 1
+        name: data
+        structure:
+          members:
+          - doc: null
+            hi: 3
+            lo: 0
+            name: pktInfo
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: pktId
+                structure:
+                  members:
+                  - doc: null
+                    hi: 2
+                    lo: 0
+                    name: fullPort
+                    width: 3
+                  name: t_pktId
+                  width: 3
+                width: 3
+              - doc: null
+                hi: 3
+                lo: 3
+                name: update
+                width: 1
+              name: t_pktInfo
+              width: 4
+            width: 4
+          - doc: null
+            hi: 4
+            lo: 4
+            name: hit
+            width: 1
+          - doc: null
+            hi: 5
+            lo: 5
+            name: setNr
+            width: 1
+          - doc: null
+            hi: 8
+            lo: 6
+            name: pcp
+            width: 3
+          - doc: null
+            hi: 0x10
+            lo: 9
+            name: srcBytes
+            width: 8
+          name: t_smon
+          width: 0x11
+        width: 0x11
+      name: t_smonStatistics
+      width: 0x12
+    t_srcSize:
+      name: t_srcSize
+      width: 8
+    t_timestamp:
+      name: t_timestamp
+      width: 0x50
+    t_toCpuReason:
+      name: t_toCpuReason
+      width: 9
+    t_toCpuReason_field:
+      name: t_toCpuReason_field
+      width: 0x10
+    t_toCpuTag:
+      members:
+      - doc: Ethernet Type of the To CPU tag.
+        hi: 15
+        lo: 0
+        name: type
+        width: 0x10
+      - doc: Source port number.
+        hi: 0x17
+        lo: 0x10
+        name: srcPort
+        width: 8
+      - doc: Reason code indicating why the packet was sent to the CPU. See table \ref{tab:toCpuReasonTable}.
+        hi: 0x27
+        lo: 0x18
+        name: reason
+        width: 0x10
+      - doc: If set, the packet is a PTP packet.
+        hi: 0x28
+        lo: 0x28
+        name: ptp
+        width: 1
+      - doc: If set, the timestamp field is valid.
+        hi: 0x29
+        lo: 0x29
+        name: validTs
+        width: 1
+      - doc: Reserved. Set to zero.
+        hi: 0x2f
+        lo: 0x2a
+        name: rsv
+        width: 6
+      - doc: Timestamp associated with the packet. The lowest numbered byte contains the most significant byte of the timestamp value.
+        hi: 0x7f
+        lo: 0x30
+        name: timestamp
+        width: 0x50
+      name: t_toCpuTag
+      width: 0x80
     t_toMbscInfo:
       members:
       - doc: null
@@ -2398,42 +3322,42 @@ hwconf:
         name: portMask
         width: 5
       - doc: null
-        hi: 11
+        hi: 12
         lo: 5
         name: srcBytes
-        width: 7
+        width: 8
       - doc: null
-        hi: 14
-        lo: 12
+        hi: 15
+        lo: 13
         name: srcPort
         width: 3
       - doc: null
-        hi: 15
-        lo: 15
-        name: isFloodingMc
-        width: 1
-      - doc: null
         hi: 0x10
         lo: 0x10
-        name: isFloodingUc
+        name: isFloodingMc
         width: 1
       - doc: null
         hi: 0x11
         lo: 0x11
-        name: isL2Multicast
+        name: isFloodingUc
         width: 1
       - doc: null
         hi: 0x12
         lo: 0x12
-        name: isL2Broadcast
+        name: isL2Multicast
         width: 1
       - doc: null
         hi: 0x13
         lo: 0x13
+        name: isL2Broadcast
+        width: 1
+      - doc: null
+        hi: 0x14
+        lo: 0x14
         name: isHeader
         width: 1
       name: t_toMbscInfo
-      width: 0x14
+      width: 0x15
     t_to_eop_filter:
       members:
       - doc: null
@@ -2461,23 +3385,23 @@ hwconf:
         name: isTail
         width: 1
       - doc: null
-        hi: 11
+        hi: 12
         lo: 5
         name: srcBytes
-        width: 7
+        width: 8
       - doc: null
-        hi: 0x10
-        lo: 12
+        hi: 0x11
+        lo: 13
         name: dropMask
         width: 5
       - doc: null
-        hi: 0x12
-        lo: 0x11
+        hi: 0x13
+        lo: 0x12
         name: color
         width: 2
       - doc: null
-        hi: 0x34
-        lo: 0x13
+        hi: 0x36
+        lo: 0x14
         name: eopPtr
         structure:
           members:
@@ -2487,13 +3411,13 @@ hwconf:
             name: ingressValid
             width: 1
           - doc: null
-            hi: 2
+            hi: 3
             lo: 1
             name: ingressPtr
-            width: 2
+            width: 3
           - doc: null
-            hi: 0x21
-            lo: 3
+            hi: 0x22
+            lo: 4
             name: frer
             structure:
               members:
@@ -2536,11 +3460,11 @@ hwconf:
               width: 0x1f
             width: 0x1f
           name: t_eop_ptr
-          width: 0x22
-        width: 0x22
+          width: 0x23
+        width: 0x23
       - doc: null
-        hi: 0x64
-        lo: 0x35
+        hi: 0x77
+        lo: 0x37
         name: psfpInfo
         structure:
           members:
@@ -2550,35 +3474,45 @@ hwconf:
             name: psfpEn
             width: 1
           - doc: null
-            hi: 3
+            hi: 4
             lo: 1
             name: filterId
-            width: 3
-          - doc: null
-            hi: 7
-            lo: 4
-            name: gateId
             width: 4
           - doc: null
             hi: 8
-            lo: 8
+            lo: 5
+            name: gateId
+            width: 4
+          - doc: null
+            hi: 9
+            lo: 9
             name: gateClosed
             width: 1
           - doc: null
-            hi: 15
-            lo: 9
-            name: l2Bytes
-            width: 7
+            hi: 0x11
+            lo: 10
+            name: msduHeaderBytes
+            width: 8
           - doc: null
-            hi: 0x2f
-            lo: 0x10
+            hi: 0x31
+            lo: 0x12
             name: maxMSDU
             width: 0x20
+          - doc: null
+            hi: 0x3f
+            lo: 0x32
+            name: maxSDU
+            width: 14
+          - doc: null
+            hi: 0x40
+            lo: 0x40
+            name: blockingEn
+            width: 1
           name: t_psfp_info
-          width: 0x30
-        width: 0x30
+          width: 0x41
+        width: 0x41
       name: t_to_eop_filter
-      width: 0x65
+      width: 0x78
     t_vid:
       name: t_vid
       width: 12
@@ -2661,15 +3595,15 @@ hwconf:
   debug_cnt_width: 8
   debug_consts: false
   debug_level: 1
-  debug_read_comb: true
-  debug_read_depth_w: 9
+  debug_read_comb: false
+  debug_read_depth_w: 8
   debug_read_width: 0x20
   debug_write_depth_w: 8
-  debug_write_width: 2
+  debug_write_width: 1
   default_patches: true
   default_yaml: pktprog/new/lib/default.yml
   defines:
-    CUSTOMER_NAME: JLSemi
+    CUSTOMER_NAME: Sailfish
     DECODE_HIGHER_PROTOCOL: 1
     DECODE_HIGHER_PROTOCOL_W: 1
     DESIGN_ID: saline_TSN_4x10G_1x1G
@@ -2682,20 +3616,42 @@ hwconf:
     _BPDU: 1
     _COLORING: 1
     _COLORING_W: 1
+    _CONF_ACL_PRE_LOOKUP_SPORT: 1
+    _CONF_ACL_PRE_LOOKUP_SPORT_W: 1
     _CONF_INGRESS_ACL: 1
     _CONF_INGRESS_ACL_ACTION_DROP: 1
     _CONF_INGRESS_ACL_ACTION_DROP_W: 1
+    _CONF_INGRESS_ACL_ACTION_FORCE_COLOR: 1
+    _CONF_INGRESS_ACL_ACTION_FORCE_COLOR_W: 1
+    _CONF_INGRESS_ACL_ACTION_FORCE_MMP: 1
+    _CONF_INGRESS_ACL_ACTION_FORCE_MMP_W: 1
     _CONF_INGRESS_ACL_ACTION_FORCE_QUEUE: 1
     _CONF_INGRESS_ACL_ACTION_FORCE_QUEUE_W: 1
+    _CONF_INGRESS_ACL_ACTION_SEND2CPU: 1
+    _CONF_INGRESS_ACL_ACTION_SEND2CPU_W: 1
+    _CONF_INGRESS_ACL_ACTION_SEND2PORT: 1
+    _CONF_INGRESS_ACL_ACTION_SEND2PORT_W: 1
     _CONF_INGRESS_ACL_ACTION_STREAM_ID: 1
     _CONF_INGRESS_ACL_ACTION_STREAM_ID_W: 1
+    _CONF_INGRESS_ACL_ACTION_UPDATE_STAT_CNT: 1
+    _CONF_INGRESS_ACL_ACTION_UPDATE_STAT_CNT_W: 1
+    _CONF_INGRESS_ACL_PRE_LOOKUP_L2:
+    - 1
+    _CONF_INGRESS_ACL_PRE_LOOKUP_L3:
+    - 1
+    _CONF_INGRESS_ACL_PRE_LOOKUP_L4:
+    - 1
+    _CONF_INGRESS_ACL_PRE_LOOKUP_SPORT:
+    - 1
+    _CONF_INGRESS_ACL_PRE_LOOKUP_VLAN:
+    - 1
     _CONF_INGRESS_ACL_W: 1
     _DECODE_AVTP: 1
     _DECODE_AVTP_W: 1
+    _DEFAULT_PORT_ACL_ACTION: 1
+    _DEFAULT_PORT_ACL_ACTION_W: 1
     _DERIVED_EOP_FILTER: 1
     _DERIVED_EOP_FILTER_W: 1
-    _DERIVED_IGNORE_IP_CHECKSUM: 1
-    _DERIVED_IGNORE_IP_CHECKSUM_W: 1
     _DERIVED_IINFO: 1
     _DERIVED_IINFO_W: 1
     _DERIVED_INGRESS_PORT_MIB: 1
@@ -2708,10 +3664,16 @@ hwconf:
     _DERIVED_L2_TABLE_W: 1
     _DERIVED_LEARNING: 1
     _DERIVED_LEARNING_W: 1
-    _DERIVED_MC_HANDLING: 1
-    _DERIVED_MC_HANDLING_W: 1
+    _DERIVED_OINFO: 1
+    _DERIVED_OINFO_W: 1
+    _DERIVED_PTP_2_STEP: 1
+    _DERIVED_PTP_2_STEP_W: 1
+    _DERIVED_PTP_IF: 1
+    _DERIVED_PTP_IF_W: 1
     _DERIVED_SA_LOOKUP: 1
     _DERIVED_SA_LOOKUP_W: 1
+    _DERIVED_STATISTICS_ACL: 1
+    _DERIVED_STATISTICS_ACL_W: 1
     _DERIVED_TOS_TO_QUEUE: 1
     _DERIVED_TOS_TO_QUEUE_W: 1
     _DERIVED_UPDATE_IP: 1
@@ -2732,6 +3694,8 @@ hwconf:
     _FRER_W: 1
     _FROM_CPU_TAG: 1
     _FROM_CPU_TAG_W: 1
+    _HAS_MEM_TABLE: 1
+    _HAS_MEM_TABLE_W: 1
     _HAS_SPECIAL_DECODE: 1
     _HAS_SPECIAL_DECODE_W: 1
     _HW_CONF_APB: 1
@@ -2744,14 +3708,14 @@ hwconf:
     _HW_MBF_W: 1
     _HW_PKT_LENGTH: 1
     _HW_PKT_LENGTH_W: 1
+    _HW_RX_PTP_IF: 1
+    _HW_RX_PTP_IF_W: 1
     _HW_SOURCE_MBSC: 1
     _HW_SOURCE_MBSC_W: 1
     _IGNORE_CELL_SIZE_CHECK: 1
     _IGNORE_CELL_SIZE_CHECK_W: 1
     _INGRESS_ADMISSION_CONTROL: 1
     _INGRESS_ADMISSION_CONTROL_W: 1
-    _INGRESS_RATE_CONTROL: 1
-    _INGRESS_RATE_CONTROL_W: 1
     _L2EGRESSVLAN: 1
     _L2EGRESSVLAN_W: 1
     _L2INGRESSVLAN: 1
@@ -2760,24 +3724,33 @@ hwconf:
     _L2__W: 1
     _L3_: 1
     _L3__W: 1
+    _L4_: 1
+    _L4__W: 1
     _LEARNING_SA_LOOKUP: 1
     _LEARNING_SA_LOOKUP_W: 1
     _LEGACY_INTERFACES: 0
     _LEGACY_INTERFACES_W: 0
+    _MEM_TABLE_NAME: doc/memory_function.csv
     _PORT_BASED_LEARNING: 1
     _PORT_BASED_LEARNING_W: 1
     _PSFP: 1
     _PSFP_W: 1
+    _PTP: 1
+    _PTP_W: 1
     _SLICES_IDENTICAL: 1
     _SLICES_IDENTICAL_W: 1
     _SLICE_MMP: true
     _SLICE_MMP_W: 1
     _SPANNING_TREE: 1
     _SPANNING_TREE_W: 1
+    _STATISTICS_ACL: 1
+    _STATISTICS_ACL_W: 1
     _STATISTICS_FWD: 1
     _STATISTICS_FWD_W: 1
     _STATISTICS_SA_CHANGE: 1
     _STATISTICS_SA_CHANGE_W: 1
+    _STATISTICS_SMON: 1
+    _STATISTICS_SMON_W: 1
     _SVLAN_IGNORE: 1
     _SVLAN_IGNORE_W: 1
     _TO_CPU_TAG: 1
@@ -2805,6 +3778,66 @@ hwconf:
     c_AH802_SERVICE_TAG_ID: 0xe788
     c_AH_PROTO: 0x33
     c_ARP_ID: 0x806
+    c_B3_A0_LIMIT: 0x15d
+    c_B3_A0_LIMIT_W: 9
+    c_B3_A0_STYLE: 2
+    c_B3_A0_STYLE_W: 1
+    c_B3_A0_WIDTH: 9
+    c_B3_A0_WIDTH_W: 4
+    c_B3_A1_LIMIT: 0x29
+    c_B3_A1_LIMIT_W: 6
+    c_B3_A1_STYLE: 1
+    c_B3_A1_STYLE_W: 1
+    c_B3_A1_WIDTH: 6
+    c_B3_A1_WIDTH_W: 3
+    c_B3_A2_LIMIT: 0xa6
+    c_B3_A2_LIMIT_W: 8
+    c_B3_A2_STYLE: 1
+    c_B3_A2_STYLE_W: 1
+    c_B3_A2_WIDTH: 8
+    c_B3_A2_WIDTH_W: 3
+    c_B3_A3_LIMIT: 0xae
+    c_B3_A3_LIMIT_W: 8
+    c_B3_A3_STYLE: 0
+    c_B3_A3_STYLE_W: 0
+    c_B3_A3_WIDTH: 8
+    c_B3_A3_WIDTH_W: 3
+    c_B3_A4_LIMIT: 0x2be
+    c_B3_A4_LIMIT_W: 10
+    c_B3_A4_STYLE: 0
+    c_B3_A4_STYLE_W: 0
+    c_B3_A4_WIDTH: 10
+    c_B3_A4_WIDTH_W: 4
+    c_B3_B0_LIMIT: 0x27
+    c_B3_B0_LIMIT_W: 6
+    c_B3_B0_STYLE: 0
+    c_B3_B0_STYLE_W: 0
+    c_B3_B0_WIDTH: 6
+    c_B3_B0_WIDTH_W: 3
+    c_B3_B1_LIMIT: 0x287
+    c_B3_B1_LIMIT_W: 10
+    c_B3_B1_STYLE: 1
+    c_B3_B1_STYLE_W: 1
+    c_B3_B1_WIDTH: 10
+    c_B3_B1_WIDTH_W: 4
+    c_B3_B2_LIMIT: 0x51
+    c_B3_B2_LIMIT_W: 7
+    c_B3_B2_STYLE: 2
+    c_B3_B2_STYLE_W: 1
+    c_B3_B2_WIDTH: 7
+    c_B3_B2_WIDTH_W: 3
+    c_B3_B3_LIMIT: 0x149
+    c_B3_B3_LIMIT_W: 9
+    c_B3_B3_STYLE: 0
+    c_B3_B3_STYLE_W: 0
+    c_B3_B3_WIDTH: 9
+    c_B3_B3_WIDTH_W: 4
+    c_B3_B4_LIMIT: 0x189
+    c_B3_B4_LIMIT_W: 9
+    c_B3_B4_STYLE: 2
+    c_B3_B4_STYLE_W: 1
+    c_B3_B4_WIDTH: 9
+    c_B3_B4_WIDTH_W: 4
     c_BGP_PORT: 0xb3
     c_BOOTP_UDP_PORT1: 0x43
     c_BOOTP_UDP_PORT2: 0x44
@@ -2815,15 +3848,16 @@ hwconf:
     c_BUCKET_W: 2
     c_CAPWAP_UDP_DP1: 0x147e
     c_CAPWAP_UDP_DP2: 0x147f
-    c_CARRY_PULL: 13
-    c_CARRY_PULL_W: 4
-    c_CARRY_WIDTH: 0x10
-    c_CARRY_WIDTH_W: 4
+    c_CARRY_PULL: 0x14
+    c_CARRY_PULL_W: 5
+    c_CARRY_WIDTH: 0x1b
+    c_CARRY_WIDTH_W: 5
     c_CFM_ID: 0x289
     c_COLOR: 3
-    c_CONF_ACL_LARGE_REASON_CODE: 14
-    c_CONF_ACL_SMALL_REASON_CODE: 6
-    c_CONF_ACL_TCAM_REASON_CODE: 4
+    c_CONF_ACL_LARGE_REASON_CODE: 0x2d
+    c_CONF_ACL_PORT_REASON_CODE: 4
+    c_CONF_ACL_SMALL_REASON_CODE: 13
+    c_CONF_ACL_TCAM_REASON_CODE: 9
     c_CONF_ADDR_WIDTH: 0x10
     c_CONF_ADDR_WIDTH_W: 4
     c_CONF_DATA_WIDTH: 0x20
@@ -2831,22 +3865,24 @@ hwconf:
     c_CONF_INGRESS_ACL_DROPID: 0x24
     c_CONF_INGRESS_ACL_MULTI_NR_OF_TABLES: 0
     c_CONF_INGRESS_ACL_MULTI_NR_OF_TABLES_W: 0
-    c_CONF_INGRESS_ACL_RULES_W: 1
-    c_CONF_INGRESS_ACL_SEARCH_SIZE: 0x40
-    c_CONF_INGRESS_ACL_SEARCH_SIZE_W: 6
-    c_CONF_INGRESS_ACL_TOTAL_ENTRIES: 0x4a
-    c_CONF_INGRESS_ACL_TOTAL_ENTRIES_W: 7
+    c_CONF_INGRESS_ACL_RULES_W: 4
+    c_CONF_INGRESS_ACL_SEARCH_SIZE: 0x100
+    c_CONF_INGRESS_ACL_SEARCH_SIZE_W: 8
+    c_CONF_INGRESS_ACL_STAT_CNT: 4
+    c_CONF_INGRESS_ACL_STAT_CNT_W: 2
+    c_CONF_INGRESS_ACL_TOTAL_ENTRIES: 0x124
+    c_CONF_INGRESS_ACL_TOTAL_ENTRIES_W: 9
     c_CPU_PHYPORT: 4
     c_CPU_PHYPORT_W: 2
     c_CPU_PORT: 4
     c_CPU_PORT_W: 2
-    c_CPU_REASON_BYTES: 1
-    c_CPU_REASON_RANGE: 4
-    c_CPU_REASON_RANGE_W: 2
-    c_CPU_TAG_BITS: 0x10
-    c_CPU_TAG_BITS_W: 4
-    c_CPU_TAG_BYTES: 2
-    c_CPU_TAG_BYTES_W: 1
+    c_CPU_REASON_BYTES: 2
+    c_CPU_REASON_RANGE: 0x10
+    c_CPU_REASON_RANGE_W: 4
+    c_CPU_TAG_BITS: 0x68
+    c_CPU_TAG_BITS_W: 7
+    c_CPU_TAG_BYTES: 13
+    c_CPU_TAG_BYTES_W: 4
     c_CPU_TAG_QUEUE_BYTE: 1
     c_CPU_TAG_QUEUE_BYTE_W: 1
     c_CUSTOMER_VLAN_ID: 0x81
@@ -2869,12 +3905,24 @@ hwconf:
     c_EGRESS_VLAN_TRANSLATION_PAR_TABLES_W: 1
     c_EGRESS_VLAN_TRANSLATION_SMALL_TABLE: 0x10
     c_EGRESS_VLAN_TRANSLATION_SMALL_TABLE_W: 4
-    c_EGRESS_VLAN_TRANSLATION_TCAM_ENTRIES: 3
+    c_EGRESS_VLAN_TRANSLATION_TCAM_ENTRIES: 4
     c_EGRESS_VLAN_TRANSLATION_TCAM_ENTRIES_W: 2
     c_EGR_PORT_DISABLED: 0x7e
     c_EIGRP_PROTO: 0x58
     c_EMPTY_DEST_DROPID: 0x7f
     c_ESP_PROTO: 0x32
+    c_EVAL_INIT_PORT_0: 0
+    c_EVAL_INIT_PORT_0_W: 0
+    c_EVAL_SAMPLE_DIV: 1
+    c_EVAL_SAMPLE_DIV_INIT: 0
+    c_EVAL_SAMPLE_DIV_INIT_W: 0
+    c_EVAL_SAMPLE_DIV_W: 1
+    c_EVAL_SAMPLE_DIV_WIDTH: 3
+    c_EVAL_SAMPLE_DIV_WIDTH_W: 2
+    c_EVAL_SAMPLE_PORTS: 1
+    c_EVAL_SAMPLE_PORTS_W: 1
+    c_EVAL_SAMPLE_PORT_0: 4
+    c_EVAL_SAMPLE_PORT_0_W: 2
     c_FCOE_ID: 0x689
     c_FOLD_CNT: 9
     c_FOLD_CNT_W: 4
@@ -2883,6 +3931,12 @@ hwconf:
     c_FRER_MAX_HISTORY_LENGTH: 4
     c_FRER_MAX_HISTORY_LENGTH_W: 3
     c_FROM_CPU_ID: 0x9899
+    c_FROM_CPU_TIMESTAMP_CMD_BYTE: 2
+    c_FROM_CPU_TIMESTAMP_CMD_BYTE_W: 1
+    c_FROM_CPU_TIMESTAMP_END: 12
+    c_FROM_CPU_TIMESTAMP_END_W: 4
+    c_FROM_CPU_TIMESTAMP_START: 3
+    c_FROM_CPU_TIMESTAMP_START_W: 2
     c_FROM_NORMAL_PKT_PROC: 0
     c_FULL_PORT: 5
     c_FULL_PORT_W: 3
@@ -2900,6 +3954,14 @@ hwconf:
     c_HASHKEY_W: 6
     c_HIT_INDEX_W: 8
     c_HOPOPT_PROTO: 0
+    c_I2E_PORT_AUX: 5
+    c_I2E_PORT_AUX_W: 3
+    c_I2E_SRCPORT: 6
+    c_I2E_SRCPORT_W: 3
+    c_I2E_VLAN_AUX: 3
+    c_I2E_VLAN_AUX_W: 2
+    c_I2E_VLAN_COUNT: 3
+    c_I2E_VLAN_COUNT_W: 2
     c_ICMP_PROTO: 1
     c_IEEE_1588_DA_MAC1: 0x11b19000000
     c_IEEE_1588_DA_MAC2: 0x180c200000e
@@ -2919,10 +3981,9 @@ hwconf:
     c_INGRESS_GATE_LIST_DEPTH: 0x10
     c_INGRESS_GATE_LIST_DEPTH_W: 4
     c_INGRESS_MBSC_DROPID: 3
-    c_INGRESS_MMP_DEPTH: 4
-    c_INGRESS_MMP_DEPTH_W: 2
+    c_INGRESS_MMP_DEPTH: 8
+    c_INGRESS_MMP_DEPTH_W: 3
     c_INGRESS_PORT_RATE_LIMITER_DROPID: 2
-    c_INGRESS_RATE_CONTROL_DROPID: 5
     c_IPV4_ID: 8
     c_IPV4_L3MC_ADDR_ID_24: 0x5e0001
     c_IPV6_ID: 0xdd86
@@ -2943,8 +4004,8 @@ hwconf:
     c_ISIS_ID: 0x7088
     c_KEY_SIZE: 0x31
     c_KEY_SIZE_W: 6
-    c_L2MCADDR: 8
-    c_L2MCADDR_W: 3
+    c_L2MCADDR: 0x20
+    c_L2MCADDR_W: 5
     c_L2TABLE_BUCKETS: 4
     c_L2TABLE_BUCKETS_W: 2
     c_L2TABLE_HASHKEY: 0x100
@@ -2990,27 +4051,30 @@ hwconf:
     c_MPLS_UC_ID: 0x4788
     c_MULTICAST_BIT: 0x28
     c_NON_VLAN_MEMBER_DROPID: 10
-    c_NR_OF_CPU_REASONS: 0x4e
-    c_NR_OF_CPU_REASONS_BITS: 7
-    c_NR_OF_CPU_REASONS_W: 8
+    c_NR_OF_CPU_REASONS: 0x12d
+    c_NR_OF_CPU_REASONS_BITS: 9
+    c_NR_OF_CPU_REASONS_W: 0x10
     c_NR_OF_CUSTOM_HEADERS_SUPPORTED: 2
     c_NR_OF_CUSTOM_HEADERS_SUPPORTED_W: 1
     c_NR_OF_INTERNAL_PORTS: 0
     c_NR_OF_INTERNAL_PORTS_W: 0
     c_NR_OF_MPLS: 4
     c_NR_OF_MPLS_W: 3
+    c_NR_OF_SMON_SET: 1
+    c_NR_OF_SMON_SET_W: 1
     c_NR_OF_TOTAL_CONF_ACL: 1
     c_NR_OF_TOTAL_CONF_ACL_W: 1
     c_NR_OF_TOTAL_TAGS_SUPPORTED_W: 1
     c_NR_OF_TOTAL_VOP: 3
     c_NR_OF_TOTAL_VOP_W: 2
-    c_OBS_LEVEL: 1
+    c_OBS_LEVEL: 0
     c_OSPF_PROTO: 0x59
     c_PHYPORT: 5
     c_PHYPORT_W: 3
     c_PKT_LENGTH_W: 14
     c_PORT_ACL_ACTION: 0
     c_PORT_ACL_ACTION_W: 0
+    c_PORT_DEFAULT_ACL_DROPID: 0x3d
     c_PPPOED_ID: 0x6388
     c_PPPOE_ID: 0x6488
     c_PPPOE_IPV4_ID: 0x2100
@@ -3020,8 +4084,8 @@ hwconf:
     c_PRIO: 8
     c_PRIO_W: 3
     c_PTP_ID: 0xf788
-    c_PortAndQueue_DEPTH: 0x20
-    c_PortAndQueue_DEPTH_W: 5
+    c_PortAndQueue_DEPTH: 0x40
+    c_PortAndQueue_DEPTH_W: 6
     c_QUEUES: 8
     c_QUEUES_W: 3
     c_RARP_ID: 0x8035
@@ -3040,15 +4104,18 @@ hwconf:
     c_SLICE_MMP: 1
     c_SLICE_MMP_W: 1
     c_SLICE_W: 1
+    c_SMON_MAP_ENTRIES: 0x5000
     c_SNAP_802_1_KEY: 0xf8000003aaaa
     c_SNAP_LLC_KEY: 0x3aaaa
     c_SPANNING_TREE_BLOCKING_DROPID: 9
     c_SPANNING_TREE_LEARNING_DROPID: 8
     c_SPANNING_TREE_LISTEN_DROPID: 7
     c_SRCPORT: 5
+    c_SRCPORT_PRE_LOOKUP_BITS: 2
+    c_SRCPORT_PRE_LOOKUP_BITS_W: 1
     c_SRCPORT_W: 3
-    c_STREAM_FILTER_ENTRIES: 8
-    c_STREAM_FILTER_ENTRIES_W: 3
+    c_STREAM_FILTER_ENTRIES: 0x10
+    c_STREAM_FILTER_ENTRIES_W: 4
     c_STREAM_HANDLE: 0x20
     c_STREAM_HANDLE_W: 5
     c_TAG_PM_BITS: 8
@@ -3057,17 +4124,19 @@ hwconf:
     c_TAG_PM_BYTES_W: 1
     c_TCP_LARGER_THAN_1024_PACKETTYPE_ID: 2
     c_TCP_PROTO: 6
+    c_TIMESTAMP_SIZE: 10
+    c_TIMESTAMP_SIZE_W: 4
     c_TOP_MMP: 0
     c_TOP_MMP_W: 0
     c_TOTAL_NEW_VLAN_BITS: 0x60
     c_TOTAL_NEW_VLAN_BITS_W: 7
     c_TO_CPU_ID: 0x9999
-    c_TO_CPU_TAG_BYTES: 6
+    c_TO_CPU_TAG_BYTES: 0x10
     c_TRILL_ID: 0xf322
     c_UDP_LARGER_THAN_1024_PACKETTYPE_ID: 1
     c_UDP_PROTO: 0x11
     c_UNIQUE_CPU_MAC: 3
-    c_UNIT_WIDTH: 0x1e
+    c_UNIT_WIDTH: 0x17
     c_UNIT_WIDTH_W: 5
     c_UNKNOWN_EGRESS_DROPID: 2
     c_UNKNOWN_INGRESS_DROPID: 0
@@ -3076,14 +4145,16 @@ hwconf:
     c_VLANS_EGRESS_W: 3
     c_VLANS_INGRESS: 2
     c_VLANS_INGRESS_W: 2
-    c_VLAN_SUPPORTED: 0x20
-    c_VLAN_SUPPORTED_MINUS_ONE: 0x1f
-    c_VLAN_SUPPORTED_MINUS_ONE_W: 5
-    c_VLAN_SUPPORTED_W: 6
-    c_cellBits: 0x200
-    c_cellBits_W: 9
-    c_cellBytes: 0x40
-    c_cellBytes_W: 6
+    c_VLAN_SUPPORTED: 0x1000
+    c_VLAN_SUPPORTED_MINUS_ONE: 0xfff
+    c_VLAN_SUPPORTED_MINUS_ONE_W: 12
+    c_VLAN_SUPPORTED_W: 13
+    c_WRED_DEPTH: 1
+    c_WRED_DEPTH_W: 1
+    c_cellBits: 0x400
+    c_cellBits_W: 10
+    c_cellBytes: 0x80
+    c_cellBytes_W: 7
     c_default_PACKETTYPE_ID: 0x3f
     c_dropRef_Size: 0x20
     c_dropRef_Size_W: 5
@@ -3097,68 +4168,123 @@ hwconf:
     c_iHeader_VLAN_W: 5
     c_iHeader_vType: 4
     c_iHeader_vType_W: 2
-    c_use_mux_512: 1
-    c_use_mux_512_W: 1
+    c_use_mux_1024: 1
+    c_use_mux_1024_W: 1
     conf_CONF_INGRESS_Acl_actions:
       0:
+      - _ACL_ACTION_SEND2CPU
       - _ACL_ACTION_DROP
+      - _ACL_ACTION_SEND2PORT
       - _ACL_ACTION_STREAM_ID
+      - _ACL_ACTION_UPDATE_STAT_CNT
+      - _ACL_ACTION_FORCE_COLOR
+      - _ACL_ACTION_FORCE_MMP
       - _ACL_ACTION_FORCE_QUEUE
     conf_CONF_INGRESS_Acl_fields:
       0:
-      - id: 2
+      - id: 15
         name: Source Port
         size: 3
-      - id: 1
+      - id: 14
+        name: Ethernet Type
+        size: 0x10
+      - id: 13
+        name: L4 Protocol
+        size: 8
+      - id: 12
+        name: L4 Destination Port
+        size: 0x10
+      - id: 11
+        name: L4 Source Port
+        size: 0x10
+      - id: 10
+        name: TOS
+        size: 8
+      - id: 9
+        name: IPv6 DA
+        size: 0x80
+      - id: 8
+        name: IPv6 SA
+        size: 0x80
+      - id: 7
+        name: IPv4 DA
+        size: 0x20
+      - id: 6
+        name: IPv4 SA
+        size: 0x20
+      - id: 5
+        name: Outer PCP
+        size: 3
+      - id: 4
+        name: Has VLANs
+        size: 1
+      - id: 3
         name: Outer VID
         size: 12
-      - id: 0
+      - id: 2
+        name: MAC SA
+        size: 0x30
+      - id: 1
         name: MAC DA
         size: 0x30
+      - id: 0
+        name: Rule Pointer
+        size: 4
     conf_CONF_INGRESS_Acl_sizes:
       0:
+      - 4
       - 0x30
       - 12
+      - 1
       - 3
+      - 0x20
+      - 0x80
+      - 8
+      - 0x10
     conf_CONF_INGRESS_large_table:
       0:
-      - 0x40
+      - 0x100
     conf_CONF_INGRESS_nr_fields:
       0:
-      - 3
+      - 0x10
     conf_CONF_INGRESS_par_buckets:
       0:
       - 2
     conf_CONF_INGRESS_pre_lookup:
       0:
-      - 0
+      - 1
     conf_CONF_INGRESS_pre_lookup_fields:
-      0: []
+      0:
+      - SPORT
+      - VLAN
+      - L2
+      - L3
+      - L4
     conf_CONF_INGRESS_rules:
       0:
-      - 2
+      - 10
     conf_CONF_INGRESS_rules_per_entry:
       0:
-      - 3
+      - 10
     conf_CONF_INGRESS_search_bits:
       0:
-      - 0x40
+      - 0x100
     conf_CONF_INGRESS_small_table:
       0:
-      - 8
+      - 0x20
     conf_CONF_INGRESS_tcam_entries:
       0:
-      - 2
+      - 4
     debug_level: 1
     debug_level_W: 1
-    debug_read_comb: true
-    debug_read_comb_W: 1
-    debug_read_depth_w: 9
-    debug_read_depth_w_W: 4
+    debug_read_comb: false
+    debug_read_comb_W: 0
+    debug_read_depth_w: 8
+    debug_read_depth_w_W: 3
     debug_read_width: 0x20
     debug_read_width_W: 5
     ppp_latencies:
-      eopFilter: 5
+      eopFilter: 6
     ram_to_reg:
     - r_l2McTable
     - r_prio2Queue
@@ -3187,7 +4313,7 @@ hwconf:
   design_name: Saline TSN 4x10G + 1x1G
   dest_queue_vector: false
   dft: 0
-  diff_interface: only_port
+  diff_interface: port_and_queue
   disable_mactop_counters: false
   dma_config: null
   docInclude:
@@ -3207,7 +4333,7 @@ hwconf:
         doc: Egress processing exceeds cell size.
         doc_group: Statistics
         id: 0x44
-        regName: Egress Cell Size Drop
+        regName: Egress Packet Decoder Cell Size Drop
       c_EGRESS_FUNCTION_CTRL_DROPID:
         doc: Number of packets dropped due to egress functional control.
         doc_group: Statistics
@@ -3267,11 +4393,6 @@ hwconf:
         doc_group: Statistics
         id: 0x16
         regName: L3 Multicast Drop
-      c_MIN_MAX_PKT_SIZE_DROPID:
-        doc: \ifdef{\texMaxPktSizeReg}{Number of packets dropped due to packets sizes are above the size of the ports maximum setting described in \register{Maximum And Minimum Packet Size}.}{The number of packets dropped due to larger than \texCMaxPktSize or smalled that \texCMinPktSize and being sent to the crypto block.}
-        doc_group: Statistics
-        id: 0x42
-        regName: Minimum and Maximum Packet Size Drops
       c_MTU_EXCEEDED_DROPID:
         attr:
         - drop_counter_check
@@ -3833,12 +4954,128 @@ hwconf:
     t_L4_second:
       name: t_L4_second
       width: 0x60
+    t_acl_counter:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid
+        width: 1
+      - doc: null
+        hi: 7
+        lo: 1
+        name: data
+        structure:
+          members:
+          - doc: null
+            hi: 3
+            lo: 0
+            name: pkt_if
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: pktId
+                structure:
+                  members:
+                  - doc: null
+                    hi: 2
+                    lo: 0
+                    name: fullPort
+                    width: 3
+                  name: t_pktId
+                  width: 3
+                width: 3
+              - doc: null
+                hi: 3
+                lo: 3
+                name: update
+                width: 1
+              name: t_pktInfo
+              width: 4
+            width: 4
+          - doc: null
+            hi: 6
+            lo: 4
+            name: index
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: updateCounter0
+                width: 1
+              - doc: null
+                hi: 2
+                lo: 1
+                name: counter0
+                width: 2
+              name: t_confIngressAclStat
+              width: 3
+            width: 3
+          name: t_acl_counter_data
+          width: 7
+        width: 7
+      name: t_acl_counter
+      width: 8
+    t_acl_counter_data:
+      members:
+      - doc: null
+        hi: 3
+        lo: 0
+        name: pkt_if
+        structure:
+          members:
+          - doc: null
+            hi: 2
+            lo: 0
+            name: pktId
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: fullPort
+                width: 3
+              name: t_pktId
+              width: 3
+            width: 3
+          - doc: null
+            hi: 3
+            lo: 3
+            name: update
+            width: 1
+          name: t_pktInfo
+          width: 4
+        width: 4
+      - doc: null
+        hi: 6
+        lo: 4
+        name: index
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: updateCounter0
+            width: 1
+          - doc: null
+            hi: 2
+            lo: 1
+            name: counter0
+            width: 2
+          name: t_confIngressAclStat
+          width: 3
+        width: 3
+      name: t_acl_counter_data
+      width: 7
     t_cell_bits:
       name: t_cell_bits
-      width: 10
+      width: 11
     t_cell_bytes:
       name: t_cell_bytes
-      width: 9
+      width: 10
     t_color:
       name: t_color
       width: 2
@@ -3866,6 +5103,20 @@ hwconf:
         width: 8
       name: t_colorRemap
       width: 0x13
+    t_confIngressAclStat:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: updateCounter0
+        width: 1
+      - doc: null
+        hi: 2
+        lo: 1
+        name: counter0
+        width: 2
+      name: t_confIngressAclStat
+      width: 3
     t_dei:
       name: t_dei
       width: 1
@@ -4081,7 +5332,7 @@ hwconf:
     t_egressInInfo:
       members:
       - doc: null
-        hi: 0x18
+        hi: 0x1a
         lo: 0
         name: trans
         structure:
@@ -4102,43 +5353,62 @@ hwconf:
             name: pktLen
             width: 14
           - doc: null
-            hi: 0x11
+            hi: 0x12
             lo: 0x10
             name: dstQueue
-            width: 2
+            width: 3
           - doc: null
-            hi: 0x18
-            lo: 0x12
+            hi: 0x1a
+            lo: 0x13
             name: srcBytes
-            width: 7
+            width: 8
           name: t_egressTrans
-          width: 0x19
-        width: 0x19
+          width: 0x1b
+        width: 0x1b
       - doc: null
-        hi: 0x1b
-        lo: 0x19
+        hi: 0x1d
+        lo: 0x1b
         name: dstPortId
         width: 3
       - doc: null
-        hi: 0x1d
-        lo: 0x1c
+        hi: 0x1f
+        lo: 0x1e
         name: color
         width: 2
+      - doc: null
+        hi: 0x70
+        lo: 0x20
+        name: eopTs
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: valid_ts
+            width: 1
+          - doc: null
+            hi: 0x50
+            lo: 1
+            name: ts
+            width: 0x50
+          name: t_eopTs
+          width: 0x51
+        width: 0x51
       name: t_egressInInfo
-      width: 0x1e
+      width: 0x71
     t_egressOutCell:
       name: t_egressOutCell
-      width: 0x230
+      width: 0x478
     t_egressOutCell_minus256:
       name: t_egressOutCell_minus256
-      width: 0x130
+      width: 0x378
     t_egressOutCell_minus96:
       name: t_egressOutCell_minus96
-      width: 0x1d0
+      width: 0x418
     t_egressOutInfo:
       members:
       - doc: null
-        hi: 0x18
+        hi: 0x1a
         lo: 0
         name: trans
         structure:
@@ -4159,20 +5429,43 @@ hwconf:
             name: pktLen
             width: 14
           - doc: null
-            hi: 0x11
+            hi: 0x12
             lo: 0x10
             name: dstQueue
-            width: 2
+            width: 3
           - doc: null
-            hi: 0x18
-            lo: 0x12
+            hi: 0x1a
+            lo: 0x13
             name: srcBytes
-            width: 7
+            width: 8
           name: t_egressTrans
-          width: 0x19
-        width: 0x19
+          width: 0x1b
+        width: 0x1b
+      - doc: null
+        hi: 0x1b
+        lo: 0x1b
+        name: ptp_to_mac
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: ptp_ctrl
+            structure:
+              members:
+              - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+                hi: 0
+                lo: 0
+                name: upd_ts
+                width: 1
+              name: t_ptp_ctrl
+              width: 1
+            width: 1
+          name: t_ptp_to_mac
+          width: 1
+        width: 1
       name: t_egressOutInfo
-      width: 0x19
+      width: 0x1c
     t_egressPortMem:
       members:
       - doc: null
@@ -4197,20 +5490,20 @@ hwconf:
       - doc: null
         hi: 5
         lo: 4
-        name: typeSel
+        name: vidSel
         structure:
           enum:
-            cVlan: 0
-            none: 3
-            sVlan: 1
-            user: 2
-          name: e_vType
+            useNew: 1
+            useOther: 2
+            usePkt: 0
+            usePrev: 3
+          name: e_vlanSel
           width: 2
         width: 2
       - doc: null
         hi: 7
         lo: 6
-        name: vidSel
+        name: cfiDeiSel
         structure:
           enum:
             useNew: 1
@@ -4223,7 +5516,7 @@ hwconf:
       - doc: null
         hi: 9
         lo: 8
-        name: cfiDeiSel
+        name: pcpSel
         structure:
           enum:
             useNew: 1
@@ -4236,14 +5529,14 @@ hwconf:
       - doc: null
         hi: 11
         lo: 10
-        name: pcpSel
+        name: typeSel
         structure:
           enum:
-            useNew: 1
-            useOther: 2
-            usePkt: 0
-            usePrev: 3
-          name: e_vlanSel
+            cVlan: 0
+            none: 3
+            sVlan: 1
+            user: 2
+          name: e_vType
           width: 2
         width: 2
       - doc: null
@@ -4275,7 +5568,7 @@ hwconf:
       width: 0x1e
     t_egressResultSize:
       name: t_egressResultSize
-      width: 7
+      width: 8
     t_egressTag:
       members:
       - doc: null
@@ -4284,37 +5577,52 @@ hwconf:
         name: addToCpuTag
         width: 1
       - doc: null
-        hi: 0x30
+        hi: 0x80
         lo: 1
         name: toCpuTag
         structure:
           members:
-          - doc: null
+          - doc: Ethernet Type of the To CPU tag.
             hi: 15
             lo: 0
             name: type
             width: 0x10
-          - doc: null
+          - doc: Source port number.
             hi: 0x17
             lo: 0x10
             name: srcPort
             width: 8
-          - doc: null
-            hi: 0x1f
+          - doc: Reason code indicating why the packet was sent to the CPU. See table \ref{tab:toCpuReasonTable}.
+            hi: 0x27
             lo: 0x18
             name: reason
-            width: 8
-          - doc: null
-            hi: 0x2f
-            lo: 0x20
-            name: zero
             width: 0x10
+          - doc: If set, the packet is a PTP packet.
+            hi: 0x28
+            lo: 0x28
+            name: ptp
+            width: 1
+          - doc: If set, the timestamp field is valid.
+            hi: 0x29
+            lo: 0x29
+            name: validTs
+            width: 1
+          - doc: Reserved. Set to zero.
+            hi: 0x2f
+            lo: 0x2a
+            name: rsv
+            width: 6
+          - doc: Timestamp associated with the packet. The lowest numbered byte contains the most significant byte of the timestamp value.
+            hi: 0x7f
+            lo: 0x30
+            name: timestamp
+            width: 0x50
           name: t_toCpuTag
-          width: 0x30
-        width: 0x30
+          width: 0x80
+        width: 0x80
       - doc: null
-        hi: 0x60
-        lo: 0x31
+        hi: 0xb0
+        lo: 0x81
         name: rtag
         structure:
           members:
@@ -4337,7 +5645,7 @@ hwconf:
           width: 0x30
         width: 0x30
       name: t_egressTag
-      width: 0x61
+      width: 0xb1
     t_egressTrans:
       members:
       - doc: null
@@ -4356,17 +5664,17 @@ hwconf:
         name: pktLen
         width: 14
       - doc: null
-        hi: 0x11
+        hi: 0x12
         lo: 0x10
         name: dstQueue
-        width: 2
+        width: 3
       - doc: null
-        hi: 0x18
-        lo: 0x12
+        hi: 0x1a
+        lo: 0x13
         name: srcBytes
-        width: 7
+        width: 8
       name: t_egressTrans
-      width: 0x19
+      width: 0x1b
     t_egressVlanEthernetTypes:
       members:
       - doc: null
@@ -4568,6 +5876,20 @@ hwconf:
         width: 1
       name: t_emptyBlock
       width: 1
+    t_eopTs:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid_ts
+        width: 1
+      - doc: null
+        hi: 0x50
+        lo: 1
+        name: ts
+        width: 0x50
+      name: t_eopTs
+      width: 0x51
     t_eop_ptr:
       members:
       - doc: null
@@ -4576,13 +5898,13 @@ hwconf:
         name: ingressValid
         width: 1
       - doc: null
-        hi: 2
+        hi: 3
         lo: 1
         name: ingressPtr
-        width: 2
+        width: 3
       - doc: null
-        hi: 0x21
-        lo: 3
+        hi: 0x22
+        lo: 4
         name: frer
         structure:
           members:
@@ -4625,7 +5947,7 @@ hwconf:
           width: 0x1f
         width: 0x1f
       name: t_eop_ptr
-      width: 0x22
+      width: 0x23
     t_frer_ptr:
       members:
       - doc: null
@@ -4667,28 +5989,47 @@ hwconf:
       width: 0x1f
     t_fromCpuTag:
       members:
-      - doc: null
+      - doc: Ethernet Type of the From CPU tag.
         hi: 15
         lo: 0
         name: ethType
         width: 0x10
-      - doc: null
+      - doc: Destination port mask. Each set bit selects one destination port.
         hi: 0x17
         lo: 0x10
         name: dstPortmask
         width: 8
-      - doc: null
-        hi: 0x19
+      - doc: Destination queue for the packet.
+        hi: 0x1a
         lo: 0x18
         name: queue
-        width: 2
-      - doc: null
+        width: 3
+      - doc: Reserved. Set to zero.
         hi: 0x1f
-        lo: 0x1a
+        lo: 0x1b
         name: pad_queue
-        width: 6
+        width: 5
+      - doc: PTP transmit control.
+        hi: 0x20
+        lo: 0x20
+        name: ptp_ctrl
+        structure:
+          members:
+          - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+            hi: 0
+            lo: 0
+            name: upd_ts
+            width: 1
+          name: t_ptp_ctrl
+          width: 1
+        width: 1
+      - doc: Reserved. Set to zero.
+        hi: 0x27
+        lo: 0x21
+        name: pad_ctrl
+        width: 7
       name: t_fromCpuTag
-      width: 0x20
+      width: 0x28
     t_full_port:
       name: t_full_port
       width: 3
@@ -4698,7 +6039,7 @@ hwconf:
     t_i2eHeader:
       members:
       - doc: null
-        hi: 0x5f
+        hi: 0x63
         lo: 0
         name: l2Hdr
         structure:
@@ -4879,30 +6220,41 @@ hwconf:
               width: 0x15
             width: 0x15
           - doc: null
-            hi: 0x5b
+            hi: 0x5d
             lo: 0x55
             name: toCpuReason
-            width: 7
+            width: 9
           - doc: null
-            hi: 0x5c
-            lo: 0x5c
-            name: delFromCpuTag
-            width: 1
-          - doc: null
-            hi: 0x5d
-            lo: 0x5d
-            name: mmpValid
+            hi: 0x5e
+            lo: 0x5e
+            name: isPTP
             width: 1
           - doc: null
             hi: 0x5f
-            lo: 0x5e
+            lo: 0x5f
+            name: delFromCpuTag
+            width: 1
+          - doc: null
+            hi: 0x60
+            lo: 0x60
+            name: mmpValid
+            width: 1
+          - doc: null
+            hi: 0x63
+            lo: 0x61
             name: mmpPtr
-            width: 2
+            width: 3
           name: t_iHeaderL2
-          width: 0x60
-        width: 0x60
+          width: 0x64
+        width: 0x64
       name: t_i2eHeader
-      width: 0x60
+      width: 0x64
+    t_i2eNrOfVlans:
+      name: t_i2eNrOfVlans
+      width: 2
+    t_i2ePort:
+      name: t_i2ePort
+      width: 3
     t_iHeaderL2:
       members:
       - doc: null
@@ -5081,82 +6433,32 @@ hwconf:
           width: 0x15
         width: 0x15
       - doc: null
-        hi: 0x5b
+        hi: 0x5d
         lo: 0x55
         name: toCpuReason
-        width: 7
+        width: 9
       - doc: null
-        hi: 0x5c
-        lo: 0x5c
-        name: delFromCpuTag
-        width: 1
-      - doc: null
-        hi: 0x5d
-        lo: 0x5d
-        name: mmpValid
+        hi: 0x5e
+        lo: 0x5e
+        name: isPTP
         width: 1
       - doc: null
         hi: 0x5f
-        lo: 0x5e
-        name: mmpPtr
-        width: 2
-      name: t_iHeaderL2
-      width: 0x60
-    t_iRateCtrlAns:
-      members:
-      - doc: null
-        hi: 0x13
-        lo: 0
-        name: data
-        width: 0x14
-      name: t_iRateCtrlAns
-      width: 0x14
-    t_iRateCtrlMask:
-      name: t_iRateCtrlMask
-      width: 0x14
-    t_iRateCtrlReq:
-      members:
-      - doc: null
-        hi: 0
-        lo: 0
-        name: valid
+        lo: 0x5f
+        name: delFromCpuTag
         width: 1
       - doc: null
-        hi: 14
-        lo: 1
-        name: data
-        structure:
-          members:
-          - doc: null
-            hi: 0
-            lo: 0
-            name: isHeader
-            width: 1
-          - doc: null
-            hi: 1
-            lo: 1
-            name: enable
-            width: 1
-          - doc: null
-            hi: 8
-            lo: 2
-            name: srcBytes
-            width: 7
-          - doc: null
-            hi: 11
-            lo: 9
-            name: srcSlicePort
-            width: 3
-          - doc: null
-            hi: 13
-            lo: 12
-            name: srcQueue
-            width: 2
-          name: t_toIrcInfo
-          width: 14
-        width: 14
-      name: t_iRateCtrlReq
-      width: 15
+        hi: 0x60
+        lo: 0x60
+        name: mmpValid
+        width: 1
+      - doc: null
+        hi: 0x63
+        lo: 0x61
+        name: mmpPtr
+        width: 3
+      name: t_iHeaderL2
+      width: 0x64
     t_igrPortMib:
       members:
       - doc: null
@@ -5267,22 +6569,19 @@ hwconf:
       width: 0x36
     t_inCell:
       name: t_inCell
-      width: 0x200
+      width: 0x400
     t_inCell_minus256:
       name: t_inCell_minus256
-      width: 0x100
+      width: 0x300
     t_inCell_minus320:
       name: t_inCell_minus320
-      width: 0xc0
+      width: 0x2c0
     t_inCell_minus416:
       name: t_inCell_minus416
-      width: 0x60
+      width: 0x260
     t_inCell_minus96:
       name: t_inCell_minus96
-      width: 0x1a0
-    t_inCell_plus64:
-      name: t_inCell_plus64
-      width: 0x240
+      width: 0x3a0
     t_ingressGateCtrl:
       members:
       - doc: null
@@ -5299,7 +6598,7 @@ hwconf:
       width: 5
     t_ingressResultSize:
       name: t_ingressResultSize
-      width: 7
+      width: 8
     t_ingressVlans:
       name: t_ingressVlans
       width: 2
@@ -5368,27 +6667,27 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 12
+        hi: 13
         lo: 6
         name: valid_bytes
-        width: 7
-      - doc: null
-        hi: 13
-        lo: 13
-        name: is_bc
-        width: 1
+        width: 8
       - doc: null
         hi: 14
         lo: 14
-        name: is_mc
+        name: is_bc
         width: 1
       - doc: null
         hi: 15
         lo: 15
+        name: is_mc
+        width: 1
+      - doc: null
+        hi: 0x10
+        lo: 0x10
         name: is_uc_fd
         width: 1
       name: t_irl_update
-      width: 0x10
+      width: 0x11
     t_keySize:
       name: t_keySize
       width: 0x31
@@ -5661,7 +6960,7 @@ hwconf:
         name: isConnected
         width: 1
       - doc: null
-        hi: 0x14
+        hi: 0x15
         lo: 1
         name: data
         structure:
@@ -5672,45 +6971,45 @@ hwconf:
             name: portMask
             width: 5
           - doc: null
-            hi: 11
+            hi: 12
             lo: 5
             name: srcBytes
-            width: 7
+            width: 8
           - doc: null
-            hi: 14
-            lo: 12
+            hi: 15
+            lo: 13
             name: srcPort
             width: 3
           - doc: null
-            hi: 15
-            lo: 15
-            name: isFloodingMc
-            width: 1
-          - doc: null
             hi: 0x10
             lo: 0x10
-            name: isFloodingUc
+            name: isFloodingMc
             width: 1
           - doc: null
             hi: 0x11
             lo: 0x11
-            name: isL2Multicast
+            name: isFloodingUc
             width: 1
           - doc: null
             hi: 0x12
             lo: 0x12
-            name: isL2Broadcast
+            name: isL2Multicast
             width: 1
           - doc: null
             hi: 0x13
             lo: 0x13
+            name: isL2Broadcast
+            width: 1
+          - doc: null
+            hi: 0x14
+            lo: 0x14
             name: isHeader
             width: 1
           name: t_toMbscInfo
-          width: 0x14
-        width: 0x14
+          width: 0x15
+        width: 0x15
       name: t_mbscToken
-      width: 0x15
+      width: 0x16
     t_mmp:
       members:
       - doc: null
@@ -5719,7 +7018,7 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 0x65
+        hi: 0x78
         lo: 1
         name: data
         structure:
@@ -5749,23 +7048,23 @@ hwconf:
             name: isTail
             width: 1
           - doc: null
-            hi: 11
+            hi: 12
             lo: 5
             name: srcBytes
-            width: 7
+            width: 8
           - doc: null
-            hi: 0x10
-            lo: 12
+            hi: 0x11
+            lo: 13
             name: dropMask
             width: 5
           - doc: null
-            hi: 0x12
-            lo: 0x11
+            hi: 0x13
+            lo: 0x12
             name: color
             width: 2
           - doc: null
-            hi: 0x34
-            lo: 0x13
+            hi: 0x36
+            lo: 0x14
             name: eopPtr
             structure:
               members:
@@ -5775,13 +7074,13 @@ hwconf:
                 name: ingressValid
                 width: 1
               - doc: null
-                hi: 2
+                hi: 3
                 lo: 1
                 name: ingressPtr
-                width: 2
+                width: 3
               - doc: null
-                hi: 0x21
-                lo: 3
+                hi: 0x22
+                lo: 4
                 name: frer
                 structure:
                   members:
@@ -5824,11 +7123,11 @@ hwconf:
                   width: 0x1f
                 width: 0x1f
               name: t_eop_ptr
-              width: 0x22
-            width: 0x22
+              width: 0x23
+            width: 0x23
           - doc: null
-            hi: 0x64
-            lo: 0x35
+            hi: 0x77
+            lo: 0x37
             name: psfpInfo
             structure:
               members:
@@ -5838,38 +7137,48 @@ hwconf:
                 name: psfpEn
                 width: 1
               - doc: null
-                hi: 3
+                hi: 4
                 lo: 1
                 name: filterId
-                width: 3
-              - doc: null
-                hi: 7
-                lo: 4
-                name: gateId
                 width: 4
               - doc: null
                 hi: 8
-                lo: 8
+                lo: 5
+                name: gateId
+                width: 4
+              - doc: null
+                hi: 9
+                lo: 9
                 name: gateClosed
                 width: 1
               - doc: null
-                hi: 15
-                lo: 9
-                name: l2Bytes
-                width: 7
+                hi: 0x11
+                lo: 10
+                name: msduHeaderBytes
+                width: 8
               - doc: null
-                hi: 0x2f
-                lo: 0x10
+                hi: 0x31
+                lo: 0x12
                 name: maxMSDU
                 width: 0x20
+              - doc: null
+                hi: 0x3f
+                lo: 0x32
+                name: maxSDU
+                width: 14
+              - doc: null
+                hi: 0x40
+                lo: 0x40
+                name: blockingEn
+                width: 1
               name: t_psfp_info
-              width: 0x30
-            width: 0x30
+              width: 0x41
+            width: 0x41
           name: t_to_eop_filter
-          width: 0x65
-        width: 0x65
+          width: 0x78
+        width: 0x78
       name: t_mmp
-      width: 0x66
+      width: 0x79
     t_mmpColorRemap:
       members:
       - doc: null
@@ -5962,62 +7271,67 @@ hwconf:
         name: Ether
         width: 0x60
       - doc: null
-        hi: 0xff
+        hi: 0xaf
         lo: 0x60
+        name: timestamp
+        width: 0x50
+      - doc: null
+        hi: 0x14f
+        lo: 0xb0
         name: L2Field
         width: 0xa0
       - doc: null
-        hi: 0x10f
-        lo: 0x100
+        hi: 0x15f
+        lo: 0x150
         name: L3Type
         width: 0x10
       - doc: null
-        hi: 0x13f
-        lo: 0x110
+        hi: 0x18f
+        lo: 0x160
         name: PPPoE
         width: 0x30
       - doc: null
-        hi: 0x14f
-        lo: 0x140
+        hi: 0x19f
+        lo: 0x190
         name: PPP
         width: 0x10
       - doc: null
-        hi: 0x28f
-        lo: 0x150
+        hi: 0x2df
+        lo: 0x1a0
         name: IP
         width: 0x140
       - doc: null
-        hi: 0x30f
-        lo: 0x290
+        hi: 0x35f
+        lo: 0x2e0
         name: MPLS
         width: 0x80
       - doc: null
-        hi: 0x34f
-        lo: 0x310
+        hi: 0x39f
+        lo: 0x360
         name: L4_first
         width: 0x40
       - doc: null
-        hi: 0x3af
-        lo: 0x350
+        hi: 0x3ff
+        lo: 0x3a0
         name: L4_second
         width: 0x60
       - doc: null
-        hi: 0x3cf
-        lo: 0x3b0
+        hi: 0x41f
+        lo: 0x400
         name: newMplsTag
         width: 0x20
       - doc: null
-        hi: 0x3d7
-        lo: 0x3d0
+        hi: 0x427
+        lo: 0x420
         name: new_ttl
         width: 8
       - doc: null
-        hi: 0x437
-        lo: 0x3d8
+        hi: 0x687
+        lo: 0x428
         name: payload
-        width: 0x60
+        width: 0x260
       name: t_pktField
-      width: 0x438
+      width: 0x688
     t_pktFlag:
       members:
       - doc: null
@@ -6124,6 +7438,9 @@ hwconf:
         width: 1
       name: t_pktInfo
       width: 4
+    t_pktSize:
+      name: t_pktSize
+      width: 14
     t_port:
       name: t_port
       width: 3
@@ -6159,35 +7476,72 @@ hwconf:
         name: psfpEn
         width: 1
       - doc: null
-        hi: 3
+        hi: 4
         lo: 1
         name: filterId
-        width: 3
-      - doc: null
-        hi: 7
-        lo: 4
-        name: gateId
         width: 4
       - doc: null
         hi: 8
-        lo: 8
+        lo: 5
+        name: gateId
+        width: 4
+      - doc: null
+        hi: 9
+        lo: 9
         name: gateClosed
         width: 1
       - doc: null
-        hi: 15
-        lo: 9
-        name: l2Bytes
-        width: 7
+        hi: 0x11
+        lo: 10
+        name: msduHeaderBytes
+        width: 8
       - doc: null
-        hi: 0x2f
-        lo: 0x10
+        hi: 0x31
+        lo: 0x12
         name: maxMSDU
         width: 0x20
+      - doc: null
+        hi: 0x3f
+        lo: 0x32
+        name: maxSDU
+        width: 14
+      - doc: null
+        hi: 0x40
+        lo: 0x40
+        name: blockingEn
+        width: 1
       name: t_psfp_info
-      width: 0x30
+      width: 0x41
+    t_ptp_ctrl:
+      members:
+      - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+        hi: 0
+        lo: 0
+        name: upd_ts
+        width: 1
+      name: t_ptp_ctrl
+      width: 1
+    t_ptp_to_mac:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: ptp_ctrl
+        structure:
+          members:
+          - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+            hi: 0
+            lo: 0
+            name: upd_ts
+            width: 1
+          name: t_ptp_ctrl
+          width: 1
+        width: 1
+      name: t_ptp_to_mac
+      width: 1
     t_queue:
       name: t_queue
-      width: 2
+      width: 3
     t_queue2PcpCfiDei:
       members:
       - doc: null
@@ -6272,68 +7626,175 @@ hwconf:
     t_slicePort:
       name: t_slicePort
       width: 3
-    t_srcSize:
-      name: t_srcSize
-      width: 7
-    t_toCpuReason:
-      name: t_toCpuReason
-      width: 7
-    t_toCpuReason_field:
-      name: t_toCpuReason_field
-      width: 8
-    t_toCpuTag:
+    t_smon:
       members:
       - doc: null
-        hi: 15
+        hi: 3
         lo: 0
-        name: type
-        width: 0x10
+        name: pktInfo
+        structure:
+          members:
+          - doc: null
+            hi: 2
+            lo: 0
+            name: pktId
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: fullPort
+                width: 3
+              name: t_pktId
+              width: 3
+            width: 3
+          - doc: null
+            hi: 3
+            lo: 3
+            name: update
+            width: 1
+          name: t_pktInfo
+          width: 4
+        width: 4
       - doc: null
-        hi: 0x17
-        lo: 0x10
-        name: srcPort
+        hi: 4
+        lo: 4
+        name: hit
+        width: 1
+      - doc: null
+        hi: 5
+        lo: 5
+        name: setNr
+        width: 1
+      - doc: null
+        hi: 8
+        lo: 6
+        name: pcp
+        width: 3
+      - doc: null
+        hi: 0x10
+        lo: 9
+        name: srcBytes
         width: 8
-      - doc: null
-        hi: 0x1f
-        lo: 0x18
-        name: reason
-        width: 8
-      - doc: null
-        hi: 0x2f
-        lo: 0x20
-        name: zero
-        width: 0x10
-      name: t_toCpuTag
-      width: 0x30
-    t_toIrcInfo:
+      name: t_smon
+      width: 0x11
+    t_smonStatistics:
       members:
       - doc: null
         hi: 0
         lo: 0
-        name: isHeader
+        name: valid
         width: 1
       - doc: null
-        hi: 1
+        hi: 0x11
         lo: 1
-        name: enable
+        name: data
+        structure:
+          members:
+          - doc: null
+            hi: 3
+            lo: 0
+            name: pktInfo
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: pktId
+                structure:
+                  members:
+                  - doc: null
+                    hi: 2
+                    lo: 0
+                    name: fullPort
+                    width: 3
+                  name: t_pktId
+                  width: 3
+                width: 3
+              - doc: null
+                hi: 3
+                lo: 3
+                name: update
+                width: 1
+              name: t_pktInfo
+              width: 4
+            width: 4
+          - doc: null
+            hi: 4
+            lo: 4
+            name: hit
+            width: 1
+          - doc: null
+            hi: 5
+            lo: 5
+            name: setNr
+            width: 1
+          - doc: null
+            hi: 8
+            lo: 6
+            name: pcp
+            width: 3
+          - doc: null
+            hi: 0x10
+            lo: 9
+            name: srcBytes
+            width: 8
+          name: t_smon
+          width: 0x11
+        width: 0x11
+      name: t_smonStatistics
+      width: 0x12
+    t_srcSize:
+      name: t_srcSize
+      width: 8
+    t_timestamp:
+      name: t_timestamp
+      width: 0x50
+    t_toCpuReason:
+      name: t_toCpuReason
+      width: 9
+    t_toCpuReason_field:
+      name: t_toCpuReason_field
+      width: 0x10
+    t_toCpuTag:
+      members:
+      - doc: Ethernet Type of the To CPU tag.
+        hi: 15
+        lo: 0
+        name: type
+        width: 0x10
+      - doc: Source port number.
+        hi: 0x17
+        lo: 0x10
+        name: srcPort
+        width: 8
+      - doc: Reason code indicating why the packet was sent to the CPU. See table \ref{tab:toCpuReasonTable}.
+        hi: 0x27
+        lo: 0x18
+        name: reason
+        width: 0x10
+      - doc: If set, the packet is a PTP packet.
+        hi: 0x28
+        lo: 0x28
+        name: ptp
         width: 1
-      - doc: null
-        hi: 8
-        lo: 2
-        name: srcBytes
-        width: 7
-      - doc: null
-        hi: 11
-        lo: 9
-        name: srcSlicePort
-        width: 3
-      - doc: null
-        hi: 13
-        lo: 12
-        name: srcQueue
-        width: 2
-      name: t_toIrcInfo
-      width: 14
+      - doc: If set, the timestamp field is valid.
+        hi: 0x29
+        lo: 0x29
+        name: validTs
+        width: 1
+      - doc: Reserved. Set to zero.
+        hi: 0x2f
+        lo: 0x2a
+        name: rsv
+        width: 6
+      - doc: Timestamp associated with the packet. The lowest numbered byte contains the most significant byte of the timestamp value.
+        hi: 0x7f
+        lo: 0x30
+        name: timestamp
+        width: 0x50
+      name: t_toCpuTag
+      width: 0x80
     t_toMbscInfo:
       members:
       - doc: null
@@ -6342,42 +7803,42 @@ hwconf:
         name: portMask
         width: 5
       - doc: null
-        hi: 11
+        hi: 12
         lo: 5
         name: srcBytes
-        width: 7
+        width: 8
       - doc: null
-        hi: 14
-        lo: 12
+        hi: 15
+        lo: 13
         name: srcPort
         width: 3
       - doc: null
-        hi: 15
-        lo: 15
-        name: isFloodingMc
-        width: 1
-      - doc: null
         hi: 0x10
         lo: 0x10
-        name: isFloodingUc
+        name: isFloodingMc
         width: 1
       - doc: null
         hi: 0x11
         lo: 0x11
-        name: isL2Multicast
+        name: isFloodingUc
         width: 1
       - doc: null
         hi: 0x12
         lo: 0x12
-        name: isL2Broadcast
+        name: isL2Multicast
         width: 1
       - doc: null
         hi: 0x13
         lo: 0x13
+        name: isL2Broadcast
+        width: 1
+      - doc: null
+        hi: 0x14
+        lo: 0x14
         name: isHeader
         width: 1
       name: t_toMbscInfo
-      width: 0x14
+      width: 0x15
     t_to_eop_filter:
       members:
       - doc: null
@@ -6405,23 +7866,23 @@ hwconf:
         name: isTail
         width: 1
       - doc: null
-        hi: 11
+        hi: 12
         lo: 5
         name: srcBytes
-        width: 7
+        width: 8
       - doc: null
-        hi: 0x10
-        lo: 12
+        hi: 0x11
+        lo: 13
         name: dropMask
         width: 5
       - doc: null
-        hi: 0x12
-        lo: 0x11
+        hi: 0x13
+        lo: 0x12
         name: color
         width: 2
       - doc: null
-        hi: 0x34
-        lo: 0x13
+        hi: 0x36
+        lo: 0x14
         name: eopPtr
         structure:
           members:
@@ -6431,13 +7892,13 @@ hwconf:
             name: ingressValid
             width: 1
           - doc: null
-            hi: 2
+            hi: 3
             lo: 1
             name: ingressPtr
-            width: 2
+            width: 3
           - doc: null
-            hi: 0x21
-            lo: 3
+            hi: 0x22
+            lo: 4
             name: frer
             structure:
               members:
@@ -6480,11 +7941,11 @@ hwconf:
               width: 0x1f
             width: 0x1f
           name: t_eop_ptr
-          width: 0x22
-        width: 0x22
+          width: 0x23
+        width: 0x23
       - doc: null
-        hi: 0x64
-        lo: 0x35
+        hi: 0x77
+        lo: 0x37
         name: psfpInfo
         structure:
           members:
@@ -6494,35 +7955,45 @@ hwconf:
             name: psfpEn
             width: 1
           - doc: null
-            hi: 3
+            hi: 4
             lo: 1
             name: filterId
-            width: 3
-          - doc: null
-            hi: 7
-            lo: 4
-            name: gateId
             width: 4
           - doc: null
             hi: 8
-            lo: 8
+            lo: 5
+            name: gateId
+            width: 4
+          - doc: null
+            hi: 9
+            lo: 9
             name: gateClosed
             width: 1
           - doc: null
-            hi: 15
-            lo: 9
-            name: l2Bytes
-            width: 7
+            hi: 0x11
+            lo: 10
+            name: msduHeaderBytes
+            width: 8
           - doc: null
-            hi: 0x2f
-            lo: 0x10
+            hi: 0x31
+            lo: 0x12
             name: maxMSDU
             width: 0x20
+          - doc: null
+            hi: 0x3f
+            lo: 0x32
+            name: maxSDU
+            width: 14
+          - doc: null
+            hi: 0x40
+            lo: 0x40
+            name: blockingEn
+            width: 1
           name: t_psfp_info
-          width: 0x30
-        width: 0x30
+          width: 0x41
+        width: 0x41
       name: t_to_eop_filter
-      width: 0x65
+      width: 0x78
     t_totalNrOfVlans:
       name: t_totalNrOfVlans
       width: 3
@@ -6673,6 +8144,7 @@ hwconf:
   eppStart: afterHeader
   epp_conf_input_flop: 0
   epp_conf_output_flop: 0
+  epp_gated_flops: null
   epp_halt_delay:
   - 6
   epp_implicit_valid: true
@@ -6717,14 +8189,16 @@ hwconf:
   erm_config:
     accumulated: false
     guarantees: true
-    margin: 0x69
-    max_threshold_bytes: 0x1a04
+    margin: 0x37
+    max_cells: true
+    max_threshold_bytes: 0x1b04
     mode:
     - eql
     per_queue_counter: true
     port_limit: true
-    port_set: 0x14
-    xon_cells: 0x25a
+    port_set: 0
+    qguarantee_cells: 0x18
+    xon_cells: 0x42c
   erm_latency: 2
   esch_cycles_between_visits: 3
   esch_ff_selected:
@@ -6732,6 +8206,9 @@ hwconf:
   esch_fixed_order: true
   esch_work_conserving: false
   evaluation_hours: 0x18
+  evaluation_sample_port: default
+  evaluation_sample_ports:
+  - 4
   evaluation_test: null
   evaluation_timeout_cnt: 10800000000000.0
   exist_extra_address_space: false
@@ -6762,7 +8239,7 @@ hwconf:
   full_doc: true
   fwdloop_cell_ports: []
   fwdloop_spps_ports: []
-  gate_tick_cnt_w: 0x1e
+  gate_tick_cnt_w: 0x50
   group_bw:
   - - 0x2710
     - 0x3e8
@@ -6820,9 +8297,10 @@ hwconf:
     topregs: 3
     wrr: 4
   hrr_config: null
+  hw_eval: true
   hw_learning: true
   hw_yml: settings/hw.yml
-  i2e_bytes: 12
+  i2e_bytes: 13
   ifg:
   - 0xc0
   - 0xc0
@@ -6830,13 +8308,13 @@ hwconf:
   - 0xc0
   - 0xc0
   iinfo_slice_max_w:
-  - 0
+  - 0x51
   iinfo_w:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 0x51
+  - 0x51
+  - 0x51
+  - 0x51
+  - 0x51
   ingress_common_flops: 1
   ingress_drop_id:
   - c_UNKNOWN_INGRESS_DROPID
@@ -6844,7 +8322,6 @@ hwconf:
   - c_SPANNING_TREE_LEARNING_DROPID
   - c_SPANNING_TREE_BLOCKING_DROPID
   - c_L2_LOOKUP_DROPID
-  - c_INGRESS_RATE_CONTROL_DROPID
   - c_INGRESS_PORT_RATE_LIMITER_DROPID
   - c_INGRESS_MBSC_DROPID
   - c_NON_VLAN_MEMBER_DROPID
@@ -6852,6 +8329,7 @@ hwconf:
   - c_MAX_ALLOWED_NR_OF_VLANS_DROPID
   - c_IP_CHECKSUM_DROPID
   - c_CONF_INGRESS_ACL_DROPID
+  - c_PORT_DEFAULT_ACL_DROPID
   - c_EMPTY_DEST_DROPID
   ingress_type_db:
     bit:
@@ -6894,24 +8372,6 @@ hwconf:
     int:
       name: int
       width: 0x20
-    rg_obs_dstPortmask_t:
-      members:
-      - doc: null
-        hi: 4
-        lo: 0
-        name: value
-        width: 5
-      name: rg_obs_dstPortmask_t
-      width: 5
-    rg_obs_srcPort_t:
-      members:
-      - doc: null
-        hi: 0x1f
-        lo: 0
-        name: value
-        width: 0x20
-      name: rg_obs_srcPort_t
-      width: 0x20
     t_L4_first:
       name: t_L4_first
       width: 0x40
@@ -6931,121 +8391,363 @@ hwconf:
         name: toCpu
         width: 1
       - doc: null
-        hi: 8
+        hi: 10
         lo: 2
         name: toCpuReason
-        width: 7
+        width: 9
       - doc: null
-        hi: 13
-        lo: 9
+        hi: 15
+        lo: 11
         name: portMask
         width: 5
       - doc: null
-        hi: 14
-        lo: 14
+        hi: 0x10
+        lo: 0x10
         name: drop
         width: 1
       - doc: null
-        hi: 15
-        lo: 15
+        hi: 0x11
+        lo: 0x11
         name: forceVidValid
         width: 1
       - doc: null
-        hi: 0x15
-        lo: 0x10
+        hi: 0x1e
+        lo: 0x12
         name: forceVid
-        width: 6
+        width: 13
       - doc: null
-        hi: 0x16
-        lo: 0x16
+        hi: 0x1f
+        lo: 0x1f
         name: forceQueue
         width: 1
       - doc: null
-        hi: 0x18
-        lo: 0x17
+        hi: 0x22
+        lo: 0x20
         name: newQueue
-        width: 2
+        width: 3
       - doc: null
-        hi: 0x19
-        lo: 0x19
+        hi: 0x23
+        lo: 0x23
         name: forceColor
         width: 1
       - doc: null
-        hi: 0x1b
-        lo: 0x1a
+        hi: 0x25
+        lo: 0x24
         name: color
         width: 2
       - doc: null
-        hi: 0x1c
-        lo: 0x1c
+        hi: 0x26
+        lo: 0x26
         name: streamValid
         width: 1
       - doc: null
-        hi: 0x21
-        lo: 0x1d
+        hi: 0x2b
+        lo: 0x27
         name: streamHandle
         width: 5
+      - doc: null
+        hi: 0x2e
+        lo: 0x2c
+        name: aclStat
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: updateCounter0
+            width: 1
+          - doc: null
+            hi: 2
+            lo: 1
+            name: counter0
+            width: 2
+          name: t_confIngressAclStat
+          width: 3
+        width: 3
+      - doc: null
+        hi: 0x2f
+        lo: 0x2f
+        name: ptp
+        width: 1
       name: t_acl
-      width: 0x22
+      width: 0x30
+    t_aclInfo:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: useAcl
+        width: 1
+      - doc: null
+        hi: 4
+        lo: 1
+        name: aclRule
+        width: 4
+      - doc: null
+        hi: 5
+        lo: 5
+        name: enableDefaultPortAcl
+        width: 1
+      - doc: null
+        hi: 6
+        lo: 6
+        name: forcePortAclAction
+        width: 1
+      - doc: null
+        hi: 8
+        lo: 7
+        name: preLookupAclBits
+        width: 2
+      name: t_aclInfo
+      width: 9
+    t_acl_counter:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid
+        width: 1
+      - doc: null
+        hi: 7
+        lo: 1
+        name: data
+        structure:
+          members:
+          - doc: null
+            hi: 3
+            lo: 0
+            name: pkt_if
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: pktId
+                structure:
+                  members:
+                  - doc: null
+                    hi: 2
+                    lo: 0
+                    name: fullPort
+                    width: 3
+                  name: t_pktId
+                  width: 3
+                width: 3
+              - doc: null
+                hi: 3
+                lo: 3
+                name: update
+                width: 1
+              name: t_pktInfo
+              width: 4
+            width: 4
+          - doc: null
+            hi: 6
+            lo: 4
+            name: index
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: updateCounter0
+                width: 1
+              - doc: null
+                hi: 2
+                lo: 1
+                name: counter0
+                width: 2
+              name: t_confIngressAclStat
+              width: 3
+            width: 3
+          name: t_acl_counter_data
+          width: 7
+        width: 7
+      name: t_acl_counter
+      width: 8
+    t_acl_counter_data:
+      members:
+      - doc: null
+        hi: 3
+        lo: 0
+        name: pkt_if
+        structure:
+          members:
+          - doc: null
+            hi: 2
+            lo: 0
+            name: pktId
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: fullPort
+                width: 3
+              name: t_pktId
+              width: 3
+            width: 3
+          - doc: null
+            hi: 3
+            lo: 3
+            name: update
+            width: 1
+          name: t_pktInfo
+          width: 4
+        width: 4
+      - doc: null
+        hi: 6
+        lo: 4
+        name: index
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: updateCounter0
+            width: 1
+          - doc: null
+            hi: 2
+            lo: 1
+            name: counter0
+            width: 2
+          name: t_confIngressAclStat
+          width: 3
+        width: 3
+      name: t_acl_counter_data
+      width: 7
     t_carry_cnt:
       members:
       - doc: null
-        hi: 0x13
+        hi: 0x1a
         lo: 0
         name: data
-        width: 0x14
+        width: 0x1b
       name: t_carry_cnt
-      width: 0x14
+      width: 0x1b
     t_cell_bits:
       name: t_cell_bits
-      width: 10
+      width: 11
     t_cell_bytes:
       name: t_cell_bytes
-      width: 9
+      width: 10
     t_color:
       name: t_color
       width: 2
+    t_color_profile_select:
+      members:
+      - doc: null
+        hi: 6
+        lo: 0
+        name: data
+        width: 7
+      name: t_color_profile_select
+      width: 7
     t_confAcl:
       name: t_confAcl
-      width: 0x40
+      width: 0x100
     t_confAclAnswer:
       members:
       - doc: null
         hi: 0
         lo: 0
-        name: dropEnable
+        name: sendToCpu
         width: 1
       - doc: null
         hi: 1
         lo: 1
+        name: dropEnable
+        width: 1
+      - doc: null
+        hi: 2
+        lo: 2
+        name: sendToPort
+        width: 1
+      - doc: null
+        hi: 5
+        lo: 3
+        name: destPort
+        width: 3
+      - doc: null
+        hi: 6
+        lo: 6
         name: streamValid
         width: 1
       - doc: null
-        hi: 6
-        lo: 2
+        hi: 11
+        lo: 7
         name: streamHandle
         width: 5
       - doc: null
-        hi: 7
-        lo: 7
+        hi: 12
+        lo: 12
+        name: updateCounter
+        width: 1
+      - doc: null
+        hi: 14
+        lo: 13
+        name: counter
+        width: 2
+      - doc: null
+        hi: 15
+        lo: 15
+        name: forceColor
+        width: 1
+      - doc: null
+        hi: 0x11
+        lo: 0x10
+        name: color
+        width: 2
+      - doc: null
+        hi: 0x12
+        lo: 0x12
+        name: mmpValid
+        width: 1
+      - doc: null
+        hi: 0x15
+        lo: 0x13
+        name: mmpPtr
+        width: 3
+      - doc: null
+        hi: 0x16
+        lo: 0x16
+        name: mmpOrder
+        width: 1
+      - doc: null
+        hi: 0x17
+        lo: 0x17
         name: forceQueue
         width: 1
       - doc: null
-        hi: 9
-        lo: 8
+        hi: 0x1a
+        lo: 0x18
         name: eQueue
-        width: 2
+        width: 3
       name: t_confAclAnswer
-      width: 10
+      width: 0x1b
+    t_confAclPreLookup:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid
+        width: 1
+      - doc: null
+        hi: 4
+        lo: 1
+        name: rulePtr
+        width: 4
+      name: t_confAclPreLookup
+      width: 5
     t_confAclRule:
       members:
       - doc: null
-        hi: 2
+        hi: 15
         lo: 0
         name: fieldSelectBitmask
-        width: 3
+        width: 0x10
       name: t_confAclRule
-      width: 3
+      width: 0x10
     t_confAcl_large:
       members:
       - doc: null
@@ -7054,51 +8756,101 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 0x40
+        hi: 0x100
         lo: 1
         name: compareData
-        width: 0x40
+        width: 0x100
       - doc: null
-        hi: 0x41
-        lo: 0x41
+        hi: 0x101
+        lo: 0x101
+        name: sendToCpu
+        width: 1
+      - doc: null
+        hi: 0x102
+        lo: 0x102
         name: dropEnable
         width: 1
       - doc: null
-        hi: 0x42
-        lo: 0x42
+        hi: 0x103
+        lo: 0x103
+        name: sendToPort
+        width: 1
+      - doc: null
+        hi: 0x106
+        lo: 0x104
+        name: destPort
+        width: 3
+      - doc: null
+        hi: 0x107
+        lo: 0x107
         name: streamValid
         width: 1
       - doc: null
-        hi: 0x47
-        lo: 0x43
+        hi: 0x10c
+        lo: 0x108
         name: streamHandle
         width: 5
       - doc: null
-        hi: 0x48
-        lo: 0x48
+        hi: 0x10d
+        lo: 0x10d
+        name: updateCounter
+        width: 1
+      - doc: null
+        hi: 0x10f
+        lo: 0x10e
+        name: counter
+        width: 2
+      - doc: null
+        hi: 0x110
+        lo: 0x110
+        name: forceColor
+        width: 1
+      - doc: null
+        hi: 0x112
+        lo: 0x111
+        name: color
+        width: 2
+      - doc: null
+        hi: 0x113
+        lo: 0x113
+        name: mmpValid
+        width: 1
+      - doc: null
+        hi: 0x116
+        lo: 0x114
+        name: mmpPtr
+        width: 3
+      - doc: null
+        hi: 0x117
+        lo: 0x117
+        name: mmpOrder
+        width: 1
+      - doc: null
+        hi: 0x118
+        lo: 0x118
         name: forceQueue
         width: 1
       - doc: null
-        hi: 0x4a
-        lo: 0x49
+        hi: 0x11b
+        lo: 0x119
         name: eQueue
-        width: 2
+        width: 3
       name: t_confAcl_large
-      width: 0x4b
+      width: 0x11c
     t_confAcl_mask:
       members:
       - doc: null
-        hi: 0x3f
+        hi: 0xff
         lo: 0
         name: mask_small
-        width: 0x40
+        width: 0x100
       - doc: null
-        hi: 0x7f
-        lo: 0x40
+        hi: 0x1ff
+        lo: 0x100
         name: mask_large
-        width: 0x40
+        width: 0x100
       name: t_confAcl_mask
-      width: 0x80
+      width: 0x200
     t_confAcl_selection:
       members:
       - doc: null
@@ -7121,37 +8873,87 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 0x40
+        hi: 0x100
         lo: 1
         name: compareData
-        width: 0x40
+        width: 0x100
       - doc: null
-        hi: 0x41
-        lo: 0x41
+        hi: 0x101
+        lo: 0x101
+        name: sendToCpu
+        width: 1
+      - doc: null
+        hi: 0x102
+        lo: 0x102
         name: dropEnable
         width: 1
       - doc: null
-        hi: 0x42
-        lo: 0x42
+        hi: 0x103
+        lo: 0x103
+        name: sendToPort
+        width: 1
+      - doc: null
+        hi: 0x106
+        lo: 0x104
+        name: destPort
+        width: 3
+      - doc: null
+        hi: 0x107
+        lo: 0x107
         name: streamValid
         width: 1
       - doc: null
-        hi: 0x47
-        lo: 0x43
+        hi: 0x10c
+        lo: 0x108
         name: streamHandle
         width: 5
       - doc: null
-        hi: 0x48
-        lo: 0x48
+        hi: 0x10d
+        lo: 0x10d
+        name: updateCounter
+        width: 1
+      - doc: null
+        hi: 0x10f
+        lo: 0x10e
+        name: counter
+        width: 2
+      - doc: null
+        hi: 0x110
+        lo: 0x110
+        name: forceColor
+        width: 1
+      - doc: null
+        hi: 0x112
+        lo: 0x111
+        name: color
+        width: 2
+      - doc: null
+        hi: 0x113
+        lo: 0x113
+        name: mmpValid
+        width: 1
+      - doc: null
+        hi: 0x116
+        lo: 0x114
+        name: mmpPtr
+        width: 3
+      - doc: null
+        hi: 0x117
+        lo: 0x117
+        name: mmpOrder
+        width: 1
+      - doc: null
+        hi: 0x118
+        lo: 0x118
         name: forceQueue
         width: 1
       - doc: null
-        hi: 0x4a
-        lo: 0x49
+        hi: 0x11b
+        lo: 0x119
         name: eQueue
-        width: 2
+        width: 3
       name: t_confAcl_small
-      width: 0x4b
+      width: 0x11c
     t_confAcl_tcam:
       members:
       - doc: null
@@ -7160,46 +8962,189 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 0x40
+        hi: 0x100
         lo: 1
         name: mask
-        width: 0x40
+        width: 0x100
       - doc: null
-        hi: 0x80
-        lo: 0x41
+        hi: 0x200
+        lo: 0x101
         name: compareData
-        width: 0x40
+        width: 0x100
       name: t_confAcl_tcam
-      width: 0x81
+      width: 0x201
     t_confAcl_tcam_answer:
       members:
       - doc: null
         hi: 0
         lo: 0
-        name: dropEnable
+        name: sendToCpu
         width: 1
       - doc: null
         hi: 1
         lo: 1
+        name: dropEnable
+        width: 1
+      - doc: null
+        hi: 2
+        lo: 2
+        name: sendToPort
+        width: 1
+      - doc: null
+        hi: 5
+        lo: 3
+        name: destPort
+        width: 3
+      - doc: null
+        hi: 6
+        lo: 6
         name: streamValid
         width: 1
       - doc: null
-        hi: 6
-        lo: 2
+        hi: 11
+        lo: 7
         name: streamHandle
         width: 5
       - doc: null
-        hi: 7
-        lo: 7
+        hi: 12
+        lo: 12
+        name: updateCounter
+        width: 1
+      - doc: null
+        hi: 14
+        lo: 13
+        name: counter
+        width: 2
+      - doc: null
+        hi: 15
+        lo: 15
+        name: forceColor
+        width: 1
+      - doc: null
+        hi: 0x11
+        lo: 0x10
+        name: color
+        width: 2
+      - doc: null
+        hi: 0x12
+        lo: 0x12
+        name: mmpValid
+        width: 1
+      - doc: null
+        hi: 0x15
+        lo: 0x13
+        name: mmpPtr
+        width: 3
+      - doc: null
+        hi: 0x16
+        lo: 0x16
+        name: mmpOrder
+        width: 1
+      - doc: null
+        hi: 0x17
+        lo: 0x17
         name: forceQueue
         width: 1
       - doc: null
-        hi: 9
-        lo: 8
+        hi: 0x1a
+        lo: 0x18
         name: eQueue
-        width: 2
+        width: 3
       name: t_confAcl_tcam_answer
-      width: 10
+      width: 0x1b
+    t_confIngressAclStat:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: updateCounter0
+        width: 1
+      - doc: null
+        hi: 2
+        lo: 1
+        name: counter0
+        width: 2
+      name: t_confIngressAclStat
+      width: 3
+    t_defaultPortAclAction:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: streamValid
+        width: 1
+      - doc: null
+        hi: 5
+        lo: 1
+        name: streamHandle
+        width: 5
+      - doc: null
+        hi: 6
+        lo: 6
+        name: updateCounter
+        width: 1
+      - doc: null
+        hi: 8
+        lo: 7
+        name: counter
+        width: 2
+      - doc: null
+        hi: 9
+        lo: 9
+        name: dropEnable
+        width: 1
+      - doc: null
+        hi: 10
+        lo: 10
+        name: sendToCpu
+        width: 1
+      - doc: null
+        hi: 11
+        lo: 11
+        name: sendToPort
+        width: 1
+      - doc: null
+        hi: 14
+        lo: 12
+        name: destPort
+        width: 3
+      - doc: null
+        hi: 15
+        lo: 15
+        name: forceColor
+        width: 1
+      - doc: null
+        hi: 0x11
+        lo: 0x10
+        name: color
+        width: 2
+      - doc: null
+        hi: 0x12
+        lo: 0x12
+        name: mmpValid
+        width: 1
+      - doc: null
+        hi: 0x15
+        lo: 0x13
+        name: mmpPtr
+        width: 3
+      - doc: null
+        hi: 0x16
+        lo: 0x16
+        name: mmpOrder
+        width: 1
+      - doc: null
+        hi: 0x17
+        lo: 0x17
+        name: forceQueue
+        width: 1
+      - doc: null
+        hi: 0x1a
+        lo: 0x18
+        name: eQueue
+        width: 3
+      name: t_defaultPortAclAction
+      width: 0x1b
     t_dei:
       name: t_dei
       width: 1
@@ -7232,7 +9177,7 @@ hwconf:
       width: 4
     t_dstQueue:
       name: t_dstQueue
-      width: 2
+      width: 3
     t_egrSpanningTree:
       members:
       - doc: null
@@ -7340,6 +9285,42 @@ hwconf:
         width: 14
       name: t_egressDropStatistics
       width: 15
+    t_egress_profile_select:
+      members:
+      - doc: null
+        hi: 8
+        lo: 0
+        name: data
+        width: 9
+      name: t_egress_profile_select
+      width: 9
+    t_egress_profile_valid:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: data
+        width: 1
+      name: t_egress_profile_valid
+      width: 1
+    t_egress_queue_select:
+      members:
+      - doc: null
+        hi: 9
+        lo: 0
+        name: data
+        width: 10
+      name: t_egress_queue_select
+      width: 10
+    t_egress_queue_valid:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: data
+        width: 1
+      name: t_egress_queue_valid
+      width: 1
     t_emptyBlock:
       members:
       - doc: null
@@ -7349,6 +9330,20 @@ hwconf:
         width: 1
       name: t_emptyBlock
       width: 1
+    t_eopTs:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid_ts
+        width: 1
+      - doc: null
+        hi: 0x50
+        lo: 1
+        name: ts
+        width: 0x50
+      name: t_eopTs
+      width: 0x51
     t_eop_ptr:
       members:
       - doc: null
@@ -7357,13 +9352,13 @@ hwconf:
         name: ingressValid
         width: 1
       - doc: null
-        hi: 2
+        hi: 3
         lo: 1
         name: ingressPtr
-        width: 2
+        width: 3
       - doc: null
-        hi: 0x21
-        lo: 3
+        hi: 0x22
+        lo: 4
         name: frer
         structure:
           members:
@@ -7406,7 +9401,21 @@ hwconf:
           width: 0x1f
         width: 0x1f
       name: t_eop_ptr
-      width: 0x22
+      width: 0x23
+    t_floodingAction:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: enable
+        width: 1
+      - doc: null
+        hi: 3
+        lo: 1
+        name: destPort
+        width: 3
+      name: t_floodingAction
+      width: 4
     t_flow_table_result:
       members:
       - doc: null
@@ -7489,28 +9498,47 @@ hwconf:
       width: 0x1f
     t_fromCpuTag:
       members:
-      - doc: null
+      - doc: Ethernet Type of the From CPU tag.
         hi: 15
         lo: 0
         name: ethType
         width: 0x10
-      - doc: null
+      - doc: Destination port mask. Each set bit selects one destination port.
         hi: 0x17
         lo: 0x10
         name: dstPortmask
         width: 8
-      - doc: null
-        hi: 0x19
+      - doc: Destination queue for the packet.
+        hi: 0x1a
         lo: 0x18
         name: queue
-        width: 2
-      - doc: null
+        width: 3
+      - doc: Reserved. Set to zero.
         hi: 0x1f
-        lo: 0x1a
+        lo: 0x1b
         name: pad_queue
-        width: 6
+        width: 5
+      - doc: PTP transmit control.
+        hi: 0x20
+        lo: 0x20
+        name: ptp_ctrl
+        structure:
+          members:
+          - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+            hi: 0
+            lo: 0
+            name: upd_ts
+            width: 1
+          name: t_ptp_ctrl
+          width: 1
+        width: 1
+      - doc: Reserved. Set to zero.
+        hi: 0x27
+        lo: 0x21
+        name: pad_ctrl
+        width: 7
       name: t_fromCpuTag
-      width: 0x20
+      width: 0x28
     t_from_eop_filter:
       members:
       - doc: null
@@ -7556,7 +9584,7 @@ hwconf:
     t_i2eHeader:
       members:
       - doc: null
-        hi: 0x5f
+        hi: 0x63
         lo: 0
         name: l2Hdr
         structure:
@@ -7737,30 +9765,41 @@ hwconf:
               width: 0x15
             width: 0x15
           - doc: null
-            hi: 0x5b
+            hi: 0x5d
             lo: 0x55
             name: toCpuReason
-            width: 7
+            width: 9
           - doc: null
-            hi: 0x5c
-            lo: 0x5c
-            name: delFromCpuTag
-            width: 1
-          - doc: null
-            hi: 0x5d
-            lo: 0x5d
-            name: mmpValid
+            hi: 0x5e
+            lo: 0x5e
+            name: isPTP
             width: 1
           - doc: null
             hi: 0x5f
-            lo: 0x5e
+            lo: 0x5f
+            name: delFromCpuTag
+            width: 1
+          - doc: null
+            hi: 0x60
+            lo: 0x60
+            name: mmpValid
+            width: 1
+          - doc: null
+            hi: 0x63
+            lo: 0x61
             name: mmpPtr
-            width: 2
+            width: 3
           name: t_iHeaderL2
-          width: 0x60
-        width: 0x60
+          width: 0x64
+        width: 0x64
       name: t_i2eHeader
-      width: 0x60
+      width: 0x64
+    t_i2eNrOfVlans:
+      name: t_i2eNrOfVlans
+      width: 2
+    t_i2ePort:
+      name: t_i2ePort
+      width: 3
     t_iHeaderL2:
       members:
       - doc: null
@@ -7939,138 +9978,32 @@ hwconf:
           width: 0x15
         width: 0x15
       - doc: null
-        hi: 0x5b
+        hi: 0x5d
         lo: 0x55
         name: toCpuReason
-        width: 7
+        width: 9
       - doc: null
-        hi: 0x5c
-        lo: 0x5c
-        name: delFromCpuTag
-        width: 1
-      - doc: null
-        hi: 0x5d
-        lo: 0x5d
-        name: mmpValid
+        hi: 0x5e
+        lo: 0x5e
+        name: isPTP
         width: 1
       - doc: null
         hi: 0x5f
-        lo: 0x5e
+        lo: 0x5f
+        name: delFromCpuTag
+        width: 1
+      - doc: null
+        hi: 0x60
+        lo: 0x60
+        name: mmpValid
+        width: 1
+      - doc: null
+        hi: 0x63
+        lo: 0x61
         name: mmpPtr
-        width: 2
+        width: 3
       name: t_iHeaderL2
-      width: 0x60
-    t_iRateCtrlAns:
-      members:
-      - doc: null
-        hi: 0x13
-        lo: 0
-        name: data
-        width: 0x14
-      name: t_iRateCtrlAns
-      width: 0x14
-    t_iRateCtrlMask:
-      name: t_iRateCtrlMask
-      width: 0x14
-    t_iRateCtrlReq:
-      members:
-      - doc: null
-        hi: 0
-        lo: 0
-        name: valid
-        width: 1
-      - doc: null
-        hi: 14
-        lo: 1
-        name: data
-        structure:
-          members:
-          - doc: null
-            hi: 0
-            lo: 0
-            name: isHeader
-            width: 1
-          - doc: null
-            hi: 1
-            lo: 1
-            name: enable
-            width: 1
-          - doc: null
-            hi: 8
-            lo: 2
-            name: srcBytes
-            width: 7
-          - doc: null
-            hi: 11
-            lo: 9
-            name: srcSlicePort
-            width: 3
-          - doc: null
-            hi: 13
-            lo: 12
-            name: srcQueue
-            width: 2
-          name: t_toIrcInfo
-          width: 14
-        width: 14
-      name: t_iRateCtrlReq
-      width: 15
-    t_iRateCtrlSliceMask:
-      name: t_iRateCtrlSliceMask
-      width: 0x14
-    t_iRateCtrlType:
-      members:
-      - doc: null
-        hi: 0
-        lo: 0
-        name: ucHit
-        width: 1
-      - doc: null
-        hi: 1
-        lo: 1
-        name: ucMiss
-        width: 1
-      - doc: null
-        hi: 2
-        lo: 2
-        name: mcHit
-        width: 1
-      - doc: null
-        hi: 3
-        lo: 3
-        name: mcMiss
-        width: 1
-      - doc: null
-        hi: 4
-        lo: 4
-        name: bc
-        width: 1
-      - doc: null
-        hi: 5
-        lo: 5
-        name: reservedDa
-        width: 1
-      name: t_iRateCtrlType
-      width: 6
-    t_ignoreChecksum:
-      members:
-      - doc: null
-        hi: 0
-        lo: 0
-        name: enabled
-        width: 1
-      - doc: null
-        hi: 0x10
-        lo: 1
-        name: ignoreStart
-        width: 0x10
-      - doc: null
-        hi: 0x20
-        lo: 0x11
-        name: ignoreEnd
-        width: 0x10
-      name: t_ignoreChecksum
-      width: 0x21
+      width: 0x64
     t_igrPortMib:
       members:
       - doc: null
@@ -8187,23 +10120,23 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 2
+        hi: 3
         lo: 1
         name: ptr
-        width: 2
+        width: 3
       - doc: null
-        hi: 3
-        lo: 3
+        hi: 4
+        lo: 4
         name: order
         width: 1
       name: t_immp
-      width: 4
+      width: 5
     t_inCell:
       name: t_inCell
-      width: 0x200
+      width: 0x400
     t_inCell_minus112:
       name: t_inCell_minus112
-      width: 0x190
+      width: 0x390
     t_ingressControl:
       members:
       - doc: null
@@ -8408,30 +10341,20 @@ hwconf:
         width: 1
       name: t_ingressControl
       width: 0x28
-    t_ingressGate:
+    t_ingressGateAction:
       members:
       - doc: null
         hi: 0
         lo: 0
-        name: gateClosed
-        width: 1
-      - doc: null
-        hi: 1
-        lo: 1
         name: updateQueue
         width: 1
       - doc: null
         hi: 3
-        lo: 2
+        lo: 1
         name: eQueue
-        width: 2
-      - doc: null
-        hi: 0x23
-        lo: 4
-        name: maxMSDU
-        width: 0x20
-      name: t_ingressGate
-      width: 0x24
+        width: 3
+      name: t_ingressGateAction
+      width: 4
     t_ingressGateCtrl:
       members:
       - doc: null
@@ -8446,10 +10369,24 @@ hwconf:
         width: 4
       name: t_ingressGateCtrl
       width: 5
+    t_ingressGateState:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: gateClosed
+        width: 1
+      - doc: null
+        hi: 0x20
+        lo: 1
+        name: maxMSDU
+        width: 0x20
+      name: t_ingressGateState
+      width: 0x21
     t_ingressInInfo:
       members:
       - doc: null
-        hi: 1
+        hi: 0x52
         lo: 0
         name: trans
         structure:
@@ -8464,18 +10401,37 @@ hwconf:
             lo: 1
             name: last
             width: 1
+          - doc: null
+            hi: 0x52
+            lo: 2
+            name: eopTs
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: valid_ts
+                width: 1
+              - doc: null
+                hi: 0x50
+                lo: 1
+                name: ts
+                width: 0x50
+              name: t_eopTs
+              width: 0x51
+            width: 0x51
           name: t_ingressTrans
-          width: 2
-        width: 2
+          width: 0x53
+        width: 0x53
       name: t_ingressInInfo
-      width: 2
+      width: 0x53
     t_ingressOutCell:
       name: t_ingressOutCell
-      width: 0x260
+      width: 0x468
     t_ingressOutInfo:
       members:
       - doc: null
-        hi: 1
+        hi: 0x52
         lo: 0
         name: trans
         structure:
@@ -8490,12 +10446,31 @@ hwconf:
             lo: 1
             name: last
             width: 1
+          - doc: null
+            hi: 0x52
+            lo: 2
+            name: eopTs
+            structure:
+              members:
+              - doc: null
+                hi: 0
+                lo: 0
+                name: valid_ts
+                width: 1
+              - doc: null
+                hi: 0x50
+                lo: 1
+                name: ts
+                width: 0x50
+              name: t_eopTs
+              width: 0x51
+            width: 0x51
           name: t_ingressTrans
-          width: 2
-        width: 2
+          width: 0x53
+        width: 0x53
       - doc: null
-        hi: 8
-        lo: 2
+        hi: 0x59
+        lo: 0x53
         name: eop
         structure:
           members:
@@ -8513,10 +10488,10 @@ hwconf:
           width: 7
         width: 7
       name: t_ingressOutInfo
-      width: 9
+      width: 0x5a
     t_ingressResultSize:
       name: t_ingressResultSize
-      width: 7
+      width: 8
     t_ingressTrans:
       members:
       - doc: null
@@ -8529,8 +10504,27 @@ hwconf:
         lo: 1
         name: last
         width: 1
+      - doc: null
+        hi: 0x52
+        lo: 2
+        name: eopTs
+        structure:
+          members:
+          - doc: null
+            hi: 0
+            lo: 0
+            name: valid_ts
+            width: 1
+          - doc: null
+            hi: 0x50
+            lo: 1
+            name: ts
+            width: 0x50
+          name: t_eopTs
+          width: 0x51
+        width: 0x51
       name: t_ingressTrans
-      width: 2
+      width: 0x53
     t_ingressVlanEthernetTypes:
       members:
       - doc: null
@@ -8579,12 +10573,12 @@ hwconf:
     t_ipv4Tos2Queue:
       members:
       - doc: null
-        hi: 1
+        hi: 2
         lo: 0
         name: pQueue
-        width: 2
+        width: 3
       name: t_ipv4Tos2Queue
-      width: 2
+      width: 3
     t_ipv6Tos2Color:
       members:
       - doc: null
@@ -8597,12 +10591,12 @@ hwconf:
     t_ipv6Tos2Queue:
       members:
       - doc: null
-        hi: 1
+        hi: 2
         lo: 0
         name: pQueue
-        width: 2
+        width: 3
       name: t_ipv6Tos2Queue
-      width: 2
+      width: 3
     t_irl_status:
       members:
       - doc: null
@@ -8668,27 +10662,27 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 12
+        hi: 13
         lo: 6
         name: valid_bytes
-        width: 7
-      - doc: null
-        hi: 13
-        lo: 13
-        name: is_bc
-        width: 1
+        width: 8
       - doc: null
         hi: 14
         lo: 14
-        name: is_mc
+        name: is_bc
         width: 1
       - doc: null
         hi: 15
         lo: 15
+        name: is_mc
+        width: 1
+      - doc: null
+        hi: 0x10
+        lo: 0x10
         name: is_uc_fd
         width: 1
       name: t_irl_update
-      width: 0x10
+      width: 0x11
     t_keySize:
       name: t_keySize
       width: 0x31
@@ -8807,8 +10801,33 @@ hwconf:
         lo: 0xac
         name: secondByte
         width: 8
+      - doc: null
+        hi: 0xb6
+        lo: 0xb4
+        name: ingressPortSel
+        width: 3
+      - doc: null
+        hi: 0xb9
+        lo: 0xb7
+        name: ingressVlanSel
+        width: 3
+      - doc: null
+        hi: 0xbc
+        lo: 0xba
+        name: qosColorSel
+        width: 3
+      - doc: null
+        hi: 0xbf
+        lo: 0xbd
+        name: l2DestSel
+        width: 3
+      - doc: null
+        hi: 0xc2
+        lo: 0xc0
+        name: egressQueueSel
+        width: 3
       name: t_l2Data
-      width: 0xb4
+      width: 0xc3
     t_l2Dest:
       members:
       - doc: null
@@ -8817,20 +10836,20 @@ hwconf:
         name: uc
         width: 1
       - doc: null
-        hi: 3
+        hi: 5
         lo: 1
         name: destPort_or_mcAddr
-        width: 3
+        width: 5
       - doc: null
-        hi: 4
-        lo: 4
+        hi: 6
+        lo: 6
         name: pktDrop
         width: 1
       name: t_l2Dest
-      width: 5
+      width: 7
     t_l2DestAnswer:
       name: t_l2DestAnswer
-      width: 3
+      width: 5
     t_l2McTable:
       members:
       - doc: null
@@ -8993,92 +11012,97 @@ hwconf:
         name: forceQueue
         width: 1
       - doc: null
-        hi: 0x20
+        hi: 0x21
         lo: 0x1f
         name: newQueue
-        width: 2
-      - doc: null
-        hi: 0x21
-        lo: 0x21
-        name: cpuPtp
-        width: 1
+        width: 3
       - doc: null
         hi: 0x22
         lo: 0x22
+        name: cpuPtp
+        width: 1
+      - doc: null
+        hi: 0x23
+        lo: 0x23
         name: forceColor
         width: 1
       - doc: null
-        hi: 0x24
-        lo: 0x23
+        hi: 0x25
+        lo: 0x24
         name: color
         width: 2
       - doc: null
-        hi: 0x26
-        lo: 0x25
+        hi: 0x27
+        lo: 0x26
         name: stagMask
         width: 2
       - doc: null
-        hi: 0x27
-        lo: 0x27
+        hi: 0x28
+        lo: 0x28
         name: sendToCpuForceOrigPkt
         width: 1
       - doc: null
-        hi: 0x28
-        lo: 0x28
+        hi: 0x29
+        lo: 0x29
         name: isAvtp
         width: 1
       - doc: null
-        hi: 0x48
-        lo: 0x29
+        hi: 0x49
+        lo: 0x2a
         name: avtpData
         width: 0x20
       - doc: null
-        hi: 0x4d
-        lo: 0x49
+        hi: 0x4e
+        lo: 0x4a
         name: dstPortmask
         width: 5
       - doc: null
-        hi: 0x4e
-        lo: 0x4e
+        hi: 0x4f
+        lo: 0x4f
         name: fromCpuFwd
         width: 1
       - doc: null
-        hi: 0x4f
-        lo: 0x4f
+        hi: 0x50
+        lo: 0x50
         name: fromCpuTag
         width: 1
       - doc: null
-        hi: 0x51
-        lo: 0x50
+        hi: 0x53
+        lo: 0x51
         name: cpuQueue
-        width: 2
+        width: 3
       - doc: null
-        hi: 0x58
-        lo: 0x52
+        hi: 0x5c
+        lo: 0x54
         name: toCpuReason
-        width: 7
+        width: 9
       - doc: null
-        hi: 0x59
-        lo: 0x59
+        hi: 0x5d
+        lo: 0x5d
         name: hasSeqNum
         width: 1
       - doc: null
-        hi: 0x69
-        lo: 0x5a
+        hi: 0x6d
+        lo: 0x5e
         name: seqNum
         width: 0x10
       - doc: null
-        hi: 0x6a
-        lo: 0x6a
+        hi: 0x6e
+        lo: 0x6e
         name: isCpuPort
         width: 1
       - doc: null
-        hi: 0x71
-        lo: 0x6b
+        hi: 0x76
+        lo: 0x6f
         name: l2Bytes
-        width: 7
+        width: 8
+      - doc: null
+        hi: 0x7e
+        lo: 0x77
+        name: msduHeaderBytes
+        width: 8
       name: t_l2Result
-      width: 0x72
+      width: 0x7f
     t_l2Table:
       members:
       - doc: null
@@ -9093,6 +11117,24 @@ hwconf:
         width: 1
       name: t_l2Table
       width: 0x31
+    t_l2_attributes:
+      members:
+      - doc: null
+        hi: 8
+        lo: 0
+        name: data
+        width: 9
+      name: t_l2_attributes
+      width: 9
+    t_l2_destination:
+      members:
+      - doc: null
+        hi: 7
+        lo: 0
+        name: data
+        width: 8
+      name: t_l2_destination
+      width: 8
     t_l3Data:
       members:
       - doc: null
@@ -9258,12 +11300,12 @@ hwconf:
         name: forceQueue
         width: 1
       - doc: null
-        hi: 2
+        hi: 3
         lo: 1
         name: eQueue
-        width: 2
+        width: 3
       name: t_l3Unknown2Queue
-      width: 3
+      width: 4
     t_l4Result:
       members:
       - doc: null
@@ -9666,7 +11708,7 @@ hwconf:
         name: isConnected
         width: 1
       - doc: null
-        hi: 0x14
+        hi: 0x15
         lo: 1
         name: data
         structure:
@@ -9677,72 +11719,48 @@ hwconf:
             name: portMask
             width: 5
           - doc: null
-            hi: 11
+            hi: 12
             lo: 5
             name: srcBytes
-            width: 7
+            width: 8
           - doc: null
-            hi: 14
-            lo: 12
+            hi: 15
+            lo: 13
             name: srcPort
             width: 3
           - doc: null
-            hi: 15
-            lo: 15
-            name: isFloodingMc
-            width: 1
-          - doc: null
             hi: 0x10
             lo: 0x10
-            name: isFloodingUc
+            name: isFloodingMc
             width: 1
           - doc: null
             hi: 0x11
             lo: 0x11
-            name: isL2Multicast
+            name: isFloodingUc
             width: 1
           - doc: null
             hi: 0x12
             lo: 0x12
-            name: isL2Broadcast
+            name: isL2Multicast
             width: 1
           - doc: null
             hi: 0x13
             lo: 0x13
+            name: isL2Broadcast
+            width: 1
+          - doc: null
+            hi: 0x14
+            lo: 0x14
             name: isHeader
             width: 1
           name: t_toMbscInfo
-          width: 0x14
-        width: 0x14
+          width: 0x15
+        width: 0x15
       name: t_mbscToken
-      width: 0x15
-    t_mcHandling:
-      members:
-      - doc: null
-        hi: 0
-        lo: 0
-        name: exclIPv4Mc
-        width: 1
-      - doc: null
-        hi: 1
-        lo: 1
-        name: exclIPv6Mc
-        width: 1
-      - doc: null
-        hi: 2
-        lo: 2
-        name: inclL2McLut
-        width: 1
-      - doc: null
-        hi: 3
-        lo: 3
-        name: inclMultiPorts
-        width: 1
-      name: t_mcHandling
-      width: 4
+      width: 0x16
     t_mc_ptr:
       name: t_mc_ptr
-      width: 3
+      width: 5
     t_mmp:
       members:
       - doc: null
@@ -9751,7 +11769,7 @@ hwconf:
         name: valid
         width: 1
       - doc: null
-        hi: 0x65
+        hi: 0x78
         lo: 1
         name: data
         structure:
@@ -9781,23 +11799,23 @@ hwconf:
             name: isTail
             width: 1
           - doc: null
-            hi: 11
+            hi: 12
             lo: 5
             name: srcBytes
-            width: 7
+            width: 8
           - doc: null
-            hi: 0x10
-            lo: 12
+            hi: 0x11
+            lo: 13
             name: dropMask
             width: 5
           - doc: null
-            hi: 0x12
-            lo: 0x11
+            hi: 0x13
+            lo: 0x12
             name: color
             width: 2
           - doc: null
-            hi: 0x34
-            lo: 0x13
+            hi: 0x36
+            lo: 0x14
             name: eopPtr
             structure:
               members:
@@ -9807,13 +11825,13 @@ hwconf:
                 name: ingressValid
                 width: 1
               - doc: null
-                hi: 2
+                hi: 3
                 lo: 1
                 name: ingressPtr
-                width: 2
+                width: 3
               - doc: null
-                hi: 0x21
-                lo: 3
+                hi: 0x22
+                lo: 4
                 name: frer
                 structure:
                   members:
@@ -9856,11 +11874,11 @@ hwconf:
                   width: 0x1f
                 width: 0x1f
               name: t_eop_ptr
-              width: 0x22
-            width: 0x22
+              width: 0x23
+            width: 0x23
           - doc: null
-            hi: 0x64
-            lo: 0x35
+            hi: 0x77
+            lo: 0x37
             name: psfpInfo
             structure:
               members:
@@ -9870,38 +11888,48 @@ hwconf:
                 name: psfpEn
                 width: 1
               - doc: null
-                hi: 3
+                hi: 4
                 lo: 1
                 name: filterId
-                width: 3
-              - doc: null
-                hi: 7
-                lo: 4
-                name: gateId
                 width: 4
               - doc: null
                 hi: 8
-                lo: 8
+                lo: 5
+                name: gateId
+                width: 4
+              - doc: null
+                hi: 9
+                lo: 9
                 name: gateClosed
                 width: 1
               - doc: null
-                hi: 15
-                lo: 9
-                name: l2Bytes
-                width: 7
+                hi: 0x11
+                lo: 10
+                name: msduHeaderBytes
+                width: 8
               - doc: null
-                hi: 0x2f
-                lo: 0x10
+                hi: 0x31
+                lo: 0x12
                 name: maxMSDU
                 width: 0x20
+              - doc: null
+                hi: 0x3f
+                lo: 0x32
+                name: maxSDU
+                width: 14
+              - doc: null
+                hi: 0x40
+                lo: 0x40
+                name: blockingEn
+                width: 1
               name: t_psfp_info
-              width: 0x30
-            width: 0x30
+              width: 0x41
+            width: 0x41
           name: t_to_eop_filter
-          width: 0x65
-        width: 0x65
+          width: 0x78
+        width: 0x78
       name: t_mmp
-      width: 0x66
+      width: 0x79
     t_mmpDropMask:
       members:
       - doc: null
@@ -9919,17 +11947,20 @@ hwconf:
         name: mmpValid
         width: 1
       - doc: null
-        hi: 2
+        hi: 3
         lo: 1
         name: mmpPtr
-        width: 2
+        width: 3
       - doc: null
-        hi: 3
-        lo: 3
+        hi: 4
+        lo: 4
         name: mmpOrder
         width: 1
       name: t_mmpInit
-      width: 4
+      width: 5
+    t_mmp_order:
+      name: t_mmp_order
+      width: 1
     t_mplsCos2Color:
       members:
       - doc: null
@@ -9942,18 +11973,15 @@ hwconf:
     t_mplsCos2Queue:
       members:
       - doc: null
-        hi: 1
+        hi: 2
         lo: 0
         name: pQueue
-        width: 2
+        width: 3
       name: t_mplsCos2Queue
-      width: 2
+      width: 3
     t_nrOfIngressVlans:
       name: t_nrOfIngressVlans
       width: 2
-    t_order:
-      name: t_order
-      width: 1
     t_pcp:
       name: t_pcp
       width: 3
@@ -9998,6 +12026,9 @@ hwconf:
         width: 1
       name: t_pktInfo
       width: 4
+    t_pktSize:
+      name: t_pktSize
+      width: 14
     t_port:
       name: t_port
       width: 3
@@ -10013,44 +12044,51 @@ hwconf:
     t_portSpt:
       name: t_portSpt
       width: 15
+    t_port_attribute_refresh:
+      members:
+      - doc: null
+        hi: 2
+        lo: 0
+        name: data
+        width: 3
+      name: t_port_attribute_refresh
+      width: 3
+    t_port_attributes:
+      members:
+      - doc: null
+        hi: 5
+        lo: 0
+        name: data
+        width: 6
+      name: t_port_attributes
+      width: 6
+    t_port_select_refresh:
+      members:
+      - doc: null
+        hi: 2
+        lo: 0
+        name: data
+        width: 3
+      name: t_port_select_refresh
+      width: 3
+    t_port_selection:
+      members:
+      - doc: null
+        hi: 8
+        lo: 0
+        name: data
+        width: 9
+      name: t_port_selection
+      width: 9
     t_prio2Queue:
       members:
       - doc: null
-        hi: 1
+        hi: 2
         lo: 0
         name: pQueue
-        width: 2
-      name: t_prio2Queue
-      width: 2
-    t_psfpStatus:
-      members:
-      - doc: null
-        hi: 0
-        lo: 0
-        name: psfpEn
-        width: 1
-      - doc: null
-        hi: 4
-        lo: 1
-        name: gateId
-        width: 4
-      - doc: null
-        hi: 5
-        lo: 5
-        name: gateClosed
-        width: 1
-      - doc: null
-        hi: 8
-        lo: 6
-        name: filterId
         width: 3
-      - doc: null
-        hi: 15
-        lo: 9
-        name: l2Bytes
-        width: 7
-      name: t_psfpStatus
-      width: 0x10
+      name: t_prio2Queue
+      width: 3
     t_psfp_info:
       members:
       - doc: null
@@ -10059,32 +12097,51 @@ hwconf:
         name: psfpEn
         width: 1
       - doc: null
-        hi: 3
+        hi: 4
         lo: 1
         name: filterId
-        width: 3
-      - doc: null
-        hi: 7
-        lo: 4
-        name: gateId
         width: 4
       - doc: null
         hi: 8
-        lo: 8
+        lo: 5
+        name: gateId
+        width: 4
+      - doc: null
+        hi: 9
+        lo: 9
         name: gateClosed
         width: 1
       - doc: null
-        hi: 15
-        lo: 9
-        name: l2Bytes
-        width: 7
+        hi: 0x11
+        lo: 10
+        name: msduHeaderBytes
+        width: 8
       - doc: null
-        hi: 0x2f
-        lo: 0x10
+        hi: 0x31
+        lo: 0x12
         name: maxMSDU
         width: 0x20
+      - doc: null
+        hi: 0x3f
+        lo: 0x32
+        name: maxSDU
+        width: 14
+      - doc: null
+        hi: 0x40
+        lo: 0x40
+        name: blockingEn
+        width: 1
       name: t_psfp_info
-      width: 0x30
+      width: 0x41
+    t_ptp_ctrl:
+      members:
+      - doc: Take a timestamp in the TX MAC and send it to software. The packet is not modified.
+        hi: 0
+        lo: 0
+        name: upd_ts
+        width: 1
+      name: t_ptp_ctrl
+      width: 1
     t_qos:
       members:
       - doc: null
@@ -10093,34 +12150,43 @@ hwconf:
         name: pcp_prio
         width: 3
       - doc: null
-        hi: 4
+        hi: 5
         lo: 3
         name: pcp_queue
-        width: 2
-      - doc: null
-        hi: 6
-        lo: 5
-        name: queue
-        width: 2
+        width: 3
       - doc: null
         hi: 8
-        lo: 7
+        lo: 6
+        name: queue
+        width: 3
+      - doc: null
+        hi: 10
+        lo: 9
         name: color
         width: 2
       name: t_qos
-      width: 9
+      width: 11
+    t_qos_color:
+      members:
+      - doc: null
+        hi: 7
+        lo: 0
+        name: data
+        width: 8
+      name: t_qos_color
+      width: 8
     t_queue:
       name: t_queue
-      width: 2
+      width: 3
     t_queue_on:
       members:
       - doc: null
-        hi: 3
+        hi: 7
         lo: 0
         name: q_on
-        width: 4
+        width: 8
       name: t_queue_on
-      width: 4
+      width: 8
     t_send2Cpu:
       members:
       - doc: null
@@ -10145,9 +12211,313 @@ hwconf:
         width: 0x30
       name: t_send2Cpu
       width: 0x3f
-    t_slicePort:
-      name: t_slicePort
-      width: 3
+    t_smon:
+      members:
+      - doc: null
+        hi: 3
+        lo: 0
+        name: pktInfo
+        structure:
+          members:
+          - doc: null
+            hi: 2
+            lo: 0
+            name: pktId
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: fullPort
+                width: 3
+              name: t_pktId
+              width: 3
+            width: 3
+          - doc: null
+            hi: 3
+            lo: 3
+            name: update
+            width: 1
+          name: t_pktInfo
+          width: 4
+        width: 4
+      - doc: null
+        hi: 4
+        lo: 4
+        name: hit
+        width: 1
+      - doc: null
+        hi: 5
+        lo: 5
+        name: setNr
+        width: 1
+      - doc: null
+        hi: 8
+        lo: 6
+        name: pcp
+        width: 3
+      - doc: null
+        hi: 0x10
+        lo: 9
+        name: srcBytes
+        width: 8
+      name: t_smon
+      width: 0x11
+    t_smonCam:
+      members:
+      - doc: null
+        hi: 2
+        lo: 0
+        name: srcPort
+        width: 3
+      - doc: null
+        hi: 14
+        lo: 3
+        name: vid
+        width: 12
+      name: t_smonCam
+      width: 15
+    t_smonStatistics:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: valid
+        width: 1
+      - doc: null
+        hi: 0x11
+        lo: 1
+        name: data
+        structure:
+          members:
+          - doc: null
+            hi: 3
+            lo: 0
+            name: pktInfo
+            structure:
+              members:
+              - doc: null
+                hi: 2
+                lo: 0
+                name: pktId
+                structure:
+                  members:
+                  - doc: null
+                    hi: 2
+                    lo: 0
+                    name: fullPort
+                    width: 3
+                  name: t_pktId
+                  width: 3
+                width: 3
+              - doc: null
+                hi: 3
+                lo: 3
+                name: update
+                width: 1
+              name: t_pktInfo
+              width: 4
+            width: 4
+          - doc: null
+            hi: 4
+            lo: 4
+            name: hit
+            width: 1
+          - doc: null
+            hi: 5
+            lo: 5
+            name: setNr
+            width: 1
+          - doc: null
+            hi: 8
+            lo: 6
+            name: pcp
+            width: 3
+          - doc: null
+            hi: 0x10
+            lo: 9
+            name: srcBytes
+            width: 8
+          name: t_smon
+          width: 0x11
+        width: 0x11
+      name: t_smonStatistics
+      width: 0x12
+    t_spDstMask:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: dropUnknownDa
+        width: 1
+      name: t_spDstMask
+      width: 1
+    t_spLearn:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: learningEn
+        width: 1
+      - doc: null
+        hi: 1
+        lo: 1
+        name: learnMulticastSaMac
+        width: 1
+      name: t_spLearn
+      width: 2
+    t_spQos:
+      members:
+      - doc: null
+        hi: 0
+        lo: 0
+        name: defaultCfiDei
+        width: 1
+      - doc: null
+        hi: 1
+        lo: 1
+        name: colorFromL3
+        width: 1
+      name: t_spQos
+      width: 2
+    t_spQueue:
+      members:
+      - doc: null
+        hi: 2
+        lo: 0
+        name: defaultPcp
+        width: 3
+      - doc: null
+        hi: 3
+        lo: 3
+        name: prioFromL3
+        width: 1
+      name: t_spQueue
+      width: 4
+    t_spVlan:
+      members:
+      - doc: null
+        hi: 1
+        lo: 0
+        name: vlanAssignment
+        width: 2
+      - doc: null
+        hi: 13
+        lo: 2
+        name: defaultVid
+        width: 12
+      - doc: null
+        hi: 14
+        lo: 14
+        name: defaultCfiDei
+        width: 1
+      - doc: null
+        hi: 0x11
+        lo: 15
+        name: defaultPcp
+        width: 3
+      - doc: null
+        hi: 0x13
+        lo: 0x12
+        name: minAllowedVlans
+        width: 2
+      - doc: null
+        hi: 0x15
+        lo: 0x14
+        name: maxAllowedVlans
+        width: 2
+      - doc: null
+        hi: 0x16
+        lo: 0x16
+        name: ignoreVlanMembership
+        width: 1
+      name: t_spVlan
+      width: 0x17
+    t_spVlanOp:
+      members:
+      - doc: null
+        hi: 2
+        lo: 0
+        name: vlanSingleOp
+        structure:
+          enum:
+            nop: 0
+            pop: 3
+            popAll: 4
+            push: 2
+            swap: 1
+          name: e_vlanSingleOp
+          width: 3
+        width: 3
+      - doc: null
+        hi: 4
+        lo: 3
+        name: vidSel
+        structure:
+          enum:
+            useNew: 1
+            useOther: 2
+            usePkt: 0
+            usePrev: 3
+          name: e_vlanSel
+          width: 2
+        width: 2
+      - doc: null
+        hi: 6
+        lo: 5
+        name: cfiDeiSel
+        structure:
+          enum:
+            useNew: 1
+            useOther: 2
+            usePkt: 0
+            usePrev: 3
+          name: e_vlanSel
+          width: 2
+        width: 2
+      - doc: null
+        hi: 8
+        lo: 7
+        name: pcpSel
+        structure:
+          enum:
+            useNew: 1
+            useOther: 2
+            usePkt: 0
+            usePrev: 3
+          name: e_vlanSel
+          width: 2
+        width: 2
+      - doc: null
+        hi: 10
+        lo: 9
+        name: typeSel
+        structure:
+          enum:
+            cVlan: 0
+            none: 3
+            sVlan: 1
+            user: 2
+          name: e_vType
+          width: 2
+        width: 2
+      - doc: null
+        hi: 0x16
+        lo: 11
+        name: defaultVid
+        width: 12
+      - doc: null
+        hi: 0x17
+        lo: 0x17
+        name: defaultCfiDei
+        width: 1
+      - doc: null
+        hi: 0x1a
+        lo: 0x18
+        name: defaultPcp
+        width: 3
+      name: t_spVlanOp
+      width: 0x1b
     t_spanningTree:
       name: t_spanningTree
       width: 3
@@ -10179,13 +12549,13 @@ hwconf:
         name: useAcl
         width: 1
       - doc: null
-        hi: 5
+        hi: 8
         lo: 5
         name: aclRule
-        width: 1
+        width: 4
       - doc: null
-        hi: 8
-        lo: 6
+        hi: 11
+        lo: 9
         name: vlanSingleOp
         structure:
           enum:
@@ -10198,8 +12568,8 @@ hwconf:
           width: 3
         width: 3
       - doc: null
-        hi: 10
-        lo: 9
+        hi: 13
+        lo: 12
         name: vidSel
         structure:
           enum:
@@ -10211,8 +12581,8 @@ hwconf:
           width: 2
         width: 2
       - doc: null
-        hi: 12
-        lo: 11
+        hi: 15
+        lo: 14
         name: cfiDeiSel
         structure:
           enum:
@@ -10224,8 +12594,8 @@ hwconf:
           width: 2
         width: 2
       - doc: null
-        hi: 14
-        lo: 13
+        hi: 0x11
+        lo: 0x10
         name: pcpSel
         structure:
           enum:
@@ -10237,8 +12607,8 @@ hwconf:
           width: 2
         width: 2
       - doc: null
-        hi: 0x10
-        lo: 15
+        hi: 0x13
+        lo: 0x12
         name: typeSel
         structure:
           enum:
@@ -10250,55 +12620,70 @@ hwconf:
           width: 2
         width: 2
       - doc: null
-        hi: 0x12
-        lo: 0x11
+        hi: 0x15
+        lo: 0x14
         name: vlanAssignment
         width: 2
       - doc: null
-        hi: 0x1e
-        lo: 0x13
+        hi: 0x21
+        lo: 0x16
         name: defaultVid
         width: 12
       - doc: null
-        hi: 0x1f
-        lo: 0x1f
+        hi: 0x22
+        lo: 0x22
         name: defaultCfiDei
         width: 1
       - doc: null
-        hi: 0x22
-        lo: 0x20
+        hi: 0x25
+        lo: 0x23
         name: defaultPcp
         width: 3
       - doc: null
-        hi: 0x24
-        lo: 0x23
+        hi: 0x27
+        lo: 0x26
         name: minAllowedVlans
         width: 2
       - doc: null
-        hi: 0x26
-        lo: 0x25
+        hi: 0x29
+        lo: 0x28
         name: maxAllowedVlans
         width: 2
       - doc: null
-        hi: 0x27
-        lo: 0x27
+        hi: 0x2a
+        lo: 0x2a
         name: ignoreVlanMembership
         width: 1
       - doc: null
-        hi: 0x28
-        lo: 0x28
+        hi: 0x2b
+        lo: 0x2b
         name: learnMulticastSaMac
         width: 1
       - doc: null
-        hi: 0x2b
-        lo: 0x29
+        hi: 0x2e
+        lo: 0x2c
         name: spt
         width: 3
+      - doc: null
+        hi: 0x2f
+        lo: 0x2f
+        name: enableDefaultPortAcl
+        width: 1
+      - doc: null
+        hi: 0x30
+        lo: 0x30
+        name: forcePortAclAction
+        width: 1
+      - doc: null
+        hi: 0x32
+        lo: 0x31
+        name: preLookupAclBits
+        width: 2
       name: t_srcPortMem
-      width: 0x2c
+      width: 0x33
     t_srcSize:
       name: t_srcSize
-      width: 7
+      width: 8
     t_stream2Frer:
       members:
       - doc: null
@@ -10308,87 +12693,60 @@ hwconf:
         width: 4
       name: t_stream2Frer
       width: 4
-    t_streamFilter:
+    t_streamFilterInstance:
       members:
       - doc: null
-        hi: 0
+        hi: 3
         lo: 0
-        name: enable
-        width: 1
-      - doc: null
-        hi: 1
-        lo: 1
-        name: compareStreamHandle
-        width: 1
-      - doc: null
-        hi: 6
-        lo: 2
-        name: streamHandle
-        width: 5
-      - doc: null
-        hi: 7
-        lo: 7
-        name: comparePriority
-        width: 1
-      - doc: null
-        hi: 10
-        lo: 8
-        name: priority
-        width: 3
-      - doc: null
-        hi: 14
-        lo: 11
         name: gateId
         width: 4
       - doc: null
-        hi: 15
-        lo: 15
+        hi: 4
+        lo: 4
         name: mmpValid
         width: 1
       - doc: null
-        hi: 0x11
-        lo: 0x10
+        hi: 7
+        lo: 5
         name: mmpPtr
-        width: 2
+        width: 3
       - doc: null
-        hi: 0x12
-        lo: 0x12
+        hi: 8
+        lo: 8
         name: mmpOrder
         width: 1
-      name: t_streamFilter
-      width: 0x13
-    t_toCpuReason:
-      name: t_toCpuReason
-      width: 7
-    t_toIrcInfo:
+      - doc: null
+        hi: 0x16
+        lo: 9
+        name: maxSDU
+        width: 14
+      - doc: null
+        hi: 0x17
+        lo: 0x17
+        name: blockingEn
+        width: 1
+      name: t_streamFilterInstance
+      width: 0x18
+    t_streamFilterLookup:
       members:
       - doc: null
         hi: 0
         lo: 0
-        name: isHeader
+        name: valid
         width: 1
       - doc: null
-        hi: 1
+        hi: 4
         lo: 1
-        name: enable
-        width: 1
-      - doc: null
-        hi: 8
-        lo: 2
-        name: srcBytes
-        width: 7
-      - doc: null
-        hi: 11
-        lo: 9
-        name: srcSlicePort
-        width: 3
-      - doc: null
-        hi: 13
-        lo: 12
-        name: srcQueue
-        width: 2
-      name: t_toIrcInfo
-      width: 14
+        name: filterId
+        width: 4
+      name: t_streamFilterLookup
+      width: 5
+    t_timestamp:
+      name: t_timestamp
+      width: 0x50
+    t_toCpuReason:
+      name: t_toCpuReason
+      width: 9
     t_toMbscInfo:
       members:
       - doc: null
@@ -10397,42 +12755,42 @@ hwconf:
         name: portMask
         width: 5
       - doc: null
-        hi: 11
+        hi: 12
         lo: 5
         name: srcBytes
-        width: 7
+        width: 8
       - doc: null
-        hi: 14
-        lo: 12
+        hi: 15
+        lo: 13
         name: srcPort
         width: 3
       - doc: null
-        hi: 15
-        lo: 15
-        name: isFloodingMc
-        width: 1
-      - doc: null
         hi: 0x10
         lo: 0x10
-        name: isFloodingUc
+        name: isFloodingMc
         width: 1
       - doc: null
         hi: 0x11
         lo: 0x11
-        name: isL2Multicast
+        name: isFloodingUc
         width: 1
       - doc: null
         hi: 0x12
         lo: 0x12
-        name: isL2Broadcast
+        name: isL2Multicast
         width: 1
       - doc: null
         hi: 0x13
         lo: 0x13
+        name: isL2Broadcast
+        width: 1
+      - doc: null
+        hi: 0x14
+        lo: 0x14
         name: isHeader
         width: 1
       name: t_toMbscInfo
-      width: 0x14
+      width: 0x15
     t_to_eop_filter:
       members:
       - doc: null
@@ -10460,23 +12818,23 @@ hwconf:
         name: isTail
         width: 1
       - doc: null
-        hi: 11
+        hi: 12
         lo: 5
         name: srcBytes
-        width: 7
+        width: 8
       - doc: null
-        hi: 0x10
-        lo: 12
+        hi: 0x11
+        lo: 13
         name: dropMask
         width: 5
       - doc: null
-        hi: 0x12
-        lo: 0x11
+        hi: 0x13
+        lo: 0x12
         name: color
         width: 2
       - doc: null
-        hi: 0x34
-        lo: 0x13
+        hi: 0x36
+        lo: 0x14
         name: eopPtr
         structure:
           members:
@@ -10486,13 +12844,13 @@ hwconf:
             name: ingressValid
             width: 1
           - doc: null
-            hi: 2
+            hi: 3
             lo: 1
             name: ingressPtr
-            width: 2
+            width: 3
           - doc: null
-            hi: 0x21
-            lo: 3
+            hi: 0x22
+            lo: 4
             name: frer
             structure:
               members:
@@ -10535,11 +12893,11 @@ hwconf:
               width: 0x1f
             width: 0x1f
           name: t_eop_ptr
-          width: 0x22
-        width: 0x22
+          width: 0x23
+        width: 0x23
       - doc: null
-        hi: 0x64
-        lo: 0x35
+        hi: 0x77
+        lo: 0x37
         name: psfpInfo
         structure:
           members:
@@ -10549,44 +12907,54 @@ hwconf:
             name: psfpEn
             width: 1
           - doc: null
-            hi: 3
+            hi: 4
             lo: 1
             name: filterId
-            width: 3
-          - doc: null
-            hi: 7
-            lo: 4
-            name: gateId
             width: 4
           - doc: null
             hi: 8
-            lo: 8
+            lo: 5
+            name: gateId
+            width: 4
+          - doc: null
+            hi: 9
+            lo: 9
             name: gateClosed
             width: 1
           - doc: null
-            hi: 15
-            lo: 9
-            name: l2Bytes
-            width: 7
+            hi: 0x11
+            lo: 10
+            name: msduHeaderBytes
+            width: 8
           - doc: null
-            hi: 0x2f
-            lo: 0x10
+            hi: 0x31
+            lo: 0x12
             name: maxMSDU
             width: 0x20
+          - doc: null
+            hi: 0x3f
+            lo: 0x32
+            name: maxSDU
+            width: 14
+          - doc: null
+            hi: 0x40
+            lo: 0x40
+            name: blockingEn
+            width: 1
           name: t_psfp_info
-          width: 0x30
-        width: 0x30
+          width: 0x41
+        width: 0x41
       name: t_to_eop_filter
-      width: 0x65
+      width: 0x78
     t_unit_cnt:
       members:
       - doc: null
-        hi: 0x19
+        hi: 0x16
         lo: 0
         name: data
-        width: 0x1a
+        width: 0x17
       name: t_unit_cnt
-      width: 0x1a
+      width: 0x17
     t_untaggedVlan2Color:
       members:
       - doc: null
@@ -10609,12 +12977,12 @@ hwconf:
         name: forceQueue
         width: 1
       - doc: null
-        hi: 2
+        hi: 3
         lo: 1
         name: eQueue
-        width: 2
+        width: 3
       name: t_untaggedVlan2Queue
-      width: 3
+      width: 4
     t_vid:
       name: t_vid
       width: 12
@@ -10713,18 +13081,18 @@ hwconf:
         name: mmpValid
         width: 1
       - doc: null
-        hi: 8
+        hi: 9
         lo: 7
         name: mmpPtr
-        width: 2
+        width: 3
       - doc: null
-        hi: 9
-        lo: 9
+        hi: 10
+        lo: 10
         name: mmpOrder
         width: 1
       - doc: null
-        hi: 12
-        lo: 10
+        hi: 13
+        lo: 11
         name: vlanSingleOp
         structure:
           enum:
@@ -10737,8 +13105,8 @@ hwconf:
           width: 3
         width: 3
       - doc: null
-        hi: 14
-        lo: 13
+        hi: 15
+        lo: 14
         name: vidSel
         structure:
           enum:
@@ -10750,8 +13118,8 @@ hwconf:
           width: 2
         width: 2
       - doc: null
-        hi: 0x10
-        lo: 15
+        hi: 0x11
+        lo: 0x10
         name: cfiDeiSel
         structure:
           enum:
@@ -10763,8 +13131,8 @@ hwconf:
           width: 2
         width: 2
       - doc: null
-        hi: 0x12
-        lo: 0x11
+        hi: 0x13
+        lo: 0x12
         name: pcpSel
         structure:
           enum:
@@ -10776,23 +13144,23 @@ hwconf:
           width: 2
         width: 2
       - doc: null
-        hi: 0x1e
-        lo: 0x13
+        hi: 0x1f
+        lo: 0x14
         name: vid
         width: 12
       - doc: null
-        hi: 0x21
-        lo: 0x1f
+        hi: 0x22
+        lo: 0x20
         name: pcp
         width: 3
       - doc: null
-        hi: 0x22
-        lo: 0x22
+        hi: 0x23
+        lo: 0x23
         name: cfiDei
         width: 1
       - doc: null
-        hi: 0x24
-        lo: 0x23
+        hi: 0x25
+        lo: 0x24
         name: typeSel
         structure:
           enum:
@@ -10804,7 +13172,25 @@ hwconf:
           width: 2
         width: 2
       name: t_vlanTable
-      width: 0x25
+      width: 0x26
+    t_vlan_attributes:
+      members:
+      - doc: null
+        hi: 9
+        lo: 0
+        name: data
+        width: 10
+      name: t_vlan_attributes
+      width: 10
+    t_vlan_selection:
+      members:
+      - doc: null
+        hi: 5
+        lo: 0
+        name: data
+        width: 6
+      name: t_vlan_selection
+      width: 6
     t_vlan_table_ptr:
       name: t_vlan_table_ptr
       width: 12
@@ -10822,6 +13208,7 @@ hwconf:
   ipp_conf_output_flop: 0
   ipp_fsm: false
   ipp_fsm_config: {}
+  ipp_gated_flops: null
   ipp_implicit_valid: false
   ipp_input_flops: 0
   ipp_module_split: null
@@ -10873,6 +13260,7 @@ hwconf:
   learning_limit: true
   learning_rate: 1
   learning_repeat_check: true
+  legacy_erm: false
   legacy_interfaces: false
   lib_path:
   - pktprog/pac1/lib/
@@ -10949,6 +13337,9 @@ hwconf:
   - 0xa0
   mac_mode:
   - phy: null
+    ptp:
+    - 2_step_only
+    - rx_ptp_if
     type: axis
   macif_ifranges: {}
   macif_portranges:
@@ -10995,11 +13386,11 @@ hwconf:
   - 8
   - 8
   - 1
-  max_cells_per_packet: 0x100
-  max_jumbo_bytes: 0x3ff3
+  max_cells_per_packet: 0x80
+  max_jumbo_bytes: 0x3ff2
   max_port_bw: 0x2710
-  max_queues_per_port: 4
-  max_queues_per_port_w: 2
+  max_queues_per_port: 8
+  max_queues_per_port_w: 3
   max_slice_ports_no_internal: 5
   max_source_id: 4
   max_source_id_w: 3
@@ -11016,8 +13407,8 @@ hwconf:
   memory_disable_2c_ip: true
   memory_ecc_list: []
   memory_ecc_min_size: null
-  memory_flop_dlimit: 8
-  memory_flop_limit: 0x800
+  memory_flop_dlimit: null
+  memory_flop_limit: null
   memory_force_in_or_out_flop: 0
   memory_force_input_flop: 0
   memory_force_output_flop: 0
@@ -11029,9 +13420,9 @@ hwconf:
   memory_pre_load: 1
   memory_target: all
   merged_multislice: false
-  mesh_cells_required: 0x11e
+  mesh_cells_required: 0x8f
   mesh_max_pkt: 0x641
-  mesh_no_overlap_max_pkt: 0x3fc5
+  mesh_no_overlap_max_pkt: 0x641
   mesh_nr_of_ports: 5
   mesh_port_mask: 0x1f
   mesh_port_mode: all
@@ -11042,12 +13433,18 @@ hwconf:
     bank_latency: 4
     bucket_w: 0x10
     delta_w: 0x10
+    egress_gate_time_flops: 0
+    eop_input_latency: 1
     feed_latency: 1
     frer_latency: 1
+    frer_stat_flops: 1
+    ingress_gate_time_flops: 1
     per_entry_counter: false
     read_latency: 3
     slice_mmp: 1
     sply_latency: 1
+    stat_update_flops: 1
+    tcnt_w: 0x3b
     token_w: 12
     top_mmp: 0
     wb_latency: 1
@@ -11072,30 +13469,33 @@ hwconf:
   nr_of_nonspps_ports: 0
   nr_of_pb: 1
   nr_of_ports: 5
-  nr_of_prios: null
+  nr_of_prios: 8
+  nr_of_qe: 1
   nr_of_refclk: 2
-  nr_of_rm_mc_queues: 1
+  nr_of_rm_mc_queues: 8
   nr_of_stitchers: 3
   nr_of_throw_engines: 4
-  obs_level: 1
+  obs_level: 0
   obs_level_rtl:
-    1: c
+    1: id
     2: id
     3: id
   oinfo_slice_max_w:
-  - 0
+  - 1
   oinfo_w:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   only_axis_mode: true
   only_cell_mode: false
   only_compile: false
   only_mac_mode: true
   out_dir_path: ../../
   pac3: true
+  pac3_epp_options: []
+  pac3_ipp_options: []
   pac3_options: []
   pac3_warn_error: false
   pac_conf_reload: 1
@@ -11121,6 +13521,7 @@ hwconf:
   packets_queued_w: 0
   pacopt_delay_line: 0x7d0
   pacopt_epp_delay_line: 0x7d0
+  pacopt_epp_options: null
   pacopt_epp_target_delay: 0x258
   pacopt_ipp_options: null
   pacopt_options:
@@ -11131,11 +13532,11 @@ hwconf:
   parallel_pfc_interface: false
   pb_bm_flops: 0
   pb_depth:
-  - 0x400
+  - 0x800
   pb_epp_flops: 0
   pb_halt_flops: 0
   pb_input_flops: 0
-  pb_rq_if_w: 14
+  pb_rq_if_w: 15
   pb_write_flops: 0
   pcnt_edge: false
   pcnt_flops: 0
@@ -11187,7 +13588,7 @@ hwconf:
   - null
   pipeline_mac2sp: 0
   pktFieldList:
-  - desc: Type of L2 Packet . \newline bit [0] If the packet has a SNAP header. \newline bit [1] If the L2 packet has a PPPoE header with Ethernet Type==0x8863. \newline bit [2] If the L2 packet has a PPPoE header with Ethernet Type==0x8864.\newline bit [3] If the packet is a PPPoE but the carried type is not IPv4 or IPv6.
+  - desc: Type of L2 Packet . \newline bit [0] If the packet has a SNAP header. \newline bit [1] If the L2 packet has a PPPoE header with Ethernet Type==0x8863. \newline bit [2] If the L2 packet has a PPPoE header with Ethernet Type==0x8864.\newline bit [3] If the packet is PPPoE but the carried type is not IPv4 or IPv6.
     name: L2 Packet Flags
     size: 4
     valid: null
@@ -11217,7 +13618,7 @@ hwconf:
     size: 0x30
     valid: null
     variable: DA_MAC
-  - desc: The packets source MAC address
+  - desc: The packet's source MAC address
     name: MAC SA
     size: 0x30
     valid: null
@@ -11325,7 +13726,7 @@ hwconf:
   - desc: IPv4 Type-Of-Service (TOS) or IPv6 Traffic Class byte.
     name: TOS
     size: 8
-    valid: When packet is a IPv4 or IPv6
+    valid: When packet is an IPv4 or IPv6
     variable: TOS
   - desc: IPv4, IPv6 or MPLS Time-To-Live (TTL) byte.
     name: TTL
@@ -11335,12 +13736,12 @@ hwconf:
   - desc: ESP or AH SPI.
     name: IPSEC SPI
     size: 0x20
-    valid: When packet is a IPv4 or IPv6 and has AH or ESP L4 Header.
+    valid: When packet is an IPv4 or IPv6 and has AH or ESP L4 Header.
     variable: IPSEC
   - desc: ESP or AH sequence number.
     name: IPSEC SEQ
     size: 0x20
-    valid: When packet is a IPv4 or IPv6 and has AH or ESP L4 Header.
+    valid: When packet is an IPv4 or IPv6 and has AH or ESP L4 Header.
     variable: IPSEC_SEQ
   - desc: "When a frame with an explicit SCI is expected, program the value according to the following pseudo code:\n          \\begin{alltt}\n          if (pkt.SecTag.SC)\n          MACsec_key = pkt.SecTag.SCI\n          else if (pkt.SecTag.ES and pkt.SecTag.SCB)\n          MACsec_key = {pkt.MAC_SA, 0x0000}\n          else if (pkt.SecTag.ES and not pkt.SecTag.SCB)\n          MACsec_key = {pkt.MAC_SA, 0x0001}\n          else [if (not pkt.SecTag.ES)]\n          MACsec_key = 0xFFFF_FFFF_FFFF_FFFF. \\end{alltt}"
     name: MACsec Key
@@ -11355,12 +13756,12 @@ hwconf:
   - desc: L4 TCP or UDP packets source port.
     name: L4 Source Port
     size: 0x10
-    valid: When packet is a IPv4 or IPv6 and UDP or TCP L4 protocol is present
+    valid: When packet is an IPv4 or IPv6 and UDP or TCP L4 protocol is present
     variable: L4_SP
   - desc: L4 TCP or UDP packets destination port.
     name: L4 Destination Port
     size: 0x10
-    valid: When packet is a IPv4 or IPv6 and UDP or TCP L4 protocol is present
+    valid: When packet is an IPv4 or IPv6 and UDP or TCP L4 protocol is present
     variable: L4_DP
   - desc: The MLD headers Multicast Address field.
     name: MLD Address
@@ -11404,12 +13805,12 @@ hwconf:
     variable: GID
   - desc: The internal ingress VID assigned to the packet.
     name: VID
-    size: 5
+    size: 12
     valid: null
     variable: VID
   - desc: If a packet uses a multicast pointer (To the L2 Multicast table) then this is the pointer value.
     name: L2 Multicast Pointer
-    size: 3
+    size: 5
     valid: When a L2 or L3 router points to a L2 Multicast entry.
     variable: L2MC_PTR
   - desc: Packet gets a pointer to a L2 Multicast entry.
@@ -11425,9 +13826,9 @@ hwconf:
   - desc: IPv4, IPv6 L4 protocol type byte.
     name: L4 Protocol
     size: 8
-    valid: When packet is a IPv4 or IPv6
+    valid: When packet is an IPv4 or IPv6
     variable: L3_PROTO
-  - desc: The packets Ethernet Type after VLANs.
+  - desc: The packet's Ethernet Type after VLANs.
     name: Ethernet Type
     size: 0x10
     valid: null
@@ -11460,10 +13861,9 @@ hwconf:
   pkt_age_config: null
   pkt_edge_statistics: false
   pkt_length_mac_mode: false
-  pkt_length_mode: true
   pkt_length_w: 14
   pkt_protocol_cnt_width: 0x20
-  pkt_protocol_filters: false
+  pkt_protocol_filters: true
   pm_pipelining: 0
   port2bridge:
   - 0
@@ -11511,30 +13911,30 @@ hwconf:
     - 2
     - 3
   port_core_cell_cycles:
-  - 4.40625
-  - 4.40625
-  - 4.40625
-  - 4.40625
-  - 44.0625
+  - 7.60625
+  - 7.60625
+  - 7.60625
+  - 7.60625
+  - 76.0625
   port_core_cell_cycles_ceil:
-  - 5
-  - 5
-  - 5
-  - 5
-  - 0x2d
+  - 8
+  - 8
+  - 8
+  - 8
+  - 0x4d
   port_core_cell_cycles_int:
-  - 5
-  - 5
-  - 5
-  - 5
-  - 0x2d
-  - 0x2c
+  - 8
+  - 8
+  - 8
+  - 8
+  - 0x4d
+  - 0x4c
   port_core_cell_freq:
-  - 28.368794326241133
-  - 28.368794326241133
-  - 28.368794326241133
-  - 28.368794326241133
-  - 2.8368794326241136
+  - 16.433853738701725
+  - 16.433853738701725
+  - 16.433853738701725
+  - 16.433853738701725
+  - 1.6433853738701725
   port_group_mode: false
   port_max_distance:
   - 5
@@ -11549,11 +13949,11 @@ hwconf:
   - 4
   - 0x29
   port_queues:
-  - 4
-  - 4
-  - 4
-  - 4
-  - 4
+  - 8
+  - 8
+  - 8
+  - 8
+  - 8
   port_schedule:
   - - 0
     - 1
@@ -11599,7 +13999,7 @@ hwconf:
   port_scheduler_config: null
   port_shaper_config:
     avb: true
-    bucket_w: 0x12
+    bucket_w: 0x14
     ifg_w: 8
     token_w: 15
   port_width:
@@ -11613,7 +14013,7 @@ hwconf:
   ppp_bounds_check: true
   ppp_bounds_protect: false
   ppp_latencies:
-    eopFilter: 5
+    eopFilter: 6
   ppp_mod:
     e:
     - true
@@ -11642,25 +14042,25 @@ hwconf:
         drop_id: 8
         drop_pkt: 1
         idest_port: 3
-        idest_queue: 2
+        idest_queue: 3
         ifirst: 1
-        iinfo: 0x1e
-        inputCell: 0x200
-        ivalid_bytes: 7
-        oinfo: 0x19
-        outputCell: 0x230
-        ovalid_bytes: 7
+        iinfo: 0x71
+        inputCell: 0x400
+        ivalid_bytes: 8
+        oinfo: 0x1c
+        outputCell: 0x478
+        ovalid_bytes: 8
         port_offset: 3
       register_list:
+      - rg_disableCPUTag
+      - r_egressVlanTranslation_tcam
       - rg_egressVlanEthernetTypes
       - rg_egressVlanTranslation_mask
-      - r_egressVlanTranslation_tcam
       - rg_egressVlanTranslation_selection
-      - rg_disableCPUTag
       table_list:
       - r_egressPortMem
-      - r_portColorRemap
       - r_mmpColorRemap
+      - r_portColorRemap
       - r_queue2PcpCfiDei
       - r_egressVlanTranslation_large
       - r_egressVlanTranslation_large
@@ -11671,12 +14071,13 @@ hwconf:
     - external_blocks:
       - learning
       external_stage:
-        egressDropStatisticsBlock: 9
-        iRateCtrlReqBlock: 7
-        igrPortMibBlock: 9
-        ingressGateCtrlBlock: 9
-        irlUpdate: 9
-        learnBlock: 9
+        aclConfStatisticsBlock: 5
+        egressDropStatisticsBlock: 8
+        igrPortMibBlock: 8
+        ingressGateCtrlBlock: 8
+        irlUpdate: 8
+        learnBlock: 8
+        smonStatisticsBlock: 1
       inputs:
       - isource_id
       - port_offset
@@ -11699,74 +14100,74 @@ hwconf:
         drop_id: 8
         drop_pkt: 1
         ifirst: 1
-        iinfo: 2
+        iinfo: 0x53
         ilast: 1
-        inputCell: 0x200
+        inputCell: 0x400
         isource_id: 3
-        ivalid_bytes: 7
+        ivalid_bytes: 8
         odest_mask: 5
-        odest_queue: 2
+        odest_queue: 3
         ofirst: 1
-        oinfo: 9
-        outputCell: 0x260
-        ovalid_bytes: 7
+        oinfo: 0x5a
+        outputCell: 0x468
+        ovalid_bytes: 8
         port_offset: 3
       register_list:
-      - r_srcPortMem
-      - rg_send2Cpu
+      - rg_smonCam
       - rg_ingressVlanEthernetTypes
-      - rg_ignoreChecksum
-      - r_mmpInit
-      - rg_confAclRule
-      - rg_confAcl_mask
+      - rg_send2Cpu
+      - r_srcPortMem
+      - r_confAclPreLookup
       - r_confAcl_tcam
+      - rg_confAcl_mask
       - rg_confAcl_selection
-      - rg_ipv4CheckSum
-      - rg_untaggedVlan2Queue
-      - r_prio2Queue
-      - r_ipv4Tos2Queue
-      - r_ipv6Tos2Queue
-      - r_mplsCos2Queue
-      - rg_l3Unknown2Queue
+      - r_defaultPortAclAction
       - rg_untaggedVlan2Color
-      - r_pcpDei2Color
-      - r_ipv4Tos2Color
-      - r_ipv6Tos2Color
-      - r_mplsCos2Color
-      - rg_l3Unknown2Color
-      - rg_l2AgeCAM
+      - rg_ipv4CheckSum
       - rg_l2CAM
+      - rg_l2AgeCAM
       - rg_l2CAM_Mask
       - r_l2McTable
       - rg_hairPinSupport
+      - rg_portMove
       - rg_egrSpanningTree
       - rg_forwardFromCPU
-      - rg_portMove
+      - rg_floodingAction
       - rg_queue_on
-      - rg_streamFilter
-      - rg_ingressGate
-      - rg_stream2Frer
-      - rg_frerConfig
+      - rg_l3Unknown2Queue
+      - r_mplsCos2Queue
+      - r_ipv4Tos2Queue
+      - r_ipv6Tos2Queue
+      - rg_untaggedVlan2Queue
+      - r_prio2Queue
+      - rg_l3Unknown2Color
+      - r_mplsCos2Color
+      - r_ipv4Tos2Color
+      - r_ipv6Tos2Color
+      - r_pcpDei2Color
       - rg_frerSeqNum
+      - rg_frerConfig
       - rg_mmpDropMask
-      - rg_obs_srcPort
-      - rg_obs_dstPortmask
+      - r_mmpInit
+      - rg_ingressGateState
+      - rg_ingressGateAction
       - rg_dropOptions
       table_list:
+      - rg_confAclRule
       - r_confAcl_large
       - r_confAcl_large
       - r_confAcl_small
       - r_confAcl_small
       - r_confAcl_tcam_answer
       - r_vlanTable
-      - r_l2DaAge
-      - r_l2DaAge
-      - r_l2DaAge
-      - r_l2DaAge
       - r_l2DaTable
       - r_l2DaTable
       - r_l2DaTable
       - r_l2DaTable
+      - r_l2DaAge
+      - r_l2DaAge
+      - r_l2DaAge
+      - r_l2DaAge
       - r_l2DaDest
       - r_l2SaTable
       - r_l2SaTable
@@ -11777,7 +14178,10 @@ hwconf:
       - r_l2SaAge
       - r_l2SaAge
       - r_l2SaDest
-      - r_iRateCtrlType
+      - r_streamFilterByHandle
+      - r_streamFilterNoHandle
+      - r_streamFilterInstance
+      - r_stream2Frer
   pre_ippp_stage: false
   pre_to_post: false
   pre_to_post_w: 0
@@ -11786,7 +14190,7 @@ hwconf:
   project: None
   ps_bridge_config:
   - - async_full_margin: 4
-      depth: 13
+      depth: 12
       shift_bridge: false
       synchronous_clock: false
     - async_full_margin: 4
@@ -11800,15 +14204,10 @@ hwconf:
   ps_memory_output_flops: 0
   ps_tweaks: {}
   ps_ver: 1
-  ptp_mode: false
-  ptp_tick:
-    divider_default: 0x7a12
-    divider_precision: 8
-    divider_width: 0x19
-    nr_of_ticks: 5
-    step_width: 4
-    tick_step: 10
-  ptp_tick_debug_pin: 1
+  ptp_mode: 2_step
+  ptp_tick: false
+  ptp_tick_debug_pin: null
+  ptp_timer_if: true
   purge_rstn: 0
   qe_link_mode:
   - link
@@ -11826,19 +14225,25 @@ hwconf:
     OPTIMIZATION_MODE: '"HIGH PERFORMANCE EFFORT"'
     VERILOG_CONSTANT_LOOP_LIMIT: '70000'
   queue_config: null
+  queue_depth_debug: false
   queue_max:
-  - 4
-  - 4
-  - 4
-  - 4
-  - 4
+  - 8
+  - 8
+  - 8
+  - 8
+  - 8
   queue_offset:
   - 0
-  - 4
   - 8
-  - 12
   - 0x10
-  queue_shaper_config: null
+  - 0x18
+  - 0x20
+  queue_shaper_config:
+    avb: true
+    bucket_w: 0x14
+    ifg_w: 8
+    prio: true
+    token_w: 15
   rc_flops: 1
   rc_pipeline_depth: 0
   re_queue: 0
@@ -11850,22 +14255,28 @@ hwconf:
       next: 3
       outPkt: Original incoming packet.
     c_CONF_ACL_LARGE_REASON_CODE:
-      addr: 14
+      addr: 0x2d
       descr: The large table in the configurable ingress ACL engine sent the packet to the CPU.
       hit: Index to rule.
-      next: 0x4e
+      next: 0x12d
+      outPkt: Original incoming packet.
+    c_CONF_ACL_PORT_REASON_CODE:
+      addr: 4
+      descr: The source port default ACL action sent the packet to the CPU.
+      hit: Index to source port which sent the packet in.
+      next: 9
       outPkt: Original incoming packet.
     c_CONF_ACL_SMALL_REASON_CODE:
-      addr: 6
+      addr: 13
       descr: The small table in the configurable ingress ACL engine sent the packet to the CPU.
       hit: Index to rule.
-      next: 14
+      next: 0x2d
       outPkt: Original incoming packet.
     c_CONF_ACL_TCAM_REASON_CODE:
-      addr: 4
+      addr: 9
       descr: The TCAM in the configurable ingress ACL engine sent the packet to the CPU.
       hit: Index to rule.
-      next: 6
+      next: 13
       outPkt: Original incoming packet.
     c_DECODER_ERROR:
       addr: 1
@@ -11885,7 +14296,7 @@ hwconf:
       hit: N/A
       next: 4
       outPkt: Original incoming packet.
-  reason_code_addr: 0x4e
+  reason_code_addr: 0x12d
   reason_code_type: 0
   reason_drop_id_list: []
   redirect: false
@@ -11904,12 +14315,12 @@ hwconf:
     c_EMPTY_DEST_DROPID: 1
     c_INGRESS_MBSC_DROPID: 2
     c_INGRESS_PORT_RATE_LIMITER_DROPID: 3
-    c_INGRESS_RATE_CONTROL_DROPID: 4
-    c_IP_CHECKSUM_DROPID: 5
-    c_L2_LOOKUP_DROPID: 6
-    c_MAX_ALLOWED_NR_OF_VLANS_DROPID: 7
-    c_MIN_ALLOWED_NR_OF_VLANS_DROPID: 8
-    c_NON_VLAN_MEMBER_DROPID: 9
+    c_IP_CHECKSUM_DROPID: 4
+    c_L2_LOOKUP_DROPID: 5
+    c_MAX_ALLOWED_NR_OF_VLANS_DROPID: 6
+    c_MIN_ALLOWED_NR_OF_VLANS_DROPID: 7
+    c_NON_VLAN_MEMBER_DROPID: 8
+    c_PORT_DEFAULT_ACL_DROPID: 9
     c_SPANNING_TREE_BLOCKING_DROPID: 10
     c_SPANNING_TREE_LEARNING_DROPID: 11
     c_SPANNING_TREE_LISTEN_DROPID: 12
@@ -11922,12 +14333,16 @@ hwconf:
   rtl_coverage: false
   rx_eop_timestamp: false
   rx_fifo_bytes: 0
+  rx_flops: false
+  rx_halt: false
+  rx_ptp_if: true
   rx_width:
-  - 0x46
-  - 0x46
-  - 0x46
-  - 0x46
-  - 11
+  - 0x97
+  - 0x97
+  - 0x97
+  - 0x97
+  - 0x5c
+  save_pkt_length: true
   serial_pfc_interface: false
   shared_epp: true
   shared_ipp: true
@@ -11958,11 +14373,11 @@ hwconf:
   slice_port_offset:
   - 0
   slice_port_queues:
-  - - 4
-    - 4
-    - 4
-    - 4
-    - 4
+  - - 8
+    - 8
+    - 8
+    - 8
+    - 8
   slice_ports:
   - - 0
     - 1
@@ -11976,17 +14391,17 @@ hwconf:
     - 3
     - 4
   slice_queue_max:
-  - - 4
-    - 4
-    - 4
-    - 4
-    - 4
+  - - 8
+    - 8
+    - 8
+    - 8
+    - 8
   slice_queue_offset:
   - - 0
-    - 4
     - 8
-    - 12
     - 0x10
+    - 0x18
+    - 0x20
   slice_random: []
   slice_random_seed: 0x400
   slice_spps_bridges:
@@ -12002,22 +14417,22 @@ hwconf:
     - 3
     - 4
   slice_total_external_queues:
-  - 0x14
+  - 0x28
   slice_total_queues:
-  - 0x14
+  - 0x28
   slice_total_spps_queues:
-  - 0x14
+  - 0x28
   slices_identical: true
   source_queue: false
   sp_bridge_config:
-  - - depth: 10
+  - - depth: 9
       shift_bridge: false
       synchronous_clock: false
     - depth: 9
       shift_bridge: false
       synchronous_clock: false
   sp_cell_clock: core
-  sp_counters: false
+  sp_counters: true
   sp_ipp_flops: 0
   sp_memory_input_flops: 0
   sp_memory_output_flops: 0
@@ -12045,7 +14460,7 @@ hwconf:
   technology: fpga
   throw_distance: 3
   throw_fifo_depth:
-  - 0x400
+  - 0x800
   throw_latency: 1
   tick:
     divider_default: 0x7d00
@@ -12056,24 +14471,23 @@ hwconf:
     tick_step: 10
   tick_flops: 0
   token_bucket_debug:
-    bucketCapacity: true
-    currentVal: true
-    threshold: true
+    bucketCapacity: single
+    threshold: single
   top_channel_flops: 0
   top_conf_flops: 0
   top_debug_flops: 0
   top_level_flow: false
   top_port_flops: 0
-  total_external_queues: 0x14
-  total_queues: 0x14
-  total_spps_queues: 0x14
+  total_external_queues: 0x28
+  total_queues: 0x28
+  total_spps_queues: 0x28
   tx_flops: false
   tx_width:
-  - 0x46
-  - 0x46
-  - 0x46
-  - 0x46
-  - 11
+  - 0x47
+  - 0x47
+  - 0x47
+  - 0x47
+  - 12
   user_scheduler_config: null
   verbose: true
   vivado_version: null
@@ -12083,10 +14497,13 @@ hwconf:
     adf: 0x20
     hdf: 0x20
     ldf: 0x20
-  wrr_config: null
+  wrr_config:
+    bucket_w: 0x12
+    memory_regs: 1
+    weight_w: 8
   wrr_delay:
   - 13
-  xilinxPart: xcku5p-ffvb676-2-e
+  xilinxPart: xcku15p-ffve1517-2-i
   xilinxTransceiver: GTHE2
   xilinx_mac_mode: false
   yml_override: null

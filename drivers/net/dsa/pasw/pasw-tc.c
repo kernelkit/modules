@@ -1,15 +1,19 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+#include <linux/devm-helpers.h>
+#include <linux/etherdevice.h>
 #include <linux/math64.h>
+#include <linux/rtnetlink.h>
 #include <linux/units.h>
 #include <net/pkt_cls.h>
 #include <net/pkt_sched.h>
 
 #include "pasw.h"
 #include "pasw-abi.h"
+#include "pasw-acl.h"
 #include "pasw-clk.h"
 
-/* The shapers' tick rates are derived from PTP tick 0, which is set
+/* The shapers' tick rates are derived from core tick 0, which is set
  * up to run at 1 MHz. Each subsequent tick is 10x slower.
  */
 #define PASW_TC_SHAPER_TICK_HZ	   (1 * HZ_PER_MHZ)
@@ -35,6 +39,13 @@
 
 #define PASW_TC_GATE_MARGIN_NS	   (100 * NSEC_PER_MSEC)
 
+/* The gates lose track of their cycles when the PTP time is stepped,
+ * so their schedules are re-anchored when its offset from the raw
+ * monotonic clock moves by more than this between two polls.
+ */
+#define PASW_TC_STEP_NS		   (1 * NSEC_PER_MSEC)
+#define PASW_TC_STEP_POLL	   (HZ / 10)
+
 struct pasw_tc_gcl {
 	u16 start;
 	u16 len;
@@ -42,6 +53,8 @@ struct pasw_tc_gcl {
 
 struct pasw_tc_sched {
 	struct pasw_tc_gcl cur;
+	ktime_t base_time;
+	u64 cycle;
 
 	/* The schedule which was replaced by cur. It remains
 	 * operational until the base time of cur is reached, so its
@@ -57,6 +70,8 @@ enum pasw_tc_shaper_type {
 };
 
 struct pasw_tc {
+	struct pasw *sw;
+
 	/* Bucket capacity and threshold are global, so all active
 	 * shapers have to agree on the burst size.
 	 */
@@ -73,6 +88,10 @@ struct pasw_tc {
 	 */
 	unsigned long *gcl_used;
 	struct pasw_tc_sched *sched;
+
+	unsigned int nr_scheds;
+	struct delayed_work step_work;
+	s64 step_offset;
 };
 
 /* TXQ N is always TC N (enforced below), and TC N always uses the
@@ -201,13 +220,13 @@ static int pasw_tc_shaper_tick(struct pasw *sw, enum pasw_tc_shaper_type type,
 			       u64 rate, u32 burst, u8 *tick, u32 *tokens)
 {
 	const struct pasw_field *tokf = &pasw_t(sw, shaper_rate)->tokens;
-	int i, n = sw->abi->attr.nr_of_ptp_ticks, sel = -1;
+	int i, n = sw->abi->attr.nr_of_ticks, sel = -1;
 	bool cbs = type == PASW_TC_SHAPER_CBS;
 	unsigned long tick_rate;
 	u64 tok;
 
 	for (i = cbs ? 0 : n - 1; i >= 0 && i < n; i += cbs ? 1 : -1) {
-		tick_rate = pasw_tick_rate(pasw_tick_get(sw, PASW_PTP_TICK, i));
+		tick_rate = pasw_tick_rate(pasw_tick_get(sw, i));
 		if (!tick_rate)
 			continue;
 
@@ -437,6 +456,45 @@ static int pasw_tc_gate_pending(struct pasw *sw, int port)
 	return err ? : !!(pending & BIT(port));
 }
 
+static int pasw_tc_gate_update(struct pasw *sw, int port)
+{
+	struct pasw_row upd = { .table = pasw_table(sw, egress_gate_update), .idx = port };
+	int err;
+
+	err = pasw_row_set(&upd, &pasw_t(sw, egress_gate_update)->start, 1);
+	return err ? : pasw_row_store(&upd, sw);
+}
+
+static int pasw_tc_now(struct pasw *sw, u64 *now)
+{
+	const struct pasw_t_ptp_time *t = pasw_t(sw, ptp_time);
+	struct pasw_row row = { .table = &t->table };
+	u64 sec, ns;
+	int err;
+
+	err = pasw_row_load(&row, sw);
+	err = err ? : pasw_row_get(&row, &t->sec, &sec);
+	err = err ? : pasw_row_get(&row, &t->ns, &ns);
+	if (err)
+		return err;
+
+	*now = sec * NSEC_PER_SEC + ns;
+	return 0;
+}
+
+static int pasw_tc_step_offset(struct pasw *sw, s64 *offset)
+{
+	u64 now;
+	int err;
+
+	err = pasw_tc_now(sw, &now);
+	if (err)
+		return err;
+
+	*offset = now - ktime_get_raw_ns();
+	return 0;
+}
+
 static int pasw_tc_row_set_time(struct pasw_row *row, const struct pasw_field *sec,
 				const struct pasw_field *ns, u64 time)
 {
@@ -459,15 +517,14 @@ static int pasw_tc_taprio_base_time(struct pasw *sw, ktime_t base_time, u64 cycl
 				    u64 *out)
 {
 	u64 base = max_t(s64, base_time, 0);
-	struct timespec64 now;
 	u64 min;
 	int err;
 
-	err = sw->gettime(sw, &now);
+	err = pasw_tc_now(sw, &min);
 	if (err)
 		return err;
 
-	min = timespec64_to_ns(&now) + PASW_TC_GATE_MARGIN_NS;
+	min += PASW_TC_GATE_MARGIN_NS;
 	if (base < min)
 		base += DIV64_U64_ROUND_UP(min - base, cycle) * cycle;
 
@@ -540,7 +597,6 @@ static int pasw_tc_taprio_write(struct pasw *sw, int port,
 	const struct pasw_t_egress_gate_list *tl = pasw_t(sw, egress_gate_list);
 	const struct pasw_t_egress_gate_cfg *tc = pasw_t(sw, egress_gate_cfg);
 	struct pasw_row cfg = { .table = &tc->table, .idx = port };
-	struct pasw_row upd = { .table = pasw_table(sw, egress_gate_update), .idx = port };
 	struct pasw_row ent = { .table = &tl->table };
 	size_t i;
 	int err;
@@ -577,8 +633,7 @@ static int pasw_tc_taprio_write(struct pasw *sw, int port,
 			return err;
 	}
 
-	err = pasw_row_set(&upd, &pasw_t(sw, egress_gate_update)->start, 1);
-	return err ? : pasw_row_store(&upd, sw);
+	return pasw_tc_gate_update(sw, port);
 }
 
 static int pasw_tc_taprio_replace(struct pasw *sw, int port,
@@ -592,11 +647,6 @@ static int pasw_tc_taprio_replace(struct pasw *sw, int port,
 
 	if (!sw->tc->sched) {
 		NL_SET_ERR_MSG_MOD(extack, "Core does not support transmission gates");
-		return -EOPNOTSUPP;
-	}
-
-	if (!sw->gettime) {
-		NL_SET_ERR_MSG_MOD(extack, "No time source available");
 		return -EOPNOTSUPP;
 	}
 
@@ -629,9 +679,74 @@ static int pasw_tc_taprio_replace(struct pasw *sw, int port,
 		return err;
 	}
 
+	if (!sched->cur.len && !sw->tc->nr_scheds++) {
+		pasw_tc_step_offset(sw, &sw->tc->step_offset);
+		schedule_delayed_work(&sw->tc->step_work, PASW_TC_STEP_POLL);
+	}
+
 	sched->prev = sched->cur;
 	sched->cur = gcl;
+	sched->base_time = qopt->base_time;
+	sched->cycle = qopt->cycle_time;
 	return 0;
+}
+
+/* Move the base time of the port's schedule past the current time.
+ * A pending update loads the configuration as it is at its base
+ * time, so a new one is only requested if none is pending.
+ */
+static int pasw_tc_taprio_reanchor(struct pasw *sw, int port)
+{
+	const struct pasw_t_egress_gate_cfg *tc = pasw_t(sw, egress_gate_cfg);
+	struct pasw_tc_sched *sched = &sw->tc->sched[port];
+	struct pasw_row cfg = { .table = &tc->table, .idx = port };
+	u64 base;
+	int err;
+
+	err = pasw_tc_taprio_base_time(sw, sched->base_time, sched->cycle, &base);
+	err = err ? : pasw_row_load(&cfg, sw);
+	err = err ? : pasw_tc_row_set_time(&cfg, &tc->base_time_sec, &tc->base_time_ns, base);
+	err = err ? : pasw_row_store(&cfg, sw);
+	err = err ? : pasw_tc_gate_pending(sw, port);
+	if (err)
+		return err < 0 ? err : 0;
+
+	return pasw_tc_gate_update(sw, port);
+}
+
+static void pasw_tc_step_work(struct work_struct *work)
+{
+	struct pasw_tc *tc = container_of(to_delayed_work(work), struct pasw_tc, step_work);
+	struct pasw *sw = tc->sw;
+	s64 offset, step;
+	int port, err;
+
+	if (!READ_ONCE(tc->nr_scheds))
+		return;
+
+	schedule_delayed_work(&tc->step_work, PASW_TC_STEP_POLL);
+
+	if (pasw_tc_step_offset(sw, &offset))
+		return;
+
+	step = offset - tc->step_offset;
+	tc->step_offset = offset;
+	if (abs(step) <= PASW_TC_STEP_NS)
+		return;
+
+	dev_info(sw->dev, "PTP time stepped by %lld ns, re-anchoring gate schedules\n", step);
+
+	rtnl_lock();
+	for (port = 0; port < sw->ds.num_ports; port++) {
+		if (!tc->sched[port].cur.len)
+			continue;
+
+		err = pasw_tc_taprio_reanchor(sw, port);
+		if (err)
+			dev_err(sw->dev, "Failed to re-anchor the schedule of port %d: %pe\n",
+				port, ERR_PTR(err));
+	}
+	rtnl_unlock();
 }
 
 static int pasw_tc_taprio_destroy(struct pasw *sw, int port)
@@ -646,6 +761,9 @@ static int pasw_tc_taprio_destroy(struct pasw *sw, int port)
 	err = pasw_tc_gate_enable(sw, port, false);
 	if (err)
 		return err;
+
+	if (sched->cur.len)
+		sw->tc->nr_scheds--;
 
 	pasw_tc_gcl_free(sw, &sched->cur);
 	pasw_tc_gcl_free(sw, &sched->prev);
@@ -677,6 +795,149 @@ static int pasw_tc_query_caps(struct pasw *sw, struct tc_query_caps_base *base)
 	return 0;
 }
 
+static int pasw_tc_flower_match(struct flow_rule *rule, struct pasw_acl_rule *r,
+				struct netlink_ext_ack *extack)
+{
+	struct flow_dissector *d = rule->match.dissector;
+
+	if (d->used_keys & ~(BIT_ULL(FLOW_DISSECTOR_KEY_CONTROL) |
+			     BIT_ULL(FLOW_DISSECTOR_KEY_BASIC) |
+			     BIT_ULL(FLOW_DISSECTOR_KEY_ETH_ADDRS) |
+			     BIT_ULL(FLOW_DISSECTOR_KEY_VLAN))) {
+		NL_SET_ERR_MSG_MOD(extack, "Only MAC addresses, VLAN and EtherType can be matched");
+		return -EOPNOTSUPP;
+	}
+
+	if (flow_rule_match_has_control_flags(rule, extack))
+		return -EOPNOTSUPP;
+
+	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_BASIC)) {
+		struct flow_match_basic m;
+
+		flow_rule_match_basic(rule, &m);
+		if (m.mask->ip_proto) {
+			NL_SET_ERR_MSG_MOD(extack, "Matching on the IP protocol is not supported");
+			return -EOPNOTSUPP;
+		}
+
+		r->val[PASW_ACL_FIELDS_ETYPE] = ntohs(m.key->n_proto);
+		r->mask[PASW_ACL_FIELDS_ETYPE] = ntohs(m.mask->n_proto);
+	}
+
+	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_ETH_ADDRS)) {
+		struct flow_match_eth_addrs m;
+
+		flow_rule_match_eth_addrs(rule, &m);
+		r->val[PASW_ACL_FIELDS_DA] = ether_addr_to_u64(m.key->dst);
+		r->mask[PASW_ACL_FIELDS_DA] = ether_addr_to_u64(m.mask->dst);
+		r->val[PASW_ACL_FIELDS_SA] = ether_addr_to_u64(m.key->src);
+		r->mask[PASW_ACL_FIELDS_SA] = ether_addr_to_u64(m.mask->src);
+	}
+
+	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_VLAN)) {
+		struct flow_match_vlan m;
+
+		flow_rule_match_vlan(rule, &m);
+
+		/* The switch can not tell C-tags from S-tags. Matching on
+		 * the VID or PCP already requires a tag.
+		 */
+		if (!m.mask->vlan_id && !m.mask->vlan_priority) {
+			r->val[PASW_ACL_FIELDS_HAS_VLAN] = !!m.mask->vlan_tpid;
+			r->mask[PASW_ACL_FIELDS_HAS_VLAN] = !!m.mask->vlan_tpid;
+		}
+
+		r->val[PASW_ACL_FIELDS_VID] = m.key->vlan_id;
+		r->mask[PASW_ACL_FIELDS_VID] = m.mask->vlan_id;
+		r->val[PASW_ACL_FIELDS_PCP] = m.key->vlan_priority;
+		r->mask[PASW_ACL_FIELDS_PCP] = m.mask->vlan_priority;
+	}
+
+	return 0;
+}
+
+static int pasw_tc_flower_action(struct pasw *sw, struct flow_rule *rule,
+				 struct pasw_acl_rule *r, struct netlink_ext_ack *extack)
+{
+	const struct flow_action_entry *act;
+	struct dsa_port *dp;
+	int i;
+
+	flow_action_for_each(i, act, &rule->action) {
+		switch (act->id) {
+		case FLOW_ACTION_DROP:
+			r->act.drop = true;
+			break;
+		case FLOW_ACTION_TRAP:
+			r->act.cpu = true;
+			break;
+		case FLOW_ACTION_REDIRECT:
+			dp = dsa_port_from_netdev(act->dev);
+			if (IS_ERR(dp) || dp->ds != &sw->ds) {
+				NL_SET_ERR_MSG_MOD(extack, "Can only redirect to a port on the same switch");
+				return -EOPNOTSUPP;
+			}
+
+			r->act.redirect = true;
+			r->act.port = dp->index;
+			break;
+		case FLOW_ACTION_PRIORITY:
+			if (act->priority >= sw->abi->attr.nr_of_queues) {
+				NL_SET_ERR_MSG_FMT_MOD(extack, "Priority must be below %u",
+						       sw->abi->attr.nr_of_queues);
+				return -EOPNOTSUPP;
+			}
+
+			r->act.force_queue = true;
+			r->act.queue = pasw_queue_from_prio(sw, act->priority);
+			break;
+		default:
+			NL_SET_ERR_MSG_MOD(extack, "Only drop, trap, redirect and skbedit priority are supported");
+			return -EOPNOTSUPP;
+		}
+	}
+
+	return 0;
+}
+
+int pasw_dso_cls_flower_add(struct dsa_switch *ds, int port,
+			    struct flow_cls_offload *cls, bool ingress)
+{
+	struct flow_rule *rule = flow_cls_offload_flow_rule(cls);
+	struct netlink_ext_ack *extack = cls->common.extack;
+	struct pasw *sw = ds->priv;
+	struct pasw_acl_rule r = {
+		.owner = PASW_ACL_TC,
+		.cookie = cls->cookie,
+		.prio = cls->common.prio,
+		.port = port,
+	};
+	int err;
+
+	if (!ingress) {
+		NL_SET_ERR_MSG_MOD(extack, "Only ingress filters can be offloaded");
+		return -EOPNOTSUPP;
+	}
+
+	err = pasw_tc_flower_match(rule, &r, extack);
+	err = err ? : pasw_tc_flower_action(sw, rule, &r, extack);
+	return err ? : pasw_acl_add(sw, &r, extack);
+}
+
+int pasw_dso_cls_flower_del(struct dsa_switch *ds, int port,
+			    struct flow_cls_offload *cls, bool ingress)
+{
+	pasw_acl_del(ds->priv, PASW_ACL_TC, cls->cookie, port);
+	return 0;
+}
+
+/* The ACL engine has four shared match counters, not one per rule */
+int pasw_dso_cls_flower_stats(struct dsa_switch *ds, int port,
+			      struct flow_cls_offload *cls, bool ingress)
+{
+	return 0;
+}
+
 int pasw_dso_port_setup_tc(struct dsa_switch *ds, int port,
 			   enum tc_setup_type type, void *type_data)
 {
@@ -702,7 +963,7 @@ int pasw_dso_port_setup_tc(struct dsa_switch *ds, int port,
 
 static int pasw_tc_setup_shapers(struct pasw *sw)
 {
-	struct pasw_tick *tick = pasw_tick_get(sw, PASW_PTP_TICK, 0);
+	struct pasw_tick *tick = pasw_tick_get(sw, 0);
 	struct pasw_row en = { .table = pasw_table(sw, shaper_en) };
 	int err;
 
@@ -738,7 +999,8 @@ static int pasw_tc_setup_gates(struct pasw *sw)
 	    !pasw_table_ok(pasw_table(sw, egress_gate_cfg)) ||
 	    !pasw_table_ok(pasw_table(sw, egress_gate_en)) ||
 	    !pasw_table_ok(pasw_table(sw, egress_gate_list)) ||
-	    !pasw_table_ok(pasw_table(sw, egress_gate_update)))
+	    !pasw_table_ok(pasw_table(sw, egress_gate_update)) ||
+	    !pasw_table_ok(pasw_table(sw, ptp_time)))
 		return 0;
 
 	for (port = 0; port < sw->ds.num_ports; port++) {
@@ -753,7 +1015,10 @@ static int pasw_tc_setup_gates(struct pasw *sw)
 
 	sw->tc->sched = devm_kcalloc(sw->dev, sw->ds.num_ports, sizeof(*sw->tc->sched),
 				     GFP_KERNEL);
-	return sw->tc->sched ? 0 : -ENOMEM;
+	if (!sw->tc->sched)
+		return -ENOMEM;
+
+	return devm_delayed_work_autocancel(sw->dev, &sw->tc->step_work, pasw_tc_step_work);
 }
 
 int pasw_tc_setup(struct pasw *sw)
@@ -763,6 +1028,8 @@ int pasw_tc_setup(struct pasw *sw)
 	sw->tc = devm_kzalloc(sw->dev, sizeof(*sw->tc), GFP_KERNEL);
 	if (!sw->tc)
 		return -ENOMEM;
+
+	sw->tc->sw = sw;
 
 	err = pasw_tc_setup_shapers(sw);
 	return err ? : pasw_tc_setup_gates(sw);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+#include <linux/bitfield.h>
 #include <linux/clkdev.h>
 #include <linux/clk-provider.h>
 #include <linux/iopoll.h>
@@ -23,8 +24,11 @@ enum saline_tx_ts_reg {
 	TX_TS_PORT_NS     = 0x00,
 	TX_TS_PORT_SEC_LO = 0x04,
 	TX_TS_PORT_SEC_HI = 0x08,
+	TX_TS_PORT_SEC_HI__SEC = GENMASK(15, 0),
+	TX_TS_PORT_SEC_HI__OVERRUN = BIT(17),
 	TX_TS_PORT_CTRL   = 0x0c,
 	TX_TS_PORT_CTRL__IRQ_EN = BIT(0),
+	TX_TS_PORT_CTRL__OVERRUN = BIT(1),
 	TX_TS_IRQ_STATUS  = 0x80,
 	TX_TS_IRQ_PENDING = 0x84,
 };
@@ -154,7 +158,7 @@ struct saline_hw_bar0 {
 		u8 regs[SZ_64K];
 	} ptp_tx_ts;
 	struct {
-		u8 regs[SZ_64K];
+		u8 regs[SZ_256K];
 	} pasw;
 } __packed;
 
@@ -175,14 +179,10 @@ struct saline_mac {
 	} ts;
 };
 
-/* From pg210-ptp.h, which is not on this module's include path */
-int pg210_ptp_gettime(struct device *dev, struct timespec64 *ts);
-
 struct saline {
 	struct pasw sw;
 	struct platform_device *xdma;
 	struct platform_device *ptp;
-	typeof(&pg210_ptp_gettime) ptp_gettime;
 
 	void __iomem *iomem;
 
@@ -428,7 +428,20 @@ static void saline_tx_ts_complete(struct saline *ssw, struct saline_mac *smac)
 		return;
 	}
 
-	shwt.hwtstamp = ktime_set(((u64)sec[1] << 32) | ((u64)sec[0]), ns);
+	/* Latched while an earlier timestamp, e.g. that of an expired
+	 * request, was unread, so it may belong to another frame. The
+	 * flag is write-1-to-clear.
+	 */
+	if (sec[1] & TX_TS_PORT_SEC_HI__OVERRUN) {
+		regmap_write_bits(ssw->tx_ts.regs,
+				  saline_tx_ts_port_reg(port, TX_TS_PORT_CTRL),
+				  TX_TS_PORT_CTRL__OVERRUN, TX_TS_PORT_CTRL__OVERRUN);
+		saline_tx_ts_drop(smac);
+		return;
+	}
+
+	shwt.hwtstamp = ktime_set(((u64)FIELD_GET(TX_TS_PORT_SEC_HI__SEC, sec[1]) << 32) |
+				  sec[0], ns);
 	skb_complete_tx_timestamp(smac->ts.skb, &shwt);
 	smac->ts.skb = NULL;
 }
@@ -714,7 +727,7 @@ static int saline_probe_sw(struct saline *ssw)
 		.reg_bits = 32,
 		.val_bits = 32,
 		.reg_shift  = -2,
-		.max_register = SZ_16K - 1,
+		.max_register = sizeof_field(struct saline_hw_bar0, pasw) / 4 - 1,
 	};
 
 	struct dsa_chip_data *chip;
@@ -746,13 +759,6 @@ static int saline_probe_sw(struct saline *ssw)
 	ssw->sw.abi = &saline_pasw_abi;
 	ssw->sw.switch_ops = &saline_dsos;
 	return pasw_init(&ssw->sw);
-}
-
-static int saline_ptp_gettime(struct pasw *sw, struct timespec64 *ts)
-{
-	struct saline *ssw = container_of(sw, struct saline, sw);
-
-	return ssw->ptp_gettime(&ssw->ptp->dev, ts);
 }
 
 static void saline_tx_ts_cancel(void *data)
@@ -828,29 +834,14 @@ static int saline_probe_ptp(struct saline *ssw)
 	err = device_set_driver_override(&ssw->ptp->dev, "pg210-ptp");
 	err = err ? : platform_device_add_resources(ssw->ptp, &res, 1);
 	err = err ? : platform_device_add(ssw->ptp);
-	if (err) {
+	if (err)
 		dev_err(ssw->sw.dev, "Failed to register PG210 PTP device: %pe\n", ERR_PTR(err));
-		return err;
-	}
 
-	/* The switch core's notion of time (used for scheduled
-	 * traffic) is fed from the timer. Resolve the accessor at
-	 * runtime, since the module is loaded on demand.
-	 */
-	ssw->ptp_gettime = symbol_get(pg210_ptp_gettime);
-	if (ssw->ptp_gettime)
-		ssw->sw.gettime = saline_ptp_gettime;
-	else
-		dev_warn(ssw->sw.dev, "PG210 PTP time unavailable, scheduled traffic disabled\n");
-
-	return 0;
+	return err;
 }
 
 static void saline_remove_ptp(struct saline *ssw)
 {
-	if (ssw->ptp_gettime)
-		symbol_put(pg210_ptp_gettime);
-
 	platform_device_unregister(ssw->ptp);
 }
 

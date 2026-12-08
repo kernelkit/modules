@@ -13,6 +13,7 @@ struct phylink_mac_ops;
 struct regmap;
 
 struct pasw_abi;
+struct pasw_acls;
 struct pasw_clks;
 struct pasw_tc;
 struct pasw_vlans;
@@ -38,14 +39,10 @@ struct pasw {
 	const struct phylink_mac_ops *mac_ops;
 	struct mii_bus *mdio;
 
-	/* Optional: Read the time of the PTP clock feeding the core,
-	 * required to offload scheduled traffic (taprio).
-	 */
-	int (*gettime)(struct pasw *sw, struct timespec64 *ts);
-
 	struct dsa_switch ds;
 	struct dentry *debugfs;
 
+	struct pasw_acls *acls;
 	struct pasw_vlans *vlans;
 	struct pasw_clks *clks;
 	struct pasw_tc *tc;
@@ -73,6 +70,12 @@ int pasw_dso_port_get_apptrust(struct dsa_switch *ds, int port, u8 *sel, int *ns
 int pasw_tc_setup(struct pasw *sw);
 int pasw_dso_port_setup_tc(struct dsa_switch *ds, int port,
 			   enum tc_setup_type type, void *type_data);
+int pasw_dso_cls_flower_add(struct dsa_switch *ds, int port,
+			    struct flow_cls_offload *cls, bool ingress);
+int pasw_dso_cls_flower_del(struct dsa_switch *ds, int port,
+			    struct flow_cls_offload *cls, bool ingress);
+int pasw_dso_cls_flower_stats(struct dsa_switch *ds, int port,
+			      struct flow_cls_offload *cls, bool ingress);
 
 /* pasw-debugfs.c */
 #ifdef CONFIG_DEBUG_FS

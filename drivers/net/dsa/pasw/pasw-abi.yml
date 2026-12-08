@@ -2,6 +2,12 @@ attributes:
   design_name:
     type: "const char *"
 
+  # An attribute with a `default` takes the reset value of that
+  # register field. The core version is the one the specs describe.
+  core_version:
+    type: u32
+    default: ["Core Version", "version"]
+
   nr_of_l2_gids:
     src: ["defines", "c_GID"]
   nr_of_ports:
@@ -14,9 +20,28 @@ attributes:
     type: "enum pasw_tag_format"
 
   # Optional
-  nr_of_ptp_ticks:
+  acl_fields:
     mandatory: false
-    src: ["ptp_tick", "nr_of_ticks"]
+    src: ["confAclFields", "_CONF_INGRESS", 0]
+    match: const_name
+    members:
+      sel: id
+      width: size
+    entries:
+      da: DA_MAC
+      sa: SA_MAC
+      vid: OUTER_VID
+      has_vlan: HAS_VLANS
+      pcp: OUTER_PCP
+      etype: ETH_TYPE
+      sport: SOURCE_PORT
+  acl_key_bits:
+    mandatory: false
+    type: u16
+    src: ["confAclSearchSize", "_CONF_INGRESS", 0]
+  acl_max_fields:
+    mandatory: false
+    src: ["confAclRulesPerEntry", "_CONF_INGRESS", 0]
 
 variables:
   l2_aging:
@@ -29,15 +54,8 @@ variables:
     src: ["Core Tick Configuration", "clkDivider"]
   tick_step:
     src: ["Core Tick Configuration", "stepDivider"]
-  ptp_tick_div:
-    src: ["PTP Tick Configuration", "clkDivider"]
-  ptp_tick_step:
-    src: ["PTP Tick Configuration", "stepDivider"]
   egress_gate_pending:
     src: ["Egress Transmission Gate Update Status", "pending"]
-    mandatory: false
-  ptp_tick_sel:
-    src: ["PTP Tick Select", "clkSelect"]
     mandatory: false
   shaper_capacity:
     src: ["Queue Shaper Bucket Capacity Configuration", "bucketCapacity"]
@@ -51,7 +69,63 @@ variables:
 # Fields can be defined as a bit range of a register field using
 # `slice: [lo, hi]`, which is used to split up the 80-bit timestamps,
 # encoded as {sec[47:0], ns[31:0]}, used by the transmission gates.
+#
+# Fields marked `wide` are described by their start bit and width
+# (struct pasw_bits) instead, and are accessed as bitmaps. This is
+# used for the ACL keys, which are wider than 64 bits.
 tables:
+  acl_mask:
+    src: "Ingress Configurable ACL Search Mask"
+    mandatory: false
+    fields:
+      mask_large:
+        wide: true
+      mask_small:
+        wide: true
+  acl_rule:
+    src: "Ingress Configurable ACL Rules Setup"
+    mandatory: false
+    fields:
+      field_select_bitmask:
+  acl_sel:
+    src: "Ingress Configurable ACL Selection"
+    mandatory: false
+    fields:
+      select_small_or_large:
+      select_tcam_or_table:
+  acl_tcam:
+    src: "Ingress Configurable ACL TCAM"
+    mandatory: false
+    fields:
+      valid:
+      mask:
+        wide: true
+      <<: &acl_compare_fields
+        compare_data:
+          wide: true
+  acl_tcam_ans:
+    src: "Ingress Configurable ACL TCAM Answer"
+    mandatory: false
+    fields: &acl_action_fields
+      drop_enable:
+      e_queue:
+      force_queue:
+      send_to_cpu:
+      send_to_port:
+      dest_port:
+      stream_handle:
+      stream_valid:
+  acl_small:
+    src: "Ingress Configurable ACL Small Table"
+    mandatory: false
+    fields: &acl_hash_fields
+      valid:
+      <<: [*acl_compare_fields, *acl_action_fields]
+  acl_large:
+    src: "Ingress Configurable ACL Large Table"
+    mandatory: false
+    like: acl_small
+    fields: *acl_hash_fields
   egress_gate_cfg:
     src: "Egress Transmission Gate Configuration"
     mandatory: false
@@ -128,6 +202,7 @@ tables:
     fields:
       mac_addr:
       gid:
+    replica: "L2 SA Hash Lookup Table"
   l2_coll_aging:
     src: "L2 Aging Collision Table"
     fields:
@@ -149,6 +224,14 @@ tables:
         src: destPort_or_mcAddr
       pkt_drop:
     replica: "L2 Destination Table - Replica"
+  ptp_time:
+    src: "Current PTP Time"
+    mandatory: false
+    fields:
+      ns:
+        src: nanoseconds
+      sec:
+        src: seconds
   shaper_en:
     src: "Queue Shaper Enable"
     mandatory: false
@@ -173,6 +256,10 @@ tables:
       prio_from_l3:
         mandatory: false
       spt:
+        mandatory: false
+      use_acl:
+        mandatory: false
+      acl_rule:
         mandatory: false
   vlan:
     src: "VLAN Table"
