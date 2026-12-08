@@ -9,7 +9,6 @@
 #include <linux/regmap.h>
 #include <linux/spinlock.h>
 
-#include "pg210-ptp.h"
 #include "pg210-ptp-regs.h"
 
 struct pg210_ptp_port {
@@ -303,29 +302,6 @@ static struct platform_driver pg210_ptp_driver = {
 	},
 };
 module_platform_driver(pg210_ptp_driver);
-
-/**
- * pg210_ptp_gettime() - Read the current time of a PG210 timer
- * @dev: The timer's device
- * @ts:  Current time
- *
- * Allows drivers of hardware that is fed by the timer's time of day
- * (e.g. to schedule events relative to it) to read the time without
- * having to go via the PHC's character device.
- *
- * Return: 0 on success, -ENODEV if @dev is not bound to this driver.
- */
-int pg210_ptp_gettime(struct device *dev, struct timespec64 *ts)
-{
-	struct pg210_ptp *priv;
-
-	if (dev->driver != &pg210_ptp_driver.driver)
-		return -ENODEV;
-
-	priv = dev_get_drvdata(dev);
-	return pg210_ptp_gettimex(&priv->ptp_info, ts, NULL);
-}
-EXPORT_SYMBOL_GPL(pg210_ptp_gettime);
 
 MODULE_DESCRIPTION("AMD/Xilinx PG210 PTP 1588 Timer Syncer");
 MODULE_LICENSE("GPL");
