@@ -39,11 +39,6 @@ struct pasw {
 	const struct phylink_mac_ops *mac_ops;
 	struct mii_bus *mdio;
 
-	/* Optional: Read the time of the PTP clock feeding the core,
-	 * required to offload scheduled traffic (taprio).
-	 */
-	int (*gettime)(struct pasw *sw, struct timespec64 *ts);
-
 	struct dsa_switch ds;
 	struct dentry *debugfs;
 

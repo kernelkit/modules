@@ -224,6 +224,14 @@ tables:
         src: destPort_or_mcAddr
       pkt_drop:
     replica: "L2 Destination Table - Replica"
+  ptp_time:
+    src: "Current PTP Time"
+    mandatory: false
+    fields:
+      ns:
+        src: nanoseconds
+      sec:
+        src: seconds
   shaper_en:
     src: "Queue Shaper Enable"
     mandatory: false

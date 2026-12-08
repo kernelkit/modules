@@ -175,14 +175,10 @@ struct saline_mac {
 	} ts;
 };
 
-/* From pg210-ptp.h, which is not on this module's include path */
-int pg210_ptp_gettime(struct device *dev, struct timespec64 *ts);
-
 struct saline {
 	struct pasw sw;
 	struct platform_device *xdma;
 	struct platform_device *ptp;
-	typeof(&pg210_ptp_gettime) ptp_gettime;
 
 	void __iomem *iomem;
 
@@ -748,13 +744,6 @@ static int saline_probe_sw(struct saline *ssw)
 	return pasw_init(&ssw->sw);
 }
 
-static int saline_ptp_gettime(struct pasw *sw, struct timespec64 *ts)
-{
-	struct saline *ssw = container_of(sw, struct saline, sw);
-
-	return ssw->ptp_gettime(&ssw->ptp->dev, ts);
-}
-
 static void saline_tx_ts_cancel(void *data)
 {
 	struct saline *ssw = data;
@@ -828,29 +817,14 @@ static int saline_probe_ptp(struct saline *ssw)
 	err = device_set_driver_override(&ssw->ptp->dev, "pg210-ptp");
 	err = err ? : platform_device_add_resources(ssw->ptp, &res, 1);
 	err = err ? : platform_device_add(ssw->ptp);
-	if (err) {
+	if (err)
 		dev_err(ssw->sw.dev, "Failed to register PG210 PTP device: %pe\n", ERR_PTR(err));
-		return err;
-	}
 
-	/* The switch core's notion of time (used for scheduled
-	 * traffic) is fed from the timer. Resolve the accessor at
-	 * runtime, since the module is loaded on demand.
-	 */
-	ssw->ptp_gettime = symbol_get(pg210_ptp_gettime);
-	if (ssw->ptp_gettime)
-		ssw->sw.gettime = saline_ptp_gettime;
-	else
-		dev_warn(ssw->sw.dev, "PG210 PTP time unavailable, scheduled traffic disabled\n");
-
-	return 0;
+	return err;
 }
 
 static void saline_remove_ptp(struct saline *ssw)
 {
-	if (ssw->ptp_gettime)
-		symbol_put(pg210_ptp_gettime);
-
 	platform_device_unregister(ssw->ptp);
 }
 

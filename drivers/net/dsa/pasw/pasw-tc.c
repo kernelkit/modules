@@ -460,16 +460,19 @@ static int pasw_tc_row_set_time(struct pasw_row *row, const struct pasw_field *s
 static int pasw_tc_taprio_base_time(struct pasw *sw, ktime_t base_time, u64 cycle,
 				    u64 *out)
 {
+	const struct pasw_t_ptp_time *t = pasw_t(sw, ptp_time);
+	struct pasw_row now = { .table = &t->table };
 	u64 base = max_t(s64, base_time, 0);
-	struct timespec64 now;
-	u64 min;
+	u64 sec, ns, min;
 	int err;
 
-	err = sw->gettime(sw, &now);
+	err = pasw_row_load(&now, sw);
+	err = err ? : pasw_row_get(&now, &t->sec, &sec);
+	err = err ? : pasw_row_get(&now, &t->ns, &ns);
 	if (err)
 		return err;
 
-	min = timespec64_to_ns(&now) + PASW_TC_GATE_MARGIN_NS;
+	min = sec * NSEC_PER_SEC + ns + PASW_TC_GATE_MARGIN_NS;
 	if (base < min)
 		base += DIV64_U64_ROUND_UP(min - base, cycle) * cycle;
 
@@ -594,11 +597,6 @@ static int pasw_tc_taprio_replace(struct pasw *sw, int port,
 
 	if (!sw->tc->sched) {
 		NL_SET_ERR_MSG_MOD(extack, "Core does not support transmission gates");
-		return -EOPNOTSUPP;
-	}
-
-	if (!sw->gettime) {
-		NL_SET_ERR_MSG_MOD(extack, "No time source available");
 		return -EOPNOTSUPP;
 	}
 
@@ -883,7 +881,8 @@ static int pasw_tc_setup_gates(struct pasw *sw)
 	    !pasw_table_ok(pasw_table(sw, egress_gate_cfg)) ||
 	    !pasw_table_ok(pasw_table(sw, egress_gate_en)) ||
 	    !pasw_table_ok(pasw_table(sw, egress_gate_list)) ||
-	    !pasw_table_ok(pasw_table(sw, egress_gate_update)))
+	    !pasw_table_ok(pasw_table(sw, egress_gate_update)) ||
+	    !pasw_table_ok(pasw_table(sw, ptp_time)))
 		return 0;
 
 	for (port = 0; port < sw->ds.num_ports; port++) {
