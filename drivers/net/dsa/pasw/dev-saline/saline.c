@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+#include <linux/bitfield.h>
 #include <linux/clkdev.h>
 #include <linux/clk-provider.h>
 #include <linux/iopoll.h>
@@ -23,8 +24,11 @@ enum saline_tx_ts_reg {
 	TX_TS_PORT_NS     = 0x00,
 	TX_TS_PORT_SEC_LO = 0x04,
 	TX_TS_PORT_SEC_HI = 0x08,
+	TX_TS_PORT_SEC_HI__SEC = GENMASK(15, 0),
+	TX_TS_PORT_SEC_HI__OVERRUN = BIT(17),
 	TX_TS_PORT_CTRL   = 0x0c,
 	TX_TS_PORT_CTRL__IRQ_EN = BIT(0),
+	TX_TS_PORT_CTRL__OVERRUN = BIT(1),
 	TX_TS_IRQ_STATUS  = 0x80,
 	TX_TS_IRQ_PENDING = 0x84,
 };
@@ -424,7 +428,20 @@ static void saline_tx_ts_complete(struct saline *ssw, struct saline_mac *smac)
 		return;
 	}
 
-	shwt.hwtstamp = ktime_set(((u64)sec[1] << 32) | ((u64)sec[0]), ns);
+	/* Latched while an earlier timestamp, e.g. that of an expired
+	 * request, was unread, so it may belong to another frame. The
+	 * flag is write-1-to-clear.
+	 */
+	if (sec[1] & TX_TS_PORT_SEC_HI__OVERRUN) {
+		regmap_write_bits(ssw->tx_ts.regs,
+				  saline_tx_ts_port_reg(port, TX_TS_PORT_CTRL),
+				  TX_TS_PORT_CTRL__OVERRUN, TX_TS_PORT_CTRL__OVERRUN);
+		saline_tx_ts_drop(smac);
+		return;
+	}
+
+	shwt.hwtstamp = ktime_set(((u64)FIELD_GET(TX_TS_PORT_SEC_HI__SEC, sec[1]) << 32) |
+				  sec[0], ns);
 	skb_complete_tx_timestamp(smac->ts.skb, &shwt);
 	smac->ts.skb = NULL;
 }
