@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+#include <linux/devm-helpers.h>
 #include <linux/etherdevice.h>
 #include <linux/math64.h>
+#include <linux/rtnetlink.h>
 #include <linux/units.h>
 #include <net/pkt_cls.h>
 #include <net/pkt_sched.h>
@@ -37,6 +39,13 @@
 
 #define PASW_TC_GATE_MARGIN_NS	   (100 * NSEC_PER_MSEC)
 
+/* The gates lose track of their cycles when the PTP time is stepped,
+ * so their schedules are re-anchored when its offset from the raw
+ * monotonic clock moves by more than this between two polls.
+ */
+#define PASW_TC_STEP_NS		   (1 * NSEC_PER_MSEC)
+#define PASW_TC_STEP_POLL	   (HZ / 10)
+
 struct pasw_tc_gcl {
 	u16 start;
 	u16 len;
@@ -44,6 +53,8 @@ struct pasw_tc_gcl {
 
 struct pasw_tc_sched {
 	struct pasw_tc_gcl cur;
+	ktime_t base_time;
+	u64 cycle;
 
 	/* The schedule which was replaced by cur. It remains
 	 * operational until the base time of cur is reached, so its
@@ -59,6 +70,8 @@ enum pasw_tc_shaper_type {
 };
 
 struct pasw_tc {
+	struct pasw *sw;
+
 	/* Bucket capacity and threshold are global, so all active
 	 * shapers have to agree on the burst size.
 	 */
@@ -75,6 +88,10 @@ struct pasw_tc {
 	 */
 	unsigned long *gcl_used;
 	struct pasw_tc_sched *sched;
+
+	unsigned int nr_scheds;
+	struct delayed_work step_work;
+	s64 step_offset;
 };
 
 /* TXQ N is always TC N (enforced below), and TC N always uses the
@@ -439,6 +456,45 @@ static int pasw_tc_gate_pending(struct pasw *sw, int port)
 	return err ? : !!(pending & BIT(port));
 }
 
+static int pasw_tc_gate_update(struct pasw *sw, int port)
+{
+	struct pasw_row upd = { .table = pasw_table(sw, egress_gate_update), .idx = port };
+	int err;
+
+	err = pasw_row_set(&upd, &pasw_t(sw, egress_gate_update)->start, 1);
+	return err ? : pasw_row_store(&upd, sw);
+}
+
+static int pasw_tc_now(struct pasw *sw, u64 *now)
+{
+	const struct pasw_t_ptp_time *t = pasw_t(sw, ptp_time);
+	struct pasw_row row = { .table = &t->table };
+	u64 sec, ns;
+	int err;
+
+	err = pasw_row_load(&row, sw);
+	err = err ? : pasw_row_get(&row, &t->sec, &sec);
+	err = err ? : pasw_row_get(&row, &t->ns, &ns);
+	if (err)
+		return err;
+
+	*now = sec * NSEC_PER_SEC + ns;
+	return 0;
+}
+
+static int pasw_tc_step_offset(struct pasw *sw, s64 *offset)
+{
+	u64 now;
+	int err;
+
+	err = pasw_tc_now(sw, &now);
+	if (err)
+		return err;
+
+	*offset = now - ktime_get_raw_ns();
+	return 0;
+}
+
 static int pasw_tc_row_set_time(struct pasw_row *row, const struct pasw_field *sec,
 				const struct pasw_field *ns, u64 time)
 {
@@ -460,19 +516,15 @@ static int pasw_tc_row_set_time(struct pasw_row *row, const struct pasw_field *s
 static int pasw_tc_taprio_base_time(struct pasw *sw, ktime_t base_time, u64 cycle,
 				    u64 *out)
 {
-	const struct pasw_t_ptp_time *t = pasw_t(sw, ptp_time);
-	struct pasw_row now = { .table = &t->table };
 	u64 base = max_t(s64, base_time, 0);
-	u64 sec, ns, min;
+	u64 min;
 	int err;
 
-	err = pasw_row_load(&now, sw);
-	err = err ? : pasw_row_get(&now, &t->sec, &sec);
-	err = err ? : pasw_row_get(&now, &t->ns, &ns);
+	err = pasw_tc_now(sw, &min);
 	if (err)
 		return err;
 
-	min = sec * NSEC_PER_SEC + ns + PASW_TC_GATE_MARGIN_NS;
+	min += PASW_TC_GATE_MARGIN_NS;
 	if (base < min)
 		base += DIV64_U64_ROUND_UP(min - base, cycle) * cycle;
 
@@ -545,7 +597,6 @@ static int pasw_tc_taprio_write(struct pasw *sw, int port,
 	const struct pasw_t_egress_gate_list *tl = pasw_t(sw, egress_gate_list);
 	const struct pasw_t_egress_gate_cfg *tc = pasw_t(sw, egress_gate_cfg);
 	struct pasw_row cfg = { .table = &tc->table, .idx = port };
-	struct pasw_row upd = { .table = pasw_table(sw, egress_gate_update), .idx = port };
 	struct pasw_row ent = { .table = &tl->table };
 	size_t i;
 	int err;
@@ -582,8 +633,7 @@ static int pasw_tc_taprio_write(struct pasw *sw, int port,
 			return err;
 	}
 
-	err = pasw_row_set(&upd, &pasw_t(sw, egress_gate_update)->start, 1);
-	return err ? : pasw_row_store(&upd, sw);
+	return pasw_tc_gate_update(sw, port);
 }
 
 static int pasw_tc_taprio_replace(struct pasw *sw, int port,
@@ -629,9 +679,74 @@ static int pasw_tc_taprio_replace(struct pasw *sw, int port,
 		return err;
 	}
 
+	if (!sched->cur.len && !sw->tc->nr_scheds++) {
+		pasw_tc_step_offset(sw, &sw->tc->step_offset);
+		schedule_delayed_work(&sw->tc->step_work, PASW_TC_STEP_POLL);
+	}
+
 	sched->prev = sched->cur;
 	sched->cur = gcl;
+	sched->base_time = qopt->base_time;
+	sched->cycle = qopt->cycle_time;
 	return 0;
+}
+
+/* Move the base time of the port's schedule past the current time.
+ * A pending update loads the configuration as it is at its base
+ * time, so a new one is only requested if none is pending.
+ */
+static int pasw_tc_taprio_reanchor(struct pasw *sw, int port)
+{
+	const struct pasw_t_egress_gate_cfg *tc = pasw_t(sw, egress_gate_cfg);
+	struct pasw_tc_sched *sched = &sw->tc->sched[port];
+	struct pasw_row cfg = { .table = &tc->table, .idx = port };
+	u64 base;
+	int err;
+
+	err = pasw_tc_taprio_base_time(sw, sched->base_time, sched->cycle, &base);
+	err = err ? : pasw_row_load(&cfg, sw);
+	err = err ? : pasw_tc_row_set_time(&cfg, &tc->base_time_sec, &tc->base_time_ns, base);
+	err = err ? : pasw_row_store(&cfg, sw);
+	err = err ? : pasw_tc_gate_pending(sw, port);
+	if (err)
+		return err < 0 ? err : 0;
+
+	return pasw_tc_gate_update(sw, port);
+}
+
+static void pasw_tc_step_work(struct work_struct *work)
+{
+	struct pasw_tc *tc = container_of(to_delayed_work(work), struct pasw_tc, step_work);
+	struct pasw *sw = tc->sw;
+	s64 offset, step;
+	int port, err;
+
+	if (!READ_ONCE(tc->nr_scheds))
+		return;
+
+	schedule_delayed_work(&tc->step_work, PASW_TC_STEP_POLL);
+
+	if (pasw_tc_step_offset(sw, &offset))
+		return;
+
+	step = offset - tc->step_offset;
+	tc->step_offset = offset;
+	if (abs(step) <= PASW_TC_STEP_NS)
+		return;
+
+	dev_info(sw->dev, "PTP time stepped by %lld ns, re-anchoring gate schedules\n", step);
+
+	rtnl_lock();
+	for (port = 0; port < sw->ds.num_ports; port++) {
+		if (!tc->sched[port].cur.len)
+			continue;
+
+		err = pasw_tc_taprio_reanchor(sw, port);
+		if (err)
+			dev_err(sw->dev, "Failed to re-anchor the schedule of port %d: %pe\n",
+				port, ERR_PTR(err));
+	}
+	rtnl_unlock();
 }
 
 static int pasw_tc_taprio_destroy(struct pasw *sw, int port)
@@ -646,6 +761,9 @@ static int pasw_tc_taprio_destroy(struct pasw *sw, int port)
 	err = pasw_tc_gate_enable(sw, port, false);
 	if (err)
 		return err;
+
+	if (sched->cur.len)
+		sw->tc->nr_scheds--;
 
 	pasw_tc_gcl_free(sw, &sched->cur);
 	pasw_tc_gcl_free(sw, &sched->prev);
@@ -897,7 +1015,10 @@ static int pasw_tc_setup_gates(struct pasw *sw)
 
 	sw->tc->sched = devm_kcalloc(sw->dev, sw->ds.num_ports, sizeof(*sw->tc->sched),
 				     GFP_KERNEL);
-	return sw->tc->sched ? 0 : -ENOMEM;
+	if (!sw->tc->sched)
+		return -ENOMEM;
+
+	return devm_delayed_work_autocancel(sw->dev, &sw->tc->step_work, pasw_tc_step_work);
 }
 
 int pasw_tc_setup(struct pasw *sw)
@@ -907,6 +1028,8 @@ int pasw_tc_setup(struct pasw *sw)
 	sw->tc = devm_kzalloc(sw->dev, sizeof(*sw->tc), GFP_KERNEL);
 	if (!sw->tc)
 		return -ENOMEM;
+
+	sw->tc->sw = sw;
 
 	err = pasw_tc_setup_shapers(sw);
 	return err ? : pasw_tc_setup_gates(sw);
